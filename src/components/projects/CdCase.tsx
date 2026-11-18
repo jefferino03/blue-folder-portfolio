@@ -22,31 +22,31 @@ type CdCaseProps = {
 };
 
 export function CdCase({ project, index, total, offset, active, pulling, busy, onOpen }: CdCaseProps) {
-  const distance = Math.abs(offset);
   const Icon = coverIcons[project.coverTheme];
   const style = {
-    "--cd-offset": offset,
-    "--cd-y": `${pulling ? -42 : distance * 22 + offset * 6}px`,
-    "--cd-z": `${pulling ? 170 : distance * -140}px`,
-    "--cd-rotate": `${pulling ? 0 : offset * -14}deg`,
-    "--cd-tilt": `${pulling ? 0 : offset * 1.3}deg`,
-    "--cd-scale": pulling ? 1.06 : 1 - distance * 0.08,
-    "--cd-opacity": Math.max(0.58, 1 - distance * 0.17),
-    zIndex: pulling ? 40 : 30 - distance,
+    "--cd-depth": offset,
+    "--cd-opacity": offset > 3 ? 0.55 : 1,
+    zIndex: pulling ? 40 : 30 - offset,
   } as CSSProperties;
 
   return (
-    <div className={`project-cd-position ${active ? "is-active" : ""} ${pulling ? "is-retrieved" : ""}`} data-distance={distance} style={style}>
-      <button
-        type="button"
-        data-project-id={project.id}
-        aria-label={`Open ${project.title}, project ${index + 1} of ${total}`}
-        aria-current={active ? "true" : undefined}
-        disabled={busy}
-        onClick={(event) => onOpen(project, index, event.currentTarget)}
-        className="project-cd group relative block h-full w-full cursor-pointer rounded-[10px] text-left outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-wait"
-      >
-        <span className="project-cd-frame absolute inset-0 overflow-hidden rounded-[10px]">
+    <button
+      type="button"
+      data-project-id={project.id}
+      data-depth={offset}
+      aria-label={`Open ${project.title}, project ${index + 1} of ${total}`}
+      aria-current={active ? "true" : undefined}
+      disabled={busy}
+      onClick={(event) => onOpen(project, index, event.currentTarget)}
+      style={style}
+      className={`project-cd-position cursor-pointer text-left outline-none disabled:cursor-wait ${active ? "is-active" : ""} ${pulling ? "is-retrieved" : ""}`}
+    >
+      <span className="project-cd-body">
+        <span className="project-cd-face project-cd-back" aria-hidden="true" />
+        <span className="project-cd-side project-cd-side-left" aria-hidden="true" />
+        <span className="project-cd-side project-cd-side-right" aria-hidden="true" />
+        <span className="project-cd-top" aria-hidden="true" />
+        <span className="project-cd-face project-cd-frame overflow-hidden">
           <span className="project-cd-spine absolute bottom-[11px] left-[5px] top-[11px] flex w-[18px] items-center justify-center rounded-[3px]" aria-hidden="true">
             <span className="project-cd-spine-label text-[7px] font-semibold tracking-[0.14em]">JEFF.ARCHIVE</span>
           </span>
@@ -70,8 +70,7 @@ export function CdCase({ project, index, total, offset, active, pulling, busy, o
           </span>
           <span className="project-cd-reflection pointer-events-none absolute inset-0" aria-hidden="true" />
         </span>
-        <span className="project-cd-edge pointer-events-none absolute inset-0 rounded-[10px]" aria-hidden="true" />
-      </button>
-    </div>
+      </span>
+    </button>
   );
 }

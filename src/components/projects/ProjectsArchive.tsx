@@ -24,7 +24,7 @@ export function ProjectsArchive() {
     trigger.current = element;
     setActive(index);
     setSelected(project);
-    openTimer.current = setTimeout(() => setOpen(true), reduce ? 0 : 280);
+    openTimer.current = setTimeout(() => setOpen(true), reduce ? 0 : 480);
   };
 
   const returnFocus = () => trigger.current?.focus();

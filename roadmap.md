@@ -21,3 +21,4 @@
 - [x] Add the accessible 3D CD carousel, pull-out selection and shared project viewer.
 - [x] Add the responsive Photography gallery with placeholders, enlargement and previous/next navigation.
 - [x] Verify desktop, mobile, keyboard, reduced motion and existing homepage/Experience navigation.
+- [x] Redesign the CDs as a diagonal row of upright jewel cases with hover pull-out and click-to-face opening.

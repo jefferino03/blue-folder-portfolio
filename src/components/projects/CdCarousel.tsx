@@ -13,13 +13,6 @@ type CdCarouselProps = {
   onOpen: (project: ProjectRecord, index: number, element: HTMLButtonElement) => void;
 };
 
-function circularOffset(index: number, active: number, total: number) {
-  let offset = index - active;
-  if (offset > total / 2) offset -= total;
-  if (offset < -total / 2) offset += total;
-  return offset;
-}
-
 export function CdCarousel({ projects, active, selectedId, busy, onActiveChange, onOpen }: CdCarouselProps) {
   const gesture = useRef({ pointerId: null as number | null, x: 0, y: 0, dragged: false });
   const suppressClick = useRef(false);
@@ -95,8 +88,9 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
           suppressClick.current = false;
         }}
       >
+        <div className="project-cd-row">
         {projects.map((project, index) => {
-          const offset = circularOffset(index, active, projects.length);
+          const offset = (index - active + projects.length) % projects.length;
           return (
             <CdCase
               key={project.id}
@@ -111,6 +105,7 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
             />
           );
         })}
+        </div>
       </div>
 
       <div className="mx-auto mt-1 flex max-w-[1120px] flex-col items-center gap-4">
