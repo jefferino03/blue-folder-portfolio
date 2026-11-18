@@ -14,6 +14,8 @@ export const Route = createFileRoute("/$section")({
           { name: "description", content: `Jeff's ${loaderData.label} file.` },
           { property: "og:title", content: `${loaderData.label} — JEFF.ARCHIVE` },
           { property: "og:description", content: `Jeff's ${loaderData.label} file.` },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
         ]
       : [{ title: "Unavailable" }, { name: "robots", content: "noindex" }],
   }),

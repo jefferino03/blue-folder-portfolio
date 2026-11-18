@@ -1,11 +1,19 @@
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "motion/react";
 import { Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sections } from "@/lib/sections";
+import { Button } from "@/components/ui/button";
+
+const MotionButton = motion.create(Button);
 
 export function ArchiveFolder() {
   const [open, setOpen] = useState(false);
+  const [moving, setMoving] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const locked = useRef(false);
   const reduce = useReducedMotion();
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const ref = useRef<HTMLDivElement>(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -19,38 +27,54 @@ export function ArchiveFolder() {
     my.set((e.clientY - r.top) / r.height - 0.5);
   };
   const reset = () => { mx.set(0); my.set(0); };
+  const toggle = () => {
+    if (locked.current) return;
+    locked.current = true;
+    setMoving(true);
+    setSelected(null);
+    setOpen((o) => !o);
+    reset();
+    timer.current = setTimeout(() => {
+      locked.current = false;
+      setMoving(false);
+    }, reduce ? 100 : 950);
+  };
 
   return (
-    <div ref={ref} className="relative mx-auto w-full max-w-[560px] [perspective:1400px]" onPointerMove={onMove} onPointerLeave={reset}>
+    <div ref={ref} className="archive-composition relative mx-auto w-full max-w-[560px] [perspective:1400px]" onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative aspect-[4/3]">
         {/* back panel */}
-        <div className="absolute inset-0 top-[6%] rounded-[28px] bg-folder-dark paper-texture shadow-folder" />
-        <div className="absolute left-[6%] top-0 h-[14%] w-[38%] rounded-t-[22px] bg-folder-dark paper-texture" />
+        <div className="absolute inset-0 top-[6%] rounded-[28px] bg-folder-dark paper-texture paper-edge shadow-folder" />
+        <div className="absolute left-[6%] top-0 h-[14%] w-[38%] rounded-t-[22px] bg-folder-dark paper-texture paper-edge" />
 
         {/* inner folders */}
-        <div className="absolute inset-x-[6%] top-[2%] bottom-[18%]">
+        <div className="absolute inset-0">
           {sections.map((s, i) => (
             <motion.div
               key={s.slug}
-              className="absolute inset-x-[4%] top-[10%] h-[70%]"
+              className="archive-file absolute left-[27%] top-[12%] h-[60%] w-[46%]"
               initial={false}
               animate={open
-                ? { y: `${-58 + s.y}%`, x: `${s.x * 4.4}%`, rotate: s.rotate, scale: 0.62, opacity: 1 }
-                : { y: "10%", x: "0%", rotate: 0, scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 160, damping: 18, delay: open ? 0.15 + i * 0.07 : 0 }}
-              style={{ zIndex: open ? 10 + i : 1 }}
+                ? { y: `${s.y * 0.55}%`, x: `${s.x * 1.65}%`, rotate: reduce ? 0 : s.rotate, scale: 1, opacity: 1 }
+                : { y: "20%", x: "0%", rotate: 0, scale: 0.94, opacity: 0 }}
+              transition={reduce ? { duration: 0.1 } : { type: "spring", stiffness: 180, damping: 25, delay: open ? 0.12 + i * 0.065 : (3 - i) * 0.045 }}
+              style={{ zIndex: selected === s.slug && !moving ? 25 : 10 + i, pointerEvents: open ? "auto" : "none" }}
             >
               <Link
                 to="/$section"
                 params={{ section: s.slug }}
                 tabIndex={open ? 0 : -1}
                 aria-hidden={!open}
+                onPointerEnter={() => { if (!moving) setSelected(s.slug); }}
+                onPointerLeave={() => setSelected(null)}
+                onFocus={() => { if (!moving) setSelected(s.slug); }}
+                onBlur={() => setSelected(null)}
                 className="group relative block h-full w-full rounded-[22px] outline-none focus-visible:ring-4 focus-visible:ring-ring"
               >
-                <motion.div whileHover={{ y: -14, rotate: 0 }} whileFocus={{ y: -14 }} className="relative h-full w-full">
-                  <div className={`absolute left-[8%] -top-[10%] h-[16%] w-[36%] rounded-t-[16px] ${s.color} paper-texture`} />
-                  <div className={`absolute inset-0 rounded-[22px] ${s.color} paper-texture shadow-small`} />
-                  <span className="absolute bottom-[14%] left-[8%] rounded-md bg-paper px-3 py-1.5 font-serif text-2xl text-foreground shadow-small sm:text-3xl">
+                <motion.div animate={{ y: selected === s.slug && !moving && !reduce ? -12 : 0, scale: selected === s.slug && !moving && !reduce ? 1.025 : 1 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className={`archive-file-surface relative h-full w-full ${selected === s.slug && !moving ? "is-selected" : ""}`}>
+                  <div className={`absolute left-[8%] -top-[10%] h-[16%] w-[42%] rounded-t-[16px] ${s.color} paper-texture paper-edge`} />
+                  <div className={`archive-file-body absolute inset-0 rounded-[22px] ${s.color} paper-texture paper-edge`} />
+                  <span className="archive-file-label absolute top-[12%] left-[7%] rounded-md bg-paper px-2 py-1 font-serif text-foreground shadow-small">
                     {s.label}
                   </span>
                 </motion.div>
@@ -60,17 +84,19 @@ export function ArchiveFolder() {
         </div>
 
         {/* front flap */}
-        <motion.button
+        <MotionButton
+          variant="ghost"
           type="button"
-          onClick={() => { setOpen((o) => !o); reset(); }}
+          onClick={toggle}
           aria-expanded={open}
           aria-label={open ? "Close archive" : "Open my archive"}
-          className="absolute inset-x-0 bottom-0 top-[16%] z-30 origin-bottom rounded-[28px] bg-folder paper-texture shadow-folder outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          aria-disabled={moving}
+          className="absolute inset-x-0 bottom-0 top-[16%] z-30 h-auto origin-bottom rounded-[28px] bg-folder hover:bg-folder paper-texture paper-edge shadow-folder outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           initial={false}
-          animate={open ? { rotateX: -38, y: "34%", scaleY: 0.72 } : { rotateX: 0, y: "0%", scaleY: 1 }}
-          whileHover={open ? {} : { y: -6 }}
-          whileTap={{ scale: 0.985 }}
-          transition={{ type: "spring", stiffness: 140, damping: 18 }}
+          animate={open ? { rotateX: reduce ? 0 : -30, y: "7%", scaleY: 0.72 } : { rotateX: 0, y: "0%", scaleY: 1 }}
+          whileHover={open || moving || reduce ? {} : { y: -4 }}
+          whileTap={reduce || moving ? {} : { scale: 0.99 }}
+          transition={reduce ? { duration: 0.1 } : { type: "spring", stiffness: 160, damping: 24, delay: open ? 0 : 0.16 }}
         >
           <span className="pointer-events-none absolute inset-x-[5%] top-[6%] h-px bg-paper/30" />
           <span className="absolute bottom-[12%] right-[7%] flex -rotate-2 items-center gap-2 rounded-lg bg-paper px-4 py-2 text-sm font-semibold tracking-wide text-foreground shadow-small sm:text-base">
@@ -78,7 +104,7 @@ export function ArchiveFolder() {
             {open ? "Close archive" : "Open my archive"}
           </span>
           <span className="absolute left-[7%] top-[12%] font-serif text-lg italic text-primary-foreground/80 sm:text-xl">No. 001</span>
-        </motion.button>
+        </MotionButton>
       </motion.div>
     </div>
   );
