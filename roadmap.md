@@ -22,3 +22,4 @@
 - [x] Add the responsive Photography gallery with placeholders, enlargement and previous/next navigation.
 - [x] Verify desktop, mobile, keyboard, reduced motion and existing homepage/Experience navigation.
 - [x] Redesign the CDs as a diagonal row of upright jewel cases with hover pull-out and click-to-face opening.
+- [x] Enlarge the jewel cases by 50% while keeping the heading, intro, hint and controls clear at rest, hover and pull-out on every screen size.

@@ -47,21 +47,21 @@ export function CdCase({ project, index, total, offset, active, pulling, busy, o
         <span className="project-cd-side project-cd-side-right" aria-hidden="true" />
         <span className="project-cd-top" aria-hidden="true" />
         <span className="project-cd-face project-cd-frame overflow-hidden">
-          <span className="project-cd-spine absolute bottom-[11px] left-[5px] top-[11px] flex w-[18px] items-center justify-center rounded-[3px]" aria-hidden="true">
-            <span className="project-cd-spine-label text-[7px] font-semibold tracking-[0.14em]">JEFF.ARCHIVE</span>
+          <span className="project-cd-spine absolute bottom-[calc(var(--cd-size)*0.0335)] left-[calc(var(--cd-size)*0.0152)] top-[calc(var(--cd-size)*0.0335)] flex w-[calc(var(--cd-size)*0.055)] items-center justify-center rounded-[calc(var(--cd-size)*0.009)]" aria-hidden="true">
+            <span className="project-cd-spine-label text-[calc(var(--cd-size)*0.021)] font-semibold tracking-[0.14em]">JEFF.ARCHIVE</span>
           </span>
-          <span className={`project-cover project-cover-${project.coverTheme} absolute bottom-[12px] left-[28px] right-[12px] top-[12px] overflow-hidden rounded-[3px]`}>
+          <span className={`project-cover project-cover-${project.coverTheme} absolute bottom-[calc(var(--cd-size)*0.0366)] left-[calc(var(--cd-size)*0.0854)] right-[calc(var(--cd-size)*0.0366)] top-[calc(var(--cd-size)*0.0366)] overflow-hidden rounded-[calc(var(--cd-size)*0.009)]`}>
             {project.coverImage ? (
               <img src={project.coverImage} alt="" className="h-full w-full object-cover" />
             ) : (
               <span className="relative flex h-full flex-col justify-between p-[8%]">
                 <span className="project-cover-orbit" aria-hidden="true" />
-                <span className="relative text-[8px] font-bold tracking-[0.15em] sm:text-[9px]">PROJECT {String(index + 1).padStart(2, "0")}</span>
+                <span className="relative text-[calc(var(--cd-size)*0.0244)] font-bold tracking-[0.15em]">PROJECT {String(index + 1).padStart(2, "0")}</span>
                 <span className="relative flex flex-col items-start gap-[8%]">
                   <Icon className="project-cover-icon" strokeWidth={1.15} aria-hidden="true" />
                   <span className="project-cover-title font-serif leading-[0.95]">{project.title}</span>
                 </span>
-                <span className="relative flex items-end justify-between gap-2 text-[7px] font-semibold uppercase tracking-[0.1em] sm:text-[8px]">
+                <span className="relative flex items-end justify-between gap-[calc(var(--cd-size)*0.024)] text-[calc(var(--cd-size)*0.0213)] font-semibold uppercase tracking-[0.1em]">
                   <span>{project.category}</span>
                   <span>Temporary</span>
                 </span>

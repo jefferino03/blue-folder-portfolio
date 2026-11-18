@@ -108,7 +108,7 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
         </div>
       </div>
 
-      <div className="mx-auto mt-1 flex max-w-[1120px] flex-col items-center gap-4">
+      <div className="mx-auto mt-10 flex max-w-[1120px] flex-col items-center gap-4">
         <p className="text-center text-xs text-muted-foreground">Drag, swipe, scroll sideways or use arrow keys</p>
         <div className="flex items-center gap-5">
           <Button type="button" variant="outline" size="icon" aria-label="Previous project" disabled={busy} onClick={() => navigate(-1)} className="rounded-full bg-paper"><ArrowLeft size={18} /></Button>
