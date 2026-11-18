@@ -9,6 +9,9 @@
 - [x] Verify label visibility and navigation on desktop and phones.
 
 ## Experience archive
-- [ ] Add supplied experience records and reusable media placeholders.
-- [ ] Build stacked folders and accessible animated document viewer.
-- [ ] Verify homepage navigation, all documents, keyboard and mobile.
+- [x] Add supplied experience records and reusable media placeholders.
+- [x] Build stacked folders and accessible animated document viewer.
+- [x] Verify homepage navigation, all documents, keyboard and mobile.
+
+## Experience polish
+- [ ] Keep folder tabs from covering the previous folder's role text and click centre.
