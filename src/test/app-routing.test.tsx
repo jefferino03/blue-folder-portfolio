@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("uses the dedicated Projects page instead of the section placeholder", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/projects");
+
+    expect(matches.at(-1)?.routeId).toBe("/projects");
+  });
 });

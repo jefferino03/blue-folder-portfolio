@@ -15,3 +15,9 @@
 
 ## Experience polish
 - [x] Keep folder tabs from covering the previous folder's role text and click centre.- [x] Experience visual brief: compact layout, opaque hover, cardstock look, new colours, lift hover.
+
+## Projects CD collection
+- [x] Build the reusable five-entry project archive, including Photography, with temporary media only.
+- [x] Add the accessible 3D CD carousel, pull-out selection and shared project viewer.
+- [x] Add the responsive Photography gallery with placeholders, enlargement and previous/next navigation.
+- [x] Verify desktop, mobile, keyboard, reduced motion and existing homepage/Experience navigation.

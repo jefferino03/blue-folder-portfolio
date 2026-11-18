@@ -34,3 +34,4 @@ use the editor.
 - Lock archive toggling until the stagger finishes, and remove stagger and spatial motion for reduced-motion visitors; this avoids interrupted reveal sequences.
 - Keep professional records and replaceable media descriptors in browser-safe structured data; reusable Experience views remain static-hosting compatible with no service dependency.
 - Use the dedicated /experience leaf and Radix modal focus management with Motion presence; preserve other section placeholders and return focus after document retraction.
+- Keep project entries and replaceable media descriptors in browser-safe structured data; the CSS 3D CD carousel and shared viewers stay data-driven and static-hosting compatible.
