@@ -68,7 +68,7 @@ export function ArchiveFolder() {
           className="absolute inset-x-0 bottom-0 top-[16%] z-30 origin-bottom rounded-[28px] bg-folder paper-texture shadow-folder outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           initial={false}
           animate={open ? { rotateX: -38, y: "34%", scaleY: 0.72 } : { rotateX: 0, y: "0%", scaleY: 1 }}
-          whileHover={open ? undefined : { y: -6 }}
+          whileHover={open ? {} : { y: -6 }}
           whileTap={{ scale: 0.985 }}
           transition={{ type: "spring", stiffness: 140, damping: 18 }}
         >
