@@ -1,0 +1,93 @@
+export type ArchiveMedia = {
+  label: string;
+  kind: "image" | "video" | "document";
+  caption?: string;
+  src?: string;
+  embedUrl?: string;
+};
+export type ExperienceSection = {
+  title: string;
+  category?: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  media?: ArchiveMedia[];
+};
+export type ExperienceRecord = {
+  id: string;
+  company: string;
+  tab: string;
+  role: string;
+  period: string;
+  color: string;
+  overview: string;
+  upcoming?: boolean;
+  sections: ExperienceSection[];
+  achievements?: { value: number; suffix: string; label: string; months: number }[];
+};
+
+export const experiences: ExperienceRecord[] = [
+  {
+    id: "mbs", company: "Marina Bay Sands", tab: "Marina Bay Sands",
+    role: "Property Marketing Intern", period: "Upcoming", color: "bg-experience-blue", upcoming: true,
+    overview: "My next chapter takes me to Marina Bay Sands, where I will be joining the Property Marketing team. I'm looking forward to gaining exposure to hospitality marketing, campaign planning, and the strategic processes behind integrated marketing initiatives.",
+    sections: [],
+  },
+  {
+    id: "motul", company: "Motul Asia Pacific", tab: "Motul", role: "Regional Employer Branding",
+    period: "May–August 2026", color: "bg-experience-sage",
+    overview: "During my internship with Motul Asia Pacific, I supported regional employer branding and internal communications initiatives across multiple markets. My work involved multimedia production, employee storytelling, campaign planning, and collaboration with regional HR teams.",
+    sections: [
+      {
+        title: "Motul Most Promising Programme 2026", category: "Event Recap & Video Production",
+        media: [{ kind: "video", label: "MMP 2026 Final Video — Coming Soon" }],
+        paragraphs: ["The Motul Most Promising Programme (MMP) 2026 brought participants together for a case challenge focused on developing innovative ideas and fostering collaboration.", "I was responsible for producing and filming a recap video documenting the programme, capturing key moments throughout the challenge and highlighting the experiences and insights gained by its participants.", "The video aimed to bring the programme's journey to life through visual storytelling, showcasing the activities, personal growth, and learning experiences of the contestants."],
+        bullets: ["Video production", "Filming", "Event storytelling"],
+      },
+      {
+        title: "MMP Case Challenge — Winning Team",
+        paragraphs: ["As part of the winning team in the Motul Most Promising Programme case challenge, I contributed to developing and presenting an innovative customer experience centre concept to regional leadership."],
+        media: [
+          { kind: "image", label: "MMP Case Challenge Presentation — Photo Coming Soon", caption: "Presenting the customer experience centre concept." },
+          { kind: "image", label: "MMP Winning Team Photograph — Photo Coming Soon", caption: "The winning case challenge team." },
+        ],
+      },
+      { title: "Behind the Wheel", paragraphs: ["End-to-end video production, from concept development and filming to post-production."], media: [{ kind: "video", label: "Behind the Wheel — Video Coming Soon" }] },
+      { title: "Motul Values", paragraphs: ["Employee storytelling and internal communications."], media: [{ kind: "video", label: "Motul Values — Video Coming Soon" }] },
+      { title: "Life@Motul", paragraphs: ["Employee stories and workplace culture."], media: [{ kind: "image", label: "Life@Motul — Article Coming Soon" }] },
+      { title: "Regional Employer Branding", paragraphs: ["Regional communications and collaboration with HR teams."], media: [{ kind: "image", label: "Regional Employer Branding — Campaign Image Coming Soon" }] },
+      { title: "Employee Onboarding", paragraphs: ["Development of onboarding communications materials."], media: [{ kind: "document", label: "Employee Onboarding — Document Coming Soon" }] },
+    ],
+  },
+  {
+    id: "hogarth", company: "Hogarth / L'Oréal", tab: "Hogarth / L'Oréal", role: "Content Creator / Producer",
+    period: "May–August 2025", color: "bg-experience-rose",
+    overview: "During my time with Hogarth and L'Oréal's LeStudio, I worked on digital-first content production, contributing to creative projects from conceptualisation and storyboarding through filming, editing, and final delivery.",
+    sections: [
+      { title: "Selected Contributions", bullets: ["Produced visual content for social media and campaign use.", "Worked with brands including L'Oréal Paris, Maybelline, Garnier, and 3CE.", "Supported creative workflows through ideation, storyboarding, filming, and post-production.", "Applied AI tools to support selected creative production processes."] },
+      { title: "Selected Work", media: [
+        { kind: "video", label: "Campaign Video — Coming Soon" },
+        { kind: "image", label: "Beauty Content — Coming Soon" },
+        { kind: "image", label: "Behind-the-Scenes Photography — Coming Soon" },
+        { kind: "image", label: "Creative Production Work — Coming Soon" },
+      ] },
+    ],
+  },
+  {
+    id: "artdecor", company: "Artdecor Design Studio", tab: "Artdecor", role: "Marketing Executive",
+    period: "October 2023–March 2024", color: "bg-kraft",
+    overview: "At Artdecor Design Studio, I worked on social media marketing, content creation, and campaign execution, helping strengthen the company's digital presence across platforms including TikTok, Instagram, and Facebook.",
+    achievements: [
+      { value: 400, suffix: "+", label: "TikTok followers gained within three months.", months: 3 },
+      { value: 100, suffix: "+", label: "Leads generated through social media campaigns within two months.", months: 2 },
+    ],
+    sections: [
+      { title: "Selected Contributions", bullets: ["Analysed social media trends and performance data to inform content strategies.", "Collaborated with a three-person team to develop and optimise social media content.", "Supported growth of more than 400 TikTok followers within three months.", "Contributed to social media campaigns that generated over 100 leads within two months.", "Coordinated content planning and filming with multiple subsidiaries.", "Participated in company merchandise design and production sourcing."] },
+      { title: "Selected Work", media: [
+        { kind: "video", label: "Social Media Content — Coming Soon" },
+        { kind: "image", label: "Campaign Visuals — Coming Soon" },
+        { kind: "image", label: "Content Performance Screenshots — Coming Soon" },
+        { kind: "image", label: "Merchandise Design — Coming Soon" },
+      ] },
+    ],
+  },
+];

@@ -32,3 +32,5 @@ use the editor.
 - Keep folder layout and animation in ArchiveFolder and its global semantic surface tokens; a single perspective composition keeps all layers coordinated.
 - Keep archive sticker offsets shared and folder stacking fixed during hover; responsive spread preserves exposed labels without raising a folder over its neighbours.
 - Lock archive toggling until the stagger finishes, and remove stagger and spatial motion for reduced-motion visitors; this avoids interrupted reveal sequences.
+- Keep professional records and replaceable media descriptors in browser-safe structured data; reusable Experience views remain static-hosting compatible with no service dependency.
+- Use the dedicated /experience leaf and Radix modal focus management with Motion presence; preserve other section placeholders and return focus after document retraction.
