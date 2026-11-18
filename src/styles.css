@@ -43,6 +43,7 @@
   --color-experience-blue: var(--experience-blue);
   --color-experience-sage: var(--experience-sage);
   --color-experience-rose: var(--experience-rose);
+  --color-experience-kraft: var(--experience-kraft);
   --color-experience-neutral: var(--experience-neutral);
   --color-experience-close: var(--experience-close);
   --radius-sm: calc(var(--radius) - 4px);
@@ -99,9 +100,14 @@
   --rose: oklch(0.79 0.05 30);
   --mustard: oklch(0.84 0.075 88);
   --paper: oklch(0.99 0.006 95);
-  --experience-blue: oklch(0.812 0.043 235);
-  --experience-sage: oklch(0.773 0.038 149);
-  --experience-rose: oklch(0.777 0.055 24);
+  --experience-blue: oklch(0.763 0.056 237.7);
+  --experience-sage: oklch(0.732 0.050 153.5);
+  --experience-rose: oklch(0.754 0.062 22.4);
+  --experience-kraft: oklch(0.696 0.077 66.7);
+  --card-highlight: oklch(1 0 0 / 0.34);
+  --card-crease: oklch(0.3 0.03 60 / 0.11);
+  --shadow-cardstock: inset 0 1px 0 var(--card-highlight), inset 0 -1px 0 oklch(0.3 0.03 60 / 0.12), 0 1px 0 oklch(0.3 0.03 60 / 0.14), 0 2px 4px oklch(0.3 0.02 60 / 0.08), 0 10px 18px -8px oklch(0.3 0.03 60 / 0.2), 0 22px 36px -18px oklch(0.3 0.03 60 / 0.16);
+  --shadow-cardstock-lift: inset 0 1px 0 var(--card-highlight), inset 0 -1px 0 oklch(0.3 0.03 60 / 0.12), 0 1px 0 oklch(0.3 0.03 60 / 0.14), 0 4px 8px oklch(0.3 0.02 60 / 0.1), 0 16px 26px -10px oklch(0.3 0.03 60 / 0.25), 0 30px 48px -20px oklch(0.3 0.03 60 / 0.2);
   --experience-neutral: oklch(0.952 0.008 100);
   --experience-close: oklch(0.78 0.095 24);
   --experience-dim: oklch(0.31 0 0 / 0.22);
@@ -226,19 +232,23 @@
 @media (max-width: 359px) { .portfolio-heading { font-size: 76px; } .archive-file-label { font-size: 11px; } .archive-composition { width: calc(100% - 40px); --archive-spread: 0.75; } }
 @media (prefers-reduced-motion: reduce) { .archive-file-body { transition: none; } }
 
-.experience-divider { margin-top: -92px; }
+.experience-heading { font-size: clamp(60px, min(11svh, 16vw), 96px); line-height: 1; }
+.experience-intro { margin-top: clamp(16px, 3.5svh, 40px); }
+.experience-stack { --folder-h: clamp(172px, 23svh, 200px); --folder-step: clamp(100px, 13svh, 112px); margin-top: clamp(60px, 8svh, 80px); padding-bottom: clamp(24px, 5svh, 48px); }
+.experience-divider { margin-top: calc(var(--folder-step) - var(--folder-h)); }
 .experience-divider:first-child { margin-top: 0; }
-.experience-folder { height: 230px; box-shadow: var(--shadow-file); transition: box-shadow 200ms ease-out; }
-.experience-folder:hover { box-shadow: var(--shadow-file-lift); }
-.experience-tab { left: 3%; max-width: 94%; white-space: nowrap; }
+.experience-folder { height: var(--folder-h); border-radius: 18px; outline: none; box-shadow: var(--shadow-cardstock); transition: box-shadow 220ms ease-out; }
+.experience-folder:hover, .experience-folder:focus-visible { box-shadow: var(--shadow-cardstock-lift); }
+.experience-folder:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.experience-fold { position: absolute; left: 2px; right: 2px; top: 12px; height: 1px; background: var(--card-crease); box-shadow: 0 1px 0 var(--card-highlight); pointer-events: none; }
+.experience-tab { top: -40px; height: 44px; left: 3%; max-width: 94%; white-space: nowrap; box-shadow: inset 0 1px 0 var(--card-highlight), 0 -1px 3px oklch(0.3 0.03 60 / 0.06); }
 .divider-2 .experience-tab { left: 30%; }
 .divider-3 .experience-tab { left: 49%; }
 .divider-4 .experience-tab { left: 77%; }
 .experience-backdrop { background: var(--experience-dim); }
 .experience-window { top: 6svh; left: max(6vw, calc((100vw - 1120px) / 2)); width: min(88vw, 1120px); height: 88svh; box-shadow: var(--shadow-document); }
 @media (max-width: 639px) {
-  .experience-divider { margin-top: -78px; }
-  .experience-folder { height: 226px; }
+  .experience-stack { --folder-h: 204px; --folder-step: 144px; }
   .experience-tab { font-size: 12px; padding-inline: 14px; }
   .divider-2 .experience-tab { left: 18%; }
   .divider-3 .experience-tab { left: 27%; }

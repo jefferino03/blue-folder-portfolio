@@ -14,4 +14,4 @@
 - [x] Verify homepage navigation, all documents, keyboard and mobile.
 
 ## Experience polish
-- [ ] Keep folder tabs from covering the previous folder's role text and click centre.
+- [x] Keep folder tabs from covering the previous folder's role text and click centre.- [x] Experience visual brief: compact layout, opaque hover, cardstock look, new colours, lift hover.

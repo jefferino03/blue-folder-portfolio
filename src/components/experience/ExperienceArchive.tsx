@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { experiences, type ExperienceRecord } from "@/lib/experience";
 import { MediaGallery } from "./Media";
 
-const MotionButton = motion.create(Button);
 const MotionContent = motion.create(DialogPrimitive.Content);
 const MotionOverlay = motion.create(DialogPrimitive.Overlay);
 
@@ -43,13 +42,14 @@ function ExperienceFolder({ record, index, selected, busy, onSelect }: { record:
   const reduce = useReducedMotion();
   return (
     <motion.div className={`experience-divider divider-${index + 1} relative ${selected ? "is-retrieved" : ""}`} animate={selected && !reduce ? { y: -14, scale: 1.015 } : { y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 220, damping: 28 }}>
-      <MotionButton variant="ghost" aria-label={`Open ${record.company}`} aria-disabled={busy} onClick={(event) => onSelect(event.currentTarget)} whileHover={busy || reduce ? {} : { y: -5 }} className={`experience-folder relative block w-full whitespace-normal rounded-t-[18px] rounded-b-[20px] p-0 text-left text-foreground hover:bg-transparent ${record.color} paper-texture paper-edge`}>
-        <span className={`experience-tab absolute -top-10 flex h-11 items-center rounded-t-xl px-5 text-sm font-semibold ${record.color} paper-texture paper-edge`}>{record.tab}</span>
-        <span className="flex items-start justify-between gap-4 px-6 pt-7 sm:px-9">
-          <span><span className="block font-serif text-xl sm:text-2xl">{record.role}</span><span className="mt-2 block text-xs sm:text-sm">{record.period}</span></span>
+      <motion.button type="button" aria-label={`Open ${record.company}`} aria-disabled={busy} onClick={(event) => onSelect(event.currentTarget)} whileHover={busy || reduce ? {} : { y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} className={`experience-folder relative block w-full cursor-pointer text-left text-foreground ${record.color} paper-texture`}>
+        <span className={`experience-tab absolute flex items-center rounded-t-[14px] px-5 text-sm font-semibold ${record.color} paper-texture`}>{record.tab}</span>
+        <span className="experience-fold" aria-hidden="true" />
+        <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-6 pt-6 sm:px-9">
+          <span><span className="block font-serif text-xl sm:text-2xl">{record.role}</span><span className="mt-1.5 block text-xs sm:text-sm">{record.period}</span></span>
           <span className="flex items-center gap-3 pt-1"><span className="text-xs opacity-60">0{index + 1}</span><ArrowUpRight size={18} strokeWidth={1.4} aria-hidden="true" /></span>
         </span>
-      </MotionButton>
+      </motion.button>
     </motion.div>
   );
 }
@@ -66,14 +66,14 @@ export function ExperienceArchive() {
     setOpen(true);
   };
   return (
-    <main className="min-h-screen px-6 py-8 sm:px-12">
+    <main className="min-h-screen px-6 py-6 sm:px-12 sm:py-8">
       <header className="flex items-center justify-between gap-4">
         <Button asChild variant="link" className="h-auto p-0 text-foreground text-xs font-semibold tracking-[0.16em]"><Link to="/"><ArrowLeft size={16} />JEFF.ARCHIVE</Link></Button>
         <span className="text-xs text-muted-foreground">FILE 01 / EXPERIENCE</span>
       </header>
-      <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mx-auto max-w-5xl">
-        <div className="mt-12 sm:mt-16"><h1 className="font-serif text-6xl leading-none sm:text-8xl">Experience</h1><p className="mt-5 text-base text-muted-foreground">A collection of chapters, people, and work.</p></div>
-        <section aria-label="Professional experience folders" className="experience-stack mt-24 pb-16 sm:mt-28">
+      <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mx-auto w-full max-w-[1120px] lg:w-[80%]">
+        <div className="experience-intro"><h1 className="experience-heading font-serif">Experience</h1><p className="mt-3 text-base text-muted-foreground">A collection of chapters, people, and work.</p></div>
+        <section aria-label="Professional experience folders" className="experience-stack">
           {experiences.map((record, index) => <ExperienceFolder key={record.id} record={record} index={index} selected={open && selected?.id === record.id} busy={selected !== null} onSelect={(element) => select(record, element)} />)}
         </section>
       </motion.div>

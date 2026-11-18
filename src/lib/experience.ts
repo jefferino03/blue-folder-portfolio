@@ -74,7 +74,7 @@ export const experiences: ExperienceRecord[] = [
   },
   {
     id: "artdecor", company: "Artdecor Design Studio", tab: "Artdecor", role: "Marketing Executive",
-    period: "October 2023–March 2024", color: "bg-kraft",
+    period: "October 2023–March 2024", color: "bg-experience-kraft",
     overview: "At Artdecor Design Studio, I worked on social media marketing, content creation, and campaign execution, helping strengthen the company's digital presence across platforms including TikTok, Instagram, and Facebook.",
     achievements: [
       { value: 400, suffix: "+", label: "TikTok followers gained within three months.", months: 3 },
