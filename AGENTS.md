@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep folder layout and animation in ArchiveFolder and its global semantic surface tokens; a single perspective composition keeps all layers coordinated.
+- Keep archive sticker offsets shared and folder stacking fixed during hover; responsive spread preserves exposed labels without raising a folder over its neighbours.
 - Lock archive toggling until the stagger finishes, and remove stagger and spatial motion for reduced-motion visitors; this avoids interrupted reveal sequences.

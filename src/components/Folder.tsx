@@ -55,10 +55,10 @@ export function ArchiveFolder() {
               className="archive-file absolute left-[27%] top-[12%] h-[60%] w-[46%]"
               initial={false}
               animate={open
-                ? { y: `${s.y * 0.55}%`, x: `${s.x * 1.65}%`, rotate: reduce ? 0 : s.rotate, scale: 1, opacity: 1 }
+                ? { y: `${s.y * 0.55}%`, x: `calc(${s.x * 1.65}% * var(--archive-spread))`, rotate: reduce ? 0 : s.rotate, scale: 1, opacity: 1 }
                 : { y: "20%", x: "0%", rotate: 0, scale: 0.94, opacity: 0 }}
               transition={reduce ? { duration: 0.1 } : { type: "spring", stiffness: 180, damping: 25, delay: open ? 0.12 + i * 0.065 : (3 - i) * 0.045 }}
-              style={{ zIndex: selected === s.slug && !moving ? 25 : 10 + i, pointerEvents: open ? "auto" : "none" }}
+              style={{ zIndex: 10 + i, pointerEvents: open ? "auto" : "none" }}
             >
               <Link
                 to="/$section"
@@ -71,10 +71,10 @@ export function ArchiveFolder() {
                 onBlur={() => setSelected(null)}
                 className="group relative block h-full w-full rounded-[22px] outline-none focus-visible:ring-4 focus-visible:ring-ring"
               >
-                <motion.div animate={{ y: selected === s.slug && !moving && !reduce ? -12 : 0, scale: selected === s.slug && !moving && !reduce ? 1.025 : 1 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className={`archive-file-surface relative h-full w-full ${selected === s.slug && !moving ? "is-selected" : ""}`}>
+                <motion.div animate={{ y: selected === s.slug && !moving && !reduce ? -5 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className={`archive-file-surface relative h-full w-full ${selected === s.slug && !moving ? "is-selected" : ""}`}>
                   <div className={`absolute left-[8%] -top-[10%] h-[16%] w-[42%] rounded-t-[16px] ${s.color} paper-texture paper-edge`} />
                   <div className={`archive-file-body absolute inset-0 rounded-[22px] ${s.color} paper-texture paper-edge`} />
-                  <span className="archive-file-label absolute top-[12%] left-[7%] rounded-md bg-paper px-2 py-1 font-serif text-foreground shadow-small">
+                  <span className="archive-file-label absolute rounded-md bg-paper px-2 py-1 font-serif text-foreground shadow-small">
                     {s.label}
                   </span>
                 </motion.div>
