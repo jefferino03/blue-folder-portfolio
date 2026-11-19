@@ -44,6 +44,11 @@
 - [x] Connect the existing homepage Contact folder without changing the archive appearance or animation.
 - [x] Verify email/LinkedIn actions, résumé placeholder, focus, scrolling and mobile layouts on every page.
 
+## MMP 2026 media
+- [x] Embed the supplied MMP 2026 recap video in its existing media placeholder.
+- [x] Add the presentation and winning-team photos to the MMP case challenge section.
+- [x] Verify playback, photo rendering, captions and responsive layouts.
+
 ## LinkedIn contact row
 - [x] Point the row at the trailing-slash profile URL and open it with target="_blank" and rel="noopener noreferrer".
 - [x] Keep the whole row clickable with a pointer cursor, hover lift and keyboard focus ring, plus a fallback when an embedded frame blocks new tabs.

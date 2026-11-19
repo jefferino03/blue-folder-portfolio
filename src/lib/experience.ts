@@ -1,3 +1,7 @@
+import mmp2026Video from "@/assets/mmp-2026-final-video.mp4.asset.json";
+import mmpPresentationPhoto from "@/assets/mmp-case-challenge-presentation.jpeg.asset.json";
+import mmpWinningTeamPhoto from "@/assets/mmp-winning-team.jpeg.asset.json";
+
 export type ArchiveMedia = {
   label: string;
   kind: "image" | "video" | "document";
@@ -39,7 +43,7 @@ export const experiences: ExperienceRecord[] = [
     sections: [
       {
         title: "Motul Most Promising Programme 2026", category: "Event Recap & Video Production",
-        media: [{ kind: "video", label: "MMP 2026 Final Video — Coming Soon" }],
+        media: [{ kind: "video", label: "MMP 2026 Final Video", src: mmp2026Video.url, caption: "Motul Most Promising Programme 2026 recap." }],
         paragraphs: ["The Motul Most Promising Programme (MMP) 2026 brought participants together for a case challenge focused on developing innovative ideas and fostering collaboration.", "I was responsible for producing and filming a recap video documenting the programme, capturing key moments throughout the challenge and highlighting the experiences and insights gained by its participants.", "The video aimed to bring the programme's journey to life through visual storytelling, showcasing the activities, personal growth, and learning experiences of the contestants."],
         bullets: ["Video production", "Filming", "Event storytelling"],
       },
@@ -47,8 +51,8 @@ export const experiences: ExperienceRecord[] = [
         title: "MMP Case Challenge — Winning Team",
         paragraphs: ["As part of the winning team in the Motul Most Promising Programme case challenge, I contributed to developing and presenting an innovative customer experience centre concept to regional leadership."],
         media: [
-          { kind: "image", label: "MMP Case Challenge Presentation — Photo Coming Soon", caption: "Presenting the customer experience centre concept." },
-          { kind: "image", label: "MMP Winning Team Photograph — Photo Coming Soon", caption: "The winning case challenge team." },
+          { kind: "image", label: "MMP case challenge presentation", src: mmpPresentationPhoto.url, caption: "Presenting the customer experience centre concept." },
+          { kind: "image", label: "MMP winning team photograph", src: mmpWinningTeamPhoto.url, caption: "The winning case challenge team." },
         ],
       },
       { title: "Behind the Wheel", paragraphs: ["End-to-end video production, from concept development and filming to post-production."], media: [{ kind: "video", label: "Behind the Wheel — Video Coming Soon" }] },
