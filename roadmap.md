@@ -28,3 +28,8 @@
 - [x] Hide desktop/tablet bottom controls and add non-interactive floating labels on hover and keyboard focus.
 - [x] Keep mobile controls, tighten their spacing, and preserve swipe, tap and touch-friendly navigation.
 - [x] Verify desktop, hover-capable and touch tablets, mobile, keyboard, reduced motion and all project viewers.
+
+## Rearmost CD interaction fix
+- [x] Move floating labels into a screen-space 2D overlay with viewport-safe positioning.
+- [x] Stabilise hover elevation and pull-out behaviour for every carousel depth.
+- [x] Verify every project in the rearmost position, rapid hover changes, keyboard, touch, mobile and project opening.

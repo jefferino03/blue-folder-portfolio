@@ -20,15 +20,20 @@ type CdCaseProps = {
   active: boolean;
   pulling: boolean;
   busy: boolean;
+  elevated: boolean;
+  onHoverStart: (id: string) => void;
+  onHoverEnd: (id: string) => void;
+  onFocusStart: (id: string) => void;
+  onFocusEnd: (id: string) => void;
   onOpen: (project: ProjectRecord, index: number, element: HTMLButtonElement, interaction: CdInteraction) => void;
 };
 
-export function CdCase({ project, index, total, offset, active, pulling, busy, onOpen }: CdCaseProps) {
+export function CdCase({ project, index, total, offset, active, pulling, busy, elevated, onHoverStart, onHoverEnd, onFocusStart, onFocusEnd, onOpen }: CdCaseProps) {
   const Icon = coverIcons[project.coverTheme];
   const style = {
     "--cd-depth": offset,
     "--cd-opacity": offset > 3 ? 0.55 : 1,
-    zIndex: pulling ? 40 : 30 - offset,
+    zIndex: pulling ? 40 : elevated ? 35 : 30 - offset,
   } as CSSProperties;
 
   return (
@@ -39,6 +44,10 @@ export function CdCase({ project, index, total, offset, active, pulling, busy, o
       aria-label={`Open ${project.title}, project ${index + 1} of ${total}`}
       aria-current={active ? "true" : undefined}
       disabled={busy}
+      onMouseEnter={() => onHoverStart(project.id)}
+      onMouseLeave={() => onHoverEnd(project.id)}
+      onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) onFocusStart(project.id); }}
+      onBlur={() => onFocusEnd(project.id)}
       onClick={(event) => {
         const pointerType = event.nativeEvent instanceof PointerEvent ? event.nativeEvent.pointerType : "";
         const interaction: CdInteraction = event.detail === 0 ? "keyboard" : pointerType === "touch" ? "touch" : "mouse";
@@ -48,10 +57,6 @@ export function CdCase({ project, index, total, offset, active, pulling, busy, o
       className={`project-cd-position cursor-pointer text-left outline-none disabled:cursor-wait ${active ? "is-active" : ""} ${pulling ? "is-retrieved" : ""}`}
     >
       <span className="project-cd-body">
-        <span className="project-cd-label" aria-hidden="true">
-          <span className="project-cd-label-title">{project.title}</span>
-          <span className="project-cd-label-meta">{project.category} · {String(index + 1).padStart(2, "0")}</span>
-        </span>
         <span className="project-cd-face project-cd-back" aria-hidden="true" />
         <span className="project-cd-side project-cd-side-left" aria-hidden="true" />
         <span className="project-cd-side project-cd-side-right" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ProjectRecord } from "@/lib/projects";
@@ -18,10 +18,99 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
   const suppressClick = useRef(false);
   const suppressionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastWheel = useRef(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const elevationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const labelInteraction = useRef<{ hovered: string | null; focused: string | null }>({ hovered: null, focused: null });
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [elevatedId, setElevatedId] = useState<string | null>(null);
+  const labelId = busy ? null : hoveredId ?? focusedId;
+  const labelIndex = labelId ? projects.findIndex((project) => project.id === labelId) : -1;
+  const labelProject = labelIndex >= 0 ? projects[labelIndex] : undefined;
 
   useEffect(() => () => {
     if (suppressionTimer.current) clearTimeout(suppressionTimer.current);
+    if (elevationTimer.current) clearTimeout(elevationTimer.current);
   }, []);
+
+  useEffect(() => {
+    if (!labelId) return;
+    let animationFrame = 0;
+    const positionLabel = () => {
+      const label = labelRef.current;
+      const frame = stageRef.current?.querySelector<HTMLElement>(`[data-project-id="${labelId}"] .project-cd-frame`);
+      if (label && frame) {
+        const rect = frame.getBoundingClientRect();
+        const width = label.offsetWidth;
+        const height = label.offsetHeight;
+        const padding = 12;
+        const gap = 20;
+        const maxLeft = Math.max(padding, window.innerWidth - width - padding);
+        let left = Math.min(Math.max(rect.left + (rect.width - width) / 2, padding), maxLeft);
+        const above = rect.top - gap - height;
+        const below = rect.bottom + gap;
+        const top = above >= padding ? above : Math.min(Math.max(padding, below), Math.max(padding, window.innerHeight - height - padding));
+
+        const introText = document.querySelectorAll<HTMLElement>(".projects-intro h1, .projects-intro p");
+        for (const element of introText) {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const text = range.getBoundingClientRect();
+          const overlaps = left < text.right && left + width > text.left && top < text.bottom && top + height > text.top;
+          if (overlaps && text.right + gap + width <= window.innerWidth - padding) left = Math.max(left, text.right + gap);
+        }
+        left = Math.min(left, maxLeft);
+        label.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+        label.style.opacity = "1";
+      }
+      animationFrame = requestAnimationFrame(positionLabel);
+    };
+    positionLabel();
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      if (labelRef.current) labelRef.current.style.opacity = "0";
+    };
+  }, [labelId]);
+
+  const elevate = (id: string) => {
+    if (elevationTimer.current) clearTimeout(elevationTimer.current);
+    setElevatedId(id);
+  };
+
+  const settleElevation = (id: string) => {
+    const next = labelInteraction.current.hovered ?? labelInteraction.current.focused;
+    if (next) {
+      elevate(next);
+      return;
+    }
+    if (elevationTimer.current) clearTimeout(elevationTimer.current);
+    elevationTimer.current = setTimeout(() => {
+      setElevatedId((current) => current === id ? null : current);
+    }, 450);
+  };
+
+  const onHoverStart = (id: string) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    labelInteraction.current.hovered = id;
+    setHoveredId(id);
+    elevate(id);
+  };
+  const onHoverEnd = (id: string) => {
+    if (labelInteraction.current.hovered === id) labelInteraction.current.hovered = null;
+    setHoveredId((current) => current === id ? null : current);
+    settleElevation(id);
+  };
+  const onFocusStart = (id: string) => {
+    labelInteraction.current.focused = id;
+    setFocusedId(id);
+    elevate(id);
+  };
+  const onFocusEnd = (id: string) => {
+    if (labelInteraction.current.focused === id) labelInteraction.current.focused = null;
+    setFocusedId((current) => current === id ? null : current);
+    settleElevation(id);
+  };
 
   const navigate = (direction: number) => {
     if (busy) return;
@@ -72,6 +161,7 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
   return (
     <section className="projects-carousel" aria-label="Interactive project CD collection">
       <div
+        ref={stageRef}
         className={`project-cd-stage relative outline-none ${busy ? "is-pulling" : ""}`}
         role="region"
         aria-roledescription="carousel"
@@ -109,12 +199,24 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
               active={offset === 0}
               pulling={selectedId === project.id}
               busy={busy}
+              elevated={elevatedId === project.id}
+              onHoverStart={onHoverStart}
+              onHoverEnd={onHoverEnd}
+              onFocusStart={onFocusStart}
+              onFocusEnd={onFocusEnd}
               onOpen={openProject}
             />
           );
         })}
         </div>
       </div>
+
+      {labelProject && (
+        <span ref={labelRef} className="project-cd-label" data-label-for={labelProject.id} aria-hidden="true">
+          <span className="project-cd-label-title">{labelProject.title}</span>
+          <span className="project-cd-label-meta">{labelProject.category} · {String(labelIndex + 1).padStart(2, "0")}</span>
+        </span>
+      )}
 
       <div className="projects-carousel-controls mx-auto flex max-w-[1120px] flex-col items-center gap-2">
         <div className="flex items-center gap-5">
