@@ -38,3 +38,8 @@
 - [x] Add the editable personal dossier content and labelled photo placeholders.
 - [x] Build the dedicated About Me page with subtle scrapbook details and reduced-motion reveals.
 - [x] Verify homepage navigation, supplied copy, desktop/mobile layout and existing sections.
+
+## Global contact window
+- [x] Add the shared contact configuration, accessible dialog and persistent navigation button.
+- [x] Connect the existing homepage Contact folder without changing the archive appearance or animation.
+- [x] Verify email/LinkedIn actions, résumé placeholder, focus, scrolling and mobile layouts on every page.

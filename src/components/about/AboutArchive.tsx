@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  ArrowLeft,
   Camera,
   Clapperboard,
   Image as ImageIcon,
@@ -10,7 +8,7 @@ import {
   Plane,
   Scissors,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArchiveHeader } from "@/components/ArchiveHeader";
 import {
   aboutInterests,
   aboutPhotos,
@@ -97,15 +95,7 @@ export function AboutArchive() {
 
   return (
     <main className="about-page min-h-screen px-6 py-6 sm:px-12 sm:py-8">
-      <header className="flex items-center justify-between gap-4">
-        <Button asChild variant="link" className="h-auto p-0 text-xs font-semibold tracking-[0.16em] text-foreground">
-          <Link to="/">
-            <ArrowLeft size={16} />
-            JEFF.ARCHIVE
-          </Link>
-        </Button>
-        <span className="text-xs text-muted-foreground">FILE 03 / ABOUT ME</span>
-      </header>
+      <ArchiveHeader fileLabel="FILE 03 / ABOUT ME" />
 
       <div className="mx-auto w-full max-w-[1120px] lg:w-[92%]">
         <motion.div

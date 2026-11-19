@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ContactProvider } from "@/components/contact/ContactContext";
+import { ContactWindow } from "@/components/contact/ContactWindow";
 
 function NotFoundComponent() {
   return (
@@ -123,8 +125,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ContactProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <ContactWindow />
+      </ContactProvider>
     </QueryClientProvider>
   );
 }

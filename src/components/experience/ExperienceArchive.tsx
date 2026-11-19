@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowUpRight, Minus, Square, X } from "lucide-react";
+import { ArrowUpRight, Minus, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { experiences, type ExperienceRecord } from "@/lib/experience";
 import { MediaGallery } from "./Media";
 
@@ -67,10 +67,7 @@ export function ExperienceArchive() {
   };
   return (
     <main className="min-h-screen px-6 py-6 sm:px-12 sm:py-8">
-      <header className="flex items-center justify-between gap-4">
-        <Button asChild variant="link" className="h-auto p-0 text-foreground text-xs font-semibold tracking-[0.16em]"><Link to="/"><ArrowLeft size={16} />JEFF.ARCHIVE</Link></Button>
-        <span className="text-xs text-muted-foreground">FILE 01 / EXPERIENCE</span>
-      </header>
+      <ArchiveHeader fileLabel="FILE 01 / EXPERIENCE" />
       <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mx-auto w-full max-w-[1120px] lg:w-[80%]">
         <div className="experience-intro"><h1 className="experience-heading font-serif">Experience</h1><p className="mt-3 text-base text-muted-foreground">A collection of chapters, people, and work.</p></div>
         <section aria-label="Professional experience folders" className="experience-stack">

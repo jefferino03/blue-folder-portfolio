@@ -36,3 +36,4 @@ use the editor.
 - Use the dedicated /experience leaf and Radix modal focus management with Motion presence; preserve other section placeholders and return focus after document retraction.
 - Keep project entries and replaceable media descriptors in browser-safe structured data; the CSS 3D CD carousel and shared viewers stay data-driven and static-hosting compatible.
 - Keep About Me copy and replaceable photo descriptors in browser-safe structured data; the dedicated dossier route uses subtle Motion reveals and remains static-hosting compatible.
+- Keep contact details in browser-safe configuration and use the shared ContactProvider/ContactWindow for both navigation and the homepage folder; preserve modal focus return and static hosting.

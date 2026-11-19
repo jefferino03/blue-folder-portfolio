@@ -3,8 +3,23 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { sections } from "@/lib/sections";
 import { Button } from "@/components/ui/button";
+import { useContact } from "@/components/contact/ContactContext";
 
 const MotionButton = motion.create(Button);
+
+type ArchiveSection = (typeof sections)[number];
+
+function ArchiveFileSurface({ section, selected, moving, reduce }: { section: ArchiveSection; selected: boolean; moving: boolean; reduce: boolean }) {
+  return (
+    <motion.div animate={{ y: selected && !moving && !reduce ? -5 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className={`archive-file-surface relative h-full w-full ${selected && !moving ? "is-selected" : ""}`}>
+      <div className={`absolute left-[8%] -top-[10%] h-[16%] w-[42%] rounded-t-[16px] ${section.color} paper-texture paper-edge`} />
+      <div className={`archive-file-body absolute inset-0 rounded-[22px] ${section.color} paper-texture paper-edge`} />
+      <span className="archive-file-label absolute rounded-md bg-paper px-2 py-1 font-serif text-foreground shadow-small">
+        {section.label}
+      </span>
+    </motion.div>
+  );
+}
 
 export function ArchiveFolder() {
   const [open, setOpen] = useState(false);
@@ -13,6 +28,7 @@ export function ArchiveFolder() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const locked = useRef(false);
   const reduce = useReducedMotion();
+  const { openContact } = useContact();
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const ref = useRef<HTMLDivElement>(null);
   const mx = useMotionValue(0);
@@ -60,25 +76,37 @@ export function ArchiveFolder() {
               transition={reduce ? { duration: 0.1 } : { type: "spring", stiffness: 180, damping: 25, delay: open ? 0.12 + i * 0.065 : (3 - i) * 0.045 }}
               style={{ zIndex: 10 + i, pointerEvents: open ? "auto" : "none" }}
             >
-              <Link
-                to="/$section"
-                params={{ section: s.slug }}
-                tabIndex={open ? 0 : -1}
-                aria-hidden={!open}
-                onPointerEnter={() => { if (!moving) setSelected(s.slug); }}
-                onPointerLeave={() => setSelected(null)}
-                onFocus={() => { if (!moving) setSelected(s.slug); }}
-                onBlur={() => setSelected(null)}
-                className="group relative block h-full w-full rounded-[22px] outline-none focus-visible:ring-4 focus-visible:ring-ring"
-              >
-                <motion.div animate={{ y: selected === s.slug && !moving && !reduce ? -5 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className={`archive-file-surface relative h-full w-full ${selected === s.slug && !moving ? "is-selected" : ""}`}>
-                  <div className={`absolute left-[8%] -top-[10%] h-[16%] w-[42%] rounded-t-[16px] ${s.color} paper-texture paper-edge`} />
-                  <div className={`archive-file-body absolute inset-0 rounded-[22px] ${s.color} paper-texture paper-edge`} />
-                  <span className="archive-file-label absolute rounded-md bg-paper px-2 py-1 font-serif text-foreground shadow-small">
-                    {s.label}
-                  </span>
-                </motion.div>
-              </Link>
+              {s.slug === "contact" ? (
+                <button
+                  type="button"
+                  aria-label="Open contact information"
+                  aria-haspopup="dialog"
+                  tabIndex={open ? 0 : -1}
+                  aria-hidden={!open}
+                  onClick={(event) => openContact(event.currentTarget)}
+                  onPointerEnter={() => { if (!moving) setSelected(s.slug); }}
+                  onPointerLeave={() => setSelected(null)}
+                  onFocus={() => { if (!moving) setSelected(s.slug); }}
+                  onBlur={() => setSelected(null)}
+                  className="group relative block h-full w-full cursor-pointer rounded-[22px] text-left outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                >
+                  <ArchiveFileSurface section={s} selected={selected === s.slug} moving={moving} reduce={reduce ?? false} />
+                </button>
+              ) : (
+                <Link
+                  to="/$section"
+                  params={{ section: s.slug }}
+                  tabIndex={open ? 0 : -1}
+                  aria-hidden={!open}
+                  onPointerEnter={() => { if (!moving) setSelected(s.slug); }}
+                  onPointerLeave={() => setSelected(null)}
+                  onFocus={() => { if (!moving) setSelected(s.slug); }}
+                  onBlur={() => setSelected(null)}
+                  className="group relative block h-full w-full rounded-[22px] outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                >
+                  <ArchiveFileSurface section={s} selected={selected === s.slug} moving={moving} reduce={reduce ?? false} />
+                </Link>
+              )}
             </motion.div>
           ))}
         </div>

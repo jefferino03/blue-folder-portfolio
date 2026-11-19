@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArchiveFolder } from "@/components/Folder";
+import { ArchiveHeader } from "@/components/ArchiveHeader";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,10 +19,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="archive-home min-h-screen px-6 py-8 sm:px-12">
-      <header className="flex items-center justify-between text-sm font-semibold tracking-[0.2em]">
-        <span>JEFF.ARCHIVE</span>
-        <span className="text-muted-foreground">EST. 2026</span>
-      </header>
+      <ArchiveHeader fileLabel="EST. 2026" home />
       <section className="mx-auto mt-10 max-w-6xl">
         <h1 className="portfolio-heading font-serif leading-[0.85]">Portfolio</h1>
         <p className="mt-4 max-w-md text-lg text-muted-foreground sm:ml-2">

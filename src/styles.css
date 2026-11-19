@@ -456,3 +456,68 @@
   .about-polaroid:hover { transform: rotate(-3deg); }
   .about-interest:hover { transform: none; }
 }
+
+/* Global contact: sticky archive navigation and one shared contact.app dialog. */
+.archive-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 44px;
+  isolation: isolate;
+}
+.archive-site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8px -12px;
+  border-radius: 0 0 16px 16px;
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+.global-contact-button {
+  box-shadow: none;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.global-contact-button:hover {
+  box-shadow: var(--shadow-small);
+  transform: translateY(-2px);
+}
+.global-contact-text { display: none; }
+.contact-backdrop { background: var(--experience-dim); }
+.contact-window {
+  inset: 0;
+  width: min(calc(100vw - 48px), 520px);
+  height: fit-content;
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  box-shadow: var(--shadow-document);
+}
+.contact-option {
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+a.contact-option:hover {
+  border-color: var(--sky);
+  box-shadow: var(--shadow-small);
+  transform: translateY(-2px);
+}
+.contact-option.is-disabled { cursor: default; }
+
+@media (min-width: 640px) {
+  .archive-site-header { min-height: 36px; }
+  .global-contact-text { display: inline; }
+}
+@media (max-width: 639px) {
+  .contact-window { width: calc(100vw - 32px); max-height: calc(100svh - 32px); }
+}
+@media (max-width: 359px) {
+  .archive-site-header { gap: 8px; }
+  .archive-back-link { font-size: 10px; letter-spacing: 0.1em; }
+  .archive-home-brand { font-size: 11px; letter-spacing: 0.14em; }
+  .archive-header-file { font-size: 9px; letter-spacing: 0.02em; }
+  .experience-heading { font-size: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .global-contact-button, .contact-option, .contact-option svg { transition: none; }
+  .global-contact-button:hover, a.contact-option:hover { transform: none; }
+  .contact-option svg { transform: none; }
+}
