@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { sections } from "@/lib/sections";
 import { Button } from "@/components/ui/button";
 import { useContact } from "@/components/contact/ContactContext";
+import { useArchive } from "@/components/ArchiveContext";
 
 const MotionButton = motion.create(Button);
 
@@ -22,7 +23,7 @@ function ArchiveFileSurface({ section, selected, moving, reduce }: { section: Ar
 }
 
 export function ArchiveFolder() {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen } = useArchive();
   const [moving, setMoving] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -48,7 +49,7 @@ export function ArchiveFolder() {
     locked.current = true;
     setMoving(true);
     setSelected(null);
-    setOpen((o) => !o);
+    setOpen(!open);
     reset();
     timer.current = setTimeout(() => {
       locked.current = false;

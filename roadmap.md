@@ -44,6 +44,11 @@
 - [x] Connect the existing homepage Contact folder without changing the archive appearance or animation.
 - [x] Verify email/LinkedIn actions, résumé placeholder, focus, scrolling and mobile layouts on every page.
 
+## Preserve open archive state
+- [x] Keep the homepage archive open across internal navigation and browser Back without replaying its opening animation.
+- [x] Preserve manual close/reopen behaviour and session-only refresh persistence without a closed-state flash.
+- [x] Verify first visit, Experience/Projects/About returns, browser Back, refresh, rapid navigation and reduced motion.
+
 ## MMP 2026 media
 - [x] Embed the supplied MMP 2026 recap video in its existing media placeholder.
 - [x] Add the presentation and winning-team photos to the MMP case challenge section.
