@@ -7,7 +7,7 @@ export const contactConfig = {
   linkedIn: {
     label: "LinkedIn",
     value: "View LinkedIn profile",
-    href: "https://www.linkedin.com/in/pang-jin-kai-a268aa310",
+    href: "https://www.linkedin.com/in/pang-jin-kai-a268aa310/",
   },
   resume: {
     label: "Résumé",
@@ -15,4 +15,10 @@ export const contactConfig = {
     available: false,
     status: "Coming Soon",
   },
+} as const;
+
+/** Attributes every externally linked contact row carries. */
+export const externalContactLinkProps = {
+  target: "_blank",
+  rel: "noopener noreferrer",
 } as const;

@@ -43,3 +43,8 @@
 - [x] Add the shared contact configuration, accessible dialog and persistent navigation button.
 - [x] Connect the existing homepage Contact folder without changing the archive appearance or animation.
 - [x] Verify email/LinkedIn actions, résumé placeholder, focus, scrolling and mobile layouts on every page.
+
+## LinkedIn contact row
+- [x] Point the row at the trailing-slash profile URL and open it with target="_blank" and rel="noopener noreferrer".
+- [x] Keep the whole row clickable with a pointer cursor, hover lift and keyboard focus ring, plus a fallback when an embedded frame blocks new tabs.
+- [x] Verify the profile opens in one new tab on desktop, tablet and phone, by mouse and keyboard, with email and résumé untouched.

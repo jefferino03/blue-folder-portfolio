@@ -2,7 +2,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, FileText, Linkedin, Mail, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { contactConfig } from "@/lib/contact";
+import { contactConfig, externalContactLinkProps } from "@/lib/contact";
 import { useContact } from "./ContactContext";
 
 const MotionOverlay = motion.create(DialogPrimitive.Overlay);
@@ -21,12 +21,37 @@ function ContactLink({
   href: string;
   external?: boolean;
 }) {
+  const openExternally = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!external) return;
+    // Keyboard activation and modifier clicks keep the browser's native link behaviour.
+    if (
+      event.defaultPrevented ||
+      event.detail === 0 ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const tab = window.open("about:blank", "_blank");
+    if (tab) {
+      tab.opener = null;
+      tab.location.href = href;
+      return;
+    }
+    // Embedded previews can block new tabs: ask the host window to navigate instead.
+    window.open(href, "_top");
+  };
+
   return (
     <a
       href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noreferrer" : undefined}
-      className="contact-option group flex min-h-[72px] items-center gap-3 rounded-2xl border border-border bg-experience-neutral p-3.5 text-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring sm:gap-4 sm:p-4"
+      onClick={openExternally}
+      {...(external ? externalContactLinkProps : {})}
+      className="contact-option group flex min-h-[72px] cursor-pointer items-center gap-3 rounded-2xl border border-border bg-experience-neutral p-3.5 text-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring sm:gap-4 sm:p-4"
     >
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky/50">
         {icon}
