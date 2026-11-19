@@ -7,6 +7,7 @@ import {
   Paperclip,
   Plane,
   Scissors,
+  Shirt,
 } from "lucide-react";
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import {
@@ -22,6 +23,7 @@ const interestIcons = {
   camera: Camera,
   travel: Plane,
   craft: Scissors,
+  fashion: Shirt,
 };
 
 function Reveal({
@@ -77,7 +79,7 @@ function PhotoSurface({ photo, profile = false }: { photo: AboutPhoto; profile?:
 function InterestCard({ interest, index }: { interest: AboutInterest; index: number }) {
   const Icon = interestIcons[interest.icon];
   return (
-    <li className="about-interest rounded-2xl border border-border bg-experience-neutral p-5 shadow-small">
+    <li className={`about-interest rounded-2xl border border-border bg-experience-neutral p-5 shadow-small lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""} ${index === 4 ? "sm:col-span-2 sm:w-1/2 sm:justify-self-center lg:col-span-2 lg:col-start-4 lg:w-full" : ""}`}>
       <div className="flex items-start justify-between gap-4">
         <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${interest.accent}`}>
           <Icon size={21} strokeWidth={1.35} aria-hidden="true" />
@@ -184,7 +186,7 @@ export function AboutArchive() {
                   </div>
                   <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">A few creative outlets that keep my curiosity occupied.</p>
                 </div>
-                <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
                   {aboutInterests.map((interest, index) => <InterestCard key={interest.id} interest={interest} index={index} />)}
                 </ul>
               </section>

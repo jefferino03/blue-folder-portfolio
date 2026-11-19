@@ -51,16 +51,23 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
                 <aside className="border-t border-border p-6 sm:p-9 lg:min-h-0 lg:overflow-y-auto lg:border-l lg:border-t-0">
                   <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{project.category}{project.year ? ` / ${project.year}` : ""}</p>
                   <DialogPrimitive.Title className="mt-4 font-serif text-4xl leading-[1.05] sm:text-5xl">{project.title}</DialogPrimitive.Title>
-                  <DialogPrimitive.Description className="mt-6 text-base leading-[1.8] text-muted-foreground">{project.description}</DialogPrimitive.Description>
+                  {project.subtitle && <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{project.subtitle}</p>}
+                  <DialogPrimitive.Description className="mt-6 whitespace-pre-line text-base leading-[1.8] text-muted-foreground">{project.description}</DialogPrimitive.Description>
                   <section className="mt-9 border-t border-border pt-7">
                     <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Creative process</h2>
                     <p className="mt-3 text-sm leading-[1.8]">{project.creativeProcess}</p>
                   </section>
                   <section className="mt-8 border-t border-border pt-7">
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Personal contributions</h2>
-                    <p className="mt-3 text-sm leading-[1.8]">{project.role}</p>
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{project.contributions ? "My contributions" : "Personal contributions"}</h2>
+                    {project.contributions ? (
+                      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-[1.8]">
+                        {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+                      </ul>
+                    ) : (
+                      <p className="mt-3 text-sm leading-[1.8]">{project.role}</p>
+                    )}
                   </section>
-                  {project.temporary && <p className="mt-9 rounded-lg border border-border bg-experience-neutral p-4 text-xs leading-relaxed text-muted-foreground">Temporary project entry. Artwork, media and written content are placeholders to be replaced later.</p>}
+                  {project.temporary && <p className="mt-9 rounded-lg border border-border bg-experience-neutral p-4 text-xs leading-relaxed text-muted-foreground">{project.temporaryNote ?? "Temporary project entry. Artwork, media and written content are placeholders to be replaced later."}</p>}
                   <footer className="mt-10 border-t border-border pt-5 text-[10px] tracking-[0.12em] text-muted-foreground">JEFF.ARCHIVE / PROJECTS</footer>
                 </aside>
               </div>

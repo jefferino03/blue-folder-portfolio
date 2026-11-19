@@ -3,14 +3,14 @@ import { projects } from "@/lib/projects";
 
 describe("Project archive data", () => {
   it("stores Photography as the fifth image-gallery project", () => {
-    expect(projects).toHaveLength(5);
+    expect(projects).toHaveLength(6);
     expect(projects[4]).toMatchObject({
       id: "photography",
       title: "Photography",
       category: "Photography",
       mediaType: "Image gallery",
     });
-    expect(new Set(projects.map((project) => project.id)).size).toBe(5);
+    expect(new Set(projects.map((project) => project.id)).size).toBe(6);
   });
 
   it("uses replaceable high-resolution Photography placeholders in both orientations", () => {
@@ -20,5 +20,18 @@ describe("Project archive data", () => {
     expect(new Set(media.map((item) => item.orientation))).toEqual(new Set(["landscape", "portrait"]));
     expect(media.some((item) => item.caption)).toBe(true);
     expect(media.some((item) => !item.caption)).toBe(true);
+  });
+
+  it("stores UNIQLO Style Creator as project 06 with three replaceable vertical videos", () => {
+    const project = projects[5]!;
+    expect(project).toMatchObject({
+      id: "uniqlo-style-creator",
+      category: "Fashion & Content Creation",
+      mediaType: "Vertical video",
+    });
+    expect(project.media).toHaveLength(3);
+    expect(project.media.every((item) => item.kind === "video" && item.orientation === "portrait" && !item.src)).toBe(true);
+    expect(project.media.every((item) => !item.performanceMetrics)).toBe(true);
+    expect(project.contributions).toHaveLength(4);
   });
 });

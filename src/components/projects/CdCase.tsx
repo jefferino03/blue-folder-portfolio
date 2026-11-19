@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { BookOpen, Camera, Film, Layers3, Smartphone, type LucideIcon } from "lucide-react";
+import { BookOpen, Camera, Film, Layers3, Shirt, Smartphone, type LucideIcon } from "lucide-react";
 import type { ProjectCoverTheme, ProjectRecord } from "@/lib/projects";
 
 const coverIcons: Record<ProjectCoverTheme, LucideIcon> = {
@@ -8,6 +8,7 @@ const coverIcons: Record<ProjectCoverTheme, LucideIcon> = {
   zine: BookOpen,
   design: Layers3,
   photography: Camera,
+  fashion: Shirt,
 };
 
 export type CdInteraction = "keyboard" | "mouse" | "touch";

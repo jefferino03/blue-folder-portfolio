@@ -1,4 +1,9 @@
-export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography";
+export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography" | "fashion";
+
+export type ProjectPerformanceMetric = {
+  label: string;
+  value: string;
+};
 
 export type ProjectMedia = {
   id: string;
@@ -6,7 +11,9 @@ export type ProjectMedia = {
   label: string;
   orientation: "landscape" | "portrait" | "square";
   src?: string;
+  poster?: string;
   caption?: string;
+  performanceMetrics?: ProjectPerformanceMetric[];
 };
 
 export type ProjectRecord = {
@@ -17,11 +24,14 @@ export type ProjectRecord = {
   coverImage?: string;
   coverTheme: ProjectCoverTheme;
   mediaType: "Landscape video" | "Vertical video" | "Image gallery";
+  subtitle?: string;
   description: string;
   creativeProcess: string;
   role: string;
+  contributions?: string[];
   collectionIntroduction?: string;
   temporary: boolean;
+  temporaryNote?: string;
   media: ProjectMedia[];
 };
 
@@ -106,6 +116,30 @@ export const projects: ProjectRecord[] = [
       { id: "photography-04", kind: "image", label: "High-resolution Photograph 04 — Image Coming Soon", orientation: "portrait", caption: "Optional caption placeholder — add a note about this photograph." },
       { id: "photography-05", kind: "image", label: "High-resolution Photograph 05 — Image Coming Soon", orientation: "landscape" },
       { id: "photography-06", kind: "image", label: "High-resolution Photograph 06 — Image Coming Soon", orientation: "portrait" },
+    ],
+  },
+  {
+    id: "uniqlo-style-creator",
+    title: "UNIQLO Style Creator",
+    category: "Fashion & Content Creation",
+    coverTheme: "fashion",
+    mediaType: "Vertical video",
+    subtitle: "Fashion · Styling · Short-form Content",
+    description: "As someone with a strong interest in fashion and personal styling, being a UNIQLO Style Creator gave me the opportunity to combine my love for fashion with content creation.\n\nThrough short-form videos, I explored different outfit combinations and styling ideas, using visual storytelling to showcase how everyday clothing can be styled in different ways.",
+    creativeProcess: "Exploring outfit combinations and styling ideas through short-form visual storytelling.",
+    role: "UNIQLO Style Creator",
+    contributions: [
+      "Outfit styling",
+      "Fashion content creation",
+      "Short-form video production",
+      "Personal style storytelling",
+    ],
+    temporary: true,
+    temporaryNote: "Temporary cover artwork and video placeholders. Styling videos will be added later.",
+    media: [
+      { id: "uniqlo-styling-01", kind: "video", label: "UNIQLO Styling Video 01 — Coming Soon", orientation: "portrait" },
+      { id: "uniqlo-styling-02", kind: "video", label: "UNIQLO Styling Video 02 — Coming Soon", orientation: "portrait" },
+      { id: "uniqlo-styling-03", kind: "video", label: "UNIQLO Styling Video 03 — Coming Soon", orientation: "portrait" },
     ],
   },
 ];

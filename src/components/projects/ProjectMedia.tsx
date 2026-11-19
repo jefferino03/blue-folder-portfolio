@@ -16,17 +16,30 @@ const orientationClass = {
 
 function VideoPlaceholder({ media }: { media: ProjectMediaItem }) {
   return (
-    <div className={`mx-auto w-full overflow-hidden rounded-lg border border-border bg-paper ${media.orientation === "portrait" ? "max-w-[330px] aspect-[9/16]" : "aspect-video"}`}>
-      {media.src ? (
-        <video src={media.src} controls className="h-full w-full object-contain" aria-label={media.label} />
-      ) : (
-        <div className="flex h-full flex-col items-center justify-center gap-5 p-8 text-center text-muted-foreground">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-experience-neutral"><Play size={26} strokeWidth={1.25} aria-hidden="true" /></span>
-          <span className="max-w-64 text-sm leading-relaxed">{media.label}</span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">Temporary media placeholder</span>
-        </div>
+    <figure className="min-w-0">
+      <div className={`mx-auto w-full overflow-hidden rounded-lg border border-border bg-paper ${media.orientation === "portrait" ? "max-w-[330px] aspect-[9/16]" : "aspect-video"}`}>
+        {media.src ? (
+          <video src={media.src} poster={media.poster} controls preload="metadata" className="h-full w-full object-contain" aria-label={media.label} />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center gap-5 p-8 text-center text-muted-foreground">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-experience-neutral"><Play size={26} strokeWidth={1.25} aria-hidden="true" /></span>
+            <span className="max-w-64 text-sm leading-relaxed">{media.label}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">Temporary media placeholder</span>
+          </div>
+        )}
+      </div>
+      {media.caption && <figcaption className="mx-auto mt-3 max-w-[330px] text-xs leading-relaxed text-muted-foreground">{media.caption}</figcaption>}
+      {media.performanceMetrics && media.performanceMetrics.length > 0 && (
+        <dl className="mx-auto mt-4 grid max-w-[330px] grid-cols-2 gap-2" aria-label={`${media.label} performance metrics`}>
+          {media.performanceMetrics.map((metric) => (
+            <div key={metric.label} className="rounded-md bg-experience-neutral p-3">
+              <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{metric.label}</dt>
+              <dd className="mt-1 text-sm font-semibold">{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
-    </div>
+    </figure>
   );
 }
 
@@ -50,7 +63,15 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
   const current = photoIndex === null ? null : images[photoIndex];
 
   if (project.mediaType !== "Image gallery") {
-    return <div className="flex min-h-full items-center py-4">{project.media.map((item) => <VideoPlaceholder key={item.id} media={item} />)}</div>;
+    const videos = project.media.filter((item) => item.kind === "video");
+    if (videos.length === 1) {
+      return <div className="flex min-h-full items-center py-4">{videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}</div>;
+    }
+    return (
+      <div className="grid min-h-full content-center items-start gap-6 py-4 sm:grid-cols-2 xl:grid-cols-3" aria-label={`${project.title} video gallery`}>
+        {videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}
+      </div>
+    );
   }
 
   const move = (direction: number) => {

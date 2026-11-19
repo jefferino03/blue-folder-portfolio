@@ -63,3 +63,8 @@
 - [x] Point the row at the trailing-slash profile URL and open it with target="_blank" and rel="noopener noreferrer".
 - [x] Keep the whole row clickable with a pointer cursor, hover lift and keyboard focus ring, plus a fallback when an embedded frame blocks new tabs.
 - [x] Verify the profile opens in one new tab on desktop, tablet and phone, by mouse and keyboard, with email and résumé untouched.
+
+## UNIQLO Style Creator
+- [x] Add the sixth structured project and a responsive vertical-video showcase with replaceable media metadata.
+- [x] Add Fashion & Styling as the fifth About Me interest with a balanced responsive layout.
+- [x] Verify six-CD navigation, the UNIQLO viewer, existing projects and desktop/mobile layouts.

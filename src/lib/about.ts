@@ -10,7 +10,7 @@ export type AboutInterest = {
   id: string;
   title: string;
   detail: string;
-  icon: "film" | "camera" | "travel" | "craft";
+  icon: "film" | "camera" | "travel" | "craft" | "fashion";
   accent: "bg-sky" | "bg-rose" | "bg-sage" | "bg-mustard";
 };
 
@@ -65,6 +65,13 @@ export const aboutInterests: AboutInterest[] = [
     detail: "Travel zines and things made by hand.",
     icon: "craft",
     accent: "bg-mustard",
+  },
+  {
+    id: "fashion-styling",
+    title: "Fashion & Styling",
+    detail: "Exploring personal style, outfits, and self-expression.",
+    icon: "fashion",
+    accent: "bg-sky",
   },
 ];
 
