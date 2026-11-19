@@ -1,0 +1,75 @@
+export type AboutPhoto = {
+  id: string;
+  label: string;
+  src?: string;
+  alt?: string;
+  caption?: string;
+};
+
+export type AboutInterest = {
+  id: string;
+  title: string;
+  detail: string;
+  icon: "film" | "camera" | "travel" | "craft";
+  accent: "bg-sky" | "bg-rose" | "bg-sage" | "bg-mustard";
+};
+
+export const aboutProfile = {
+  name: "Jeff",
+  heading: "Hello, I'm Jeff.",
+  subtitle: "Communications, marketing & creative storytelling.",
+  status: "CURRENTLY: EXPLORING & CREATING",
+  profilePhoto: {
+    id: "profile",
+    label: "Profile photograph — Photo Coming Soon",
+  } satisfies AboutPhoto,
+  professionalInterests: [
+    "Marketing & Communications",
+    "Creative Production",
+    "Storytelling & Content",
+  ],
+  introduction: [
+    "Hello, I'm Jeff!",
+    "I'm a Communications and New Media and Psychology undergraduate at the National University of Singapore, with a love for storytelling, creativity, and understanding what makes people tick.",
+    "My interests lie at the intersection of marketing, communications, and creative production. Whether I'm developing content, working on a campaign, or experimenting with a new creative idea, I enjoy finding ways to turn thoughts into something tangible.",
+    "Outside of work, I love exploring different creative mediums, from filmmaking and photography to making travel zines and other little projects.",
+    "This archive is a collection of the experiences, ideas, and things I've made along the way.",
+  ],
+};
+
+export const aboutInterests: AboutInterest[] = [
+  {
+    id: "filmmaking",
+    title: "Filmmaking",
+    detail: "Stories told through motion.",
+    icon: "film",
+    accent: "bg-sky",
+  },
+  {
+    id: "photography",
+    title: "Photography",
+    detail: "Collecting light and little moments.",
+    icon: "camera",
+    accent: "bg-rose",
+  },
+  {
+    id: "travel",
+    title: "Travel",
+    detail: "New places, noted along the way.",
+    icon: "travel",
+    accent: "bg-sage",
+  },
+  {
+    id: "arts-crafts",
+    title: "Arts & Crafts",
+    detail: "Travel zines and things made by hand.",
+    icon: "craft",
+    accent: "bg-mustard",
+  },
+];
+
+export const aboutPhotos: AboutPhoto[] = [
+  { id: "adventure", label: "A little adventure — Photo Coming Soon", caption: "A little adventure" },
+  { id: "behind-camera", label: "Behind the camera — Photo Coming Soon", caption: "Behind the camera" },
+  { id: "made", label: "Something I've made — Photo Coming Soon", caption: "Something I've made" },
+];

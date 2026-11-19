@@ -22,4 +22,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/projects");
   });
+
+  it("uses the dedicated About Me page instead of the section placeholder", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/about");
+
+    expect(matches.at(-1)?.routeId).toBe("/about");
+  });
 });

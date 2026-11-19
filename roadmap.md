@@ -33,3 +33,8 @@
 - [x] Move floating labels into a screen-space 2D overlay with viewport-safe positioning.
 - [x] Stabilise hover elevation and pull-out behaviour for every carousel depth.
 - [x] Verify every project in the rearmost position, rapid hover changes, keyboard, touch, mobile and project opening.
+
+## About Me dossier
+- [x] Add the editable personal dossier content and labelled photo placeholders.
+- [x] Build the dedicated About Me page with subtle scrapbook details and reduced-motion reveals.
+- [x] Verify homepage navigation, supplied copy, desktop/mobile layout and existing sections.
