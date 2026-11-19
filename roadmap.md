@@ -44,6 +44,11 @@
 - [x] Connect the existing homepage Contact folder without changing the archive appearance or animation.
 - [x] Verify email/LinkedIn actions, résumé placeholder, focus, scrolling and mobile layouts on every page.
 
+## Mobile opened-folder arrangement
+- [x] Add a mobile-only two-column zigzag with visible labels and comfortable touch targets.
+- [x] Lower the blue folder on opening while preserving its front-cover layering and reversible motion.
+- [x] Verify narrow phones, mobile navigation and Contact, open-state return, reduced motion, and unchanged tablet/desktop layouts.
+
 ## Preserve open archive state
 - [x] Keep the homepage archive open across internal navigation and browser Back without replaying its opening animation.
 - [x] Preserve manual close/reopen behaviour and session-only refresh persistence without a closed-state flash.

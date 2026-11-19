@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, type MotionStyle } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { sections } from "@/lib/sections";
@@ -58,24 +58,30 @@ export function ArchiveFolder() {
   };
 
   return (
-    <div ref={ref} className="archive-composition relative mx-auto w-full max-w-[560px] [perspective:1400px]" onPointerMove={onMove} onPointerLeave={reset}>
+    <div ref={ref} className={`archive-composition relative mx-auto w-full max-w-[560px] [perspective:1400px] ${open ? "is-open" : ""}`} onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative aspect-[4/3]">
         {/* back panel */}
-        <div className="absolute inset-0 top-[6%] rounded-[28px] bg-folder-dark paper-texture paper-edge shadow-folder" />
-        <div className="absolute left-[6%] top-0 h-[14%] w-[38%] rounded-t-[22px] bg-folder-dark paper-texture paper-edge" />
+        <div className="archive-back-panel absolute inset-0 top-[6%] rounded-[28px] bg-folder-dark paper-texture paper-edge shadow-folder" />
+        <div className="archive-back-tab absolute left-[6%] top-0 h-[14%] w-[38%] rounded-t-[22px] bg-folder-dark paper-texture paper-edge" />
 
         {/* inner folders */}
         <div className="absolute inset-0">
           {sections.map((s, i) => (
             <motion.div
               key={s.slug}
-              className="archive-file absolute left-[27%] top-[12%] h-[60%] w-[46%]"
+              className={`archive-file archive-file-${s.slug} absolute left-[27%] top-[12%] h-[60%] w-[46%]`}
               initial={false}
               animate={open
-                ? { y: `${s.y * 0.55}%`, x: `calc(${s.x * 1.65}% * var(--archive-spread))`, rotate: reduce ? 0 : s.rotate, scale: 1, opacity: 1 }
+                ? { y: "var(--archive-file-active-y)", x: "calc(var(--archive-file-active-x) * var(--archive-file-active-spread))", rotate: reduce ? 0 : "var(--archive-file-active-rotate)", scale: 1, opacity: 1 }
                 : { y: "20%", x: "0%", rotate: 0, scale: 0.94, opacity: 0 }}
               transition={reduce ? { duration: 0.1 } : { type: "spring", stiffness: 180, damping: 25, delay: open ? 0.12 + i * 0.065 : (3 - i) * 0.045 }}
-              style={{ zIndex: 10 + i, pointerEvents: open ? "auto" : "none" }}
+              style={{
+                zIndex: 10 + i,
+                pointerEvents: open ? "auto" : "none",
+                "--archive-file-x": `${s.x * 1.65}%`,
+                "--archive-file-y": `${s.y * 0.55}%`,
+                "--archive-file-rotate": `${s.rotate}deg`,
+              } as MotionStyle}
             >
               {s.slug === "contact" ? (
                 <button
@@ -120,7 +126,7 @@ export function ArchiveFolder() {
           aria-expanded={open}
           aria-label={open ? "Close archive" : "Open my archive"}
           aria-disabled={moving}
-          className="absolute inset-x-0 bottom-0 top-[16%] z-30 h-auto origin-bottom rounded-[28px] bg-folder hover:bg-folder paper-texture paper-edge shadow-folder outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          className="archive-front-flap absolute inset-x-0 bottom-0 top-[16%] z-30 h-auto origin-bottom rounded-[28px] bg-folder hover:bg-folder paper-texture paper-edge shadow-folder outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           initial={false}
           animate={open ? { rotateX: reduce ? 0 : -30, y: "7%", scaleY: 0.72 } : { rotateX: 0, y: "0%", scaleY: 1 }}
           whileHover={open || moving || reduce ? {} : { y: -4 }}

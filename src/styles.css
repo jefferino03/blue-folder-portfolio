@@ -218,9 +218,34 @@
 .portfolio-heading { font-size: 88px; letter-spacing: 0; }
 .archive-stage { margin-top: clamp(96px, calc(100svh - 750px), 144px); padding-bottom: 96px; }
 .archive-composition { width: calc(100% - 36px); --archive-spread: 0.66; }
+.archive-file {
+  --archive-file-active-x: var(--archive-file-x);
+  --archive-file-active-y: var(--archive-file-y);
+  --archive-file-active-rotate: var(--archive-file-rotate);
+  --archive-file-active-spread: var(--archive-spread);
+}
 .archive-file-label { top: 12%; left: 7%; font-size: 12px; line-height: 1.4; white-space: nowrap; padding-inline: 5px; }
 .archive-file-body { box-shadow: var(--shadow-file); transition: box-shadow 220ms ease-out; }
 .is-selected .archive-file-body { box-shadow: var(--shadow-file-lift); }
+@media (max-width: 639px) {
+  .archive-composition {
+    --archive-blue-drop: clamp(80px, 24vw, 110px);
+    transition: padding-bottom 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .archive-composition.is-open { padding-bottom: var(--archive-blue-drop); }
+  .archive-file { --archive-file-active-spread: 1; }
+  .archive-file-experience { --archive-file-active-x: -59%; --archive-file-active-y: -20%; --archive-file-active-rotate: -5deg; }
+  .archive-file-projects { --archive-file-active-x: 54%; --archive-file-active-y: -34%; --archive-file-active-rotate: 4deg; }
+  .archive-file-about { --archive-file-active-x: -59%; --archive-file-active-y: 75%; --archive-file-active-rotate: -4deg; }
+  .archive-file-contact { --archive-file-active-x: 54%; --archive-file-active-y: 58%; --archive-file-active-rotate: 6deg; }
+  .archive-back-panel, .archive-back-tab, .archive-front-flap {
+    translate: 0 0;
+    transition: translate 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .archive-composition.is-open .archive-back-panel,
+  .archive-composition.is-open .archive-back-tab,
+  .archive-composition.is-open .archive-front-flap { translate: 0 var(--archive-blue-drop); }
+}
 @media (min-width: 640px) {
   .portfolio-heading { font-size: 144px; }
   .archive-composition { width: calc(100% - 64px); --archive-spread: 0.65; }
@@ -233,7 +258,9 @@
   .archive-composition { max-width: clamp(480px, calc(100svh - 300px), 560px); --archive-spread: 1; }
 }
 @media (max-width: 359px) { .portfolio-heading { font-size: 76px; } .archive-file-label { font-size: 11px; } .archive-composition { width: calc(100% - 40px); --archive-spread: 0.75; } }
-@media (prefers-reduced-motion: reduce) { .archive-file-body { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .archive-file-body, .archive-composition, .archive-back-panel, .archive-back-tab, .archive-front-flap { transition: none; }
+}
 
 .experience-heading { font-size: clamp(60px, min(11svh, 16vw), 96px); line-height: 1; }
 .experience-intro { margin-top: clamp(16px, 3.5svh, 40px); }
