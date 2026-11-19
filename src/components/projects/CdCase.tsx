@@ -10,6 +10,8 @@ const coverIcons: Record<ProjectCoverTheme, LucideIcon> = {
   photography: Camera,
 };
 
+export type CdInteraction = "keyboard" | "mouse" | "touch";
+
 type CdCaseProps = {
   project: ProjectRecord;
   index: number;
@@ -18,7 +20,7 @@ type CdCaseProps = {
   active: boolean;
   pulling: boolean;
   busy: boolean;
-  onOpen: (project: ProjectRecord, index: number, element: HTMLButtonElement) => void;
+  onOpen: (project: ProjectRecord, index: number, element: HTMLButtonElement, interaction: CdInteraction) => void;
 };
 
 export function CdCase({ project, index, total, offset, active, pulling, busy, onOpen }: CdCaseProps) {
@@ -37,11 +39,19 @@ export function CdCase({ project, index, total, offset, active, pulling, busy, o
       aria-label={`Open ${project.title}, project ${index + 1} of ${total}`}
       aria-current={active ? "true" : undefined}
       disabled={busy}
-      onClick={(event) => onOpen(project, index, event.currentTarget)}
+      onClick={(event) => {
+        const pointerType = event.nativeEvent instanceof PointerEvent ? event.nativeEvent.pointerType : "";
+        const interaction: CdInteraction = event.detail === 0 ? "keyboard" : pointerType === "touch" ? "touch" : "mouse";
+        onOpen(project, index, event.currentTarget, interaction);
+      }}
       style={style}
       className={`project-cd-position cursor-pointer text-left outline-none disabled:cursor-wait ${active ? "is-active" : ""} ${pulling ? "is-retrieved" : ""}`}
     >
       <span className="project-cd-body">
+        <span className="project-cd-label" aria-hidden="true">
+          <span className="project-cd-label-title">{project.title}</span>
+          <span className="project-cd-label-meta">{project.category} · {String(index + 1).padStart(2, "0")}</span>
+        </span>
         <span className="project-cd-face project-cd-back" aria-hidden="true" />
         <span className="project-cd-side project-cd-side-left" aria-hidden="true" />
         <span className="project-cd-side project-cd-side-right" aria-hidden="true" />

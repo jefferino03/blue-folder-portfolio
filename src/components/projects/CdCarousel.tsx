@@ -2,7 +2,7 @@ import { useEffect, useRef, type MouseEvent as ReactMouseEvent, type PointerEven
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ProjectRecord } from "@/lib/projects";
-import { CdCase } from "./CdCase";
+import { CdCase, type CdInteraction } from "./CdCase";
 
 type CdCarouselProps = {
   projects: ProjectRecord[];
@@ -61,6 +61,14 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
     navigate(event.deltaX > 0 ? 1 : -1);
   };
 
+  const openProject = (project: ProjectRecord, index: number, element: HTMLButtonElement, interaction: CdInteraction) => {
+    if (interaction === "touch" && index !== active) {
+      onActiveChange(index);
+      return;
+    }
+    onOpen(project, index, element);
+  };
+
   return (
     <section className="projects-carousel" aria-label="Interactive project CD collection">
       <div
@@ -101,24 +109,23 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
               active={offset === 0}
               pulling={selectedId === project.id}
               busy={busy}
-              onOpen={onOpen}
+              onOpen={openProject}
             />
           );
         })}
         </div>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-[1120px] flex-col items-center gap-4">
-        <p className="text-center text-xs text-muted-foreground">Drag, swipe, scroll sideways or use arrow keys</p>
+      <div className="projects-carousel-controls mx-auto flex max-w-[1120px] flex-col items-center gap-2">
         <div className="flex items-center gap-5">
-          <Button type="button" variant="outline" size="icon" aria-label="Previous project" disabled={busy} onClick={() => navigate(-1)} className="rounded-full bg-paper"><ArrowLeft size={18} /></Button>
+          <Button type="button" variant="outline" size="icon" aria-label="Previous project" disabled={busy} onClick={() => navigate(-1)} className="size-11 rounded-full bg-paper"><ArrowLeft size={18} /></Button>
           <div className="min-w-28 text-center" aria-live="polite">
             <p className="text-xs font-semibold tracking-[0.16em]">{String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>
             <p className="mt-1 truncate font-serif text-lg">{projects[active]?.title}</p>
           </div>
-          <Button type="button" variant="outline" size="icon" aria-label="Next project" disabled={busy} onClick={() => navigate(1)} className="rounded-full bg-paper"><ArrowRight size={18} /></Button>
+          <Button type="button" variant="outline" size="icon" aria-label="Next project" disabled={busy} onClick={() => navigate(1)} className="size-11 rounded-full bg-paper"><ArrowRight size={18} /></Button>
         </div>
-        <div className="flex items-center gap-2" aria-label="Choose a project">
+        <div className="flex items-center" aria-label="Choose a project">
           {projects.map((project, index) => (
             <button
               key={project.id}
@@ -127,8 +134,10 @@ export function CdCarousel({ projects, active, selectedId, busy, onActiveChange,
               aria-current={active === index ? "true" : undefined}
               disabled={busy}
               onClick={() => onActiveChange(index)}
-              className={`h-2.5 rounded-full outline-none transition-[width,background-color] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${active === index ? "w-7 bg-folder" : "w-2.5 bg-border hover:bg-kraft"}`}
-            />
+              className="flex size-10 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <span className={`h-2.5 rounded-full transition-[width,background-color] ${active === index ? "w-7 bg-folder" : "w-2.5 bg-border hover:bg-kraft"}`} />
+            </button>
           ))}
         </div>
       </div>

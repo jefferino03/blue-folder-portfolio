@@ -23,3 +23,8 @@
 - [x] Verify desktop, mobile, keyboard, reduced motion and existing homepage/Experience navigation.
 - [x] Redesign the CDs as a diagonal row of upright jewel cases with hover pull-out and click-to-face opening.
 - [x] Enlarge the jewel cases by 50% while keeping the heading, intro, hint and controls clear at rest, hover and pull-out on every screen size.
+
+## Projects responsive navigation
+- [x] Hide desktop/tablet bottom controls and add non-interactive floating labels on hover and keyboard focus.
+- [x] Keep mobile controls, tighten their spacing, and preserve swipe, tap and touch-friendly navigation.
+- [x] Verify desktop, hover-capable and touch tablets, mobile, keyboard, reduced motion and all project viewers.
