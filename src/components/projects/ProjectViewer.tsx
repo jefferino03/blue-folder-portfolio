@@ -45,7 +45,9 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
 
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:grid lg:grid-cols-[3fr_2fr] lg:overflow-hidden">
                 <section className="bg-experience-neutral p-5 sm:p-8 lg:min-h-0 lg:overflow-y-auto" aria-label={`${project.title} media`}>
-                  <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">{project.mediaType} / Temporary media</p>
+                  <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                    {project.mediaType} / {project.media.every((item) => item.src) ? `${String(project.media.length).padStart(2, "0")} ${project.mediaType === "Image gallery" ? "images" : "videos"}` : "Temporary media"}
+                  </p>
                   <ProjectMedia project={project} />
                 </section>
                 <aside className="border-t border-border p-6 sm:p-9 lg:min-h-0 lg:overflow-y-auto lg:border-l lg:border-t-0">

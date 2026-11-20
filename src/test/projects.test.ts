@@ -22,7 +22,7 @@ describe("Project archive data", () => {
     expect(media.some((item) => !item.caption)).toBe(true);
   });
 
-  it("stores UNIQLO Style Creator as project 06 with three replaceable vertical videos", () => {
+  it("stores UNIQLO Style Creator as project 06 with three playable vertical videos", () => {
     const project = projects[5]!;
     expect(project).toMatchObject({
       id: "uniqlo-style-creator",
@@ -30,7 +30,8 @@ describe("Project archive data", () => {
       mediaType: "Vertical video",
     });
     expect(project.media).toHaveLength(3);
-    expect(project.media.every((item) => item.kind === "video" && item.orientation === "portrait" && !item.src)).toBe(true);
+    expect(project.media.every((item) => item.kind === "video" && item.orientation === "portrait" && item.src?.startsWith("/__l5e/assets-v1/"))).toBe(true);
+    expect(new Set(project.media.map((item) => item.src)).size).toBe(3);
     expect(project.media.every((item) => !item.performanceMetrics)).toBe(true);
     expect(project.contributions).toHaveLength(4);
   });

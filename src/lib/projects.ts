@@ -1,3 +1,7 @@
+import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
+import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
+import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
+
 export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography" | "fashion";
 
 export type ProjectPerformanceMetric = {
@@ -135,11 +139,11 @@ export const projects: ProjectRecord[] = [
       "Personal style storytelling",
     ],
     temporary: true,
-    temporaryNote: "Temporary cover artwork and video placeholders. Styling videos will be added later.",
+    temporaryNote: "Temporary cover artwork. The three styling videos are included in the media gallery.",
     media: [
-      { id: "uniqlo-styling-01", kind: "video", label: "UNIQLO Styling Video 01 — Coming Soon", orientation: "portrait" },
-      { id: "uniqlo-styling-02", kind: "video", label: "UNIQLO Styling Video 02 — Coming Soon", orientation: "portrait" },
-      { id: "uniqlo-styling-03", kind: "video", label: "UNIQLO Styling Video 03 — Coming Soon", orientation: "portrait" },
+      { id: "uniqlo-styling-01", kind: "video", label: "UNIQLO Styling Video 01", orientation: "portrait", src: uniqloStyling01.url },
+      { id: "uniqlo-styling-02", kind: "video", label: "UNIQLO Styling Video 02", orientation: "portrait", src: uniqloStyling02.url },
+      { id: "uniqlo-styling-03", kind: "video", label: "UNIQLO Styling Video 03", orientation: "portrait", src: uniqloStyling03.url },
     ],
   },
 ];

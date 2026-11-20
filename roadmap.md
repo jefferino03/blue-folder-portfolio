@@ -68,3 +68,7 @@
 - [x] Add the sixth structured project and a responsive vertical-video showcase with replaceable media metadata.
 - [x] Add Fashion & Styling as the fifth About Me interest with a balanced responsive layout.
 - [x] Verify six-CD navigation, the UNIQLO viewer, existing projects and desktop/mobile layouts.
+
+## UNIQLO styling videos
+- [x] Embed the three supplied videos in the existing UNIQLO styling placeholders.
+- [x] Verify playback, responsive layouts and existing project navigation.
