@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { experiences } from "@/lib/experience";
+
+const artdecor = experiences.find((record) => record.id === "artdecor")!;
+const selectedWork = artdecor.sections.find((section) => section.title === "Selected Work")!;
+
+describe("Artdecor Design Studio record", () => {
+  it("embeds the uploaded campaign video and interior photograph", () => {
+    const video = selectedWork.media!.find((item) => item.kind === "video")!;
+    const photo = selectedWork.media!.find((item) => item.label === "Interior design campaign photograph")!;
+
+    expect(video.src).toBe("/__l5e/assets-v1/66ad437d-a291-4771-8d7a-561b87680a1d/artdecor-tiktok-campaign-video.mp4");
+    expect(video.orientation).toBe("portrait");
+    expect(video.label).toBe("TikTok campaign video");
+
+    expect(photo.src).toBe("/__l5e/assets-v1/109c9674-efc2-4e00-8168-1ee7d0e22b05/artdecor-interior-design-photograph.jpg");
+    expect(photo.orientation).toBe("portrait");
+
+    expect(new Set([video.src, photo.src]).size).toBe(2);
+    expect([video.caption, photo.caption].every(Boolean)).toBe(true);
+  });
+
+  it("keeps the two unpublished items as labelled placeholders", () => {
+    const placeholders = selectedWork.media!.filter((item) => !item.src);
+    expect(placeholders.map((item) => item.label)).toEqual([
+      "Content Performance Screenshots — Coming Soon",
+      "Merchandise Design — Coming Soon",
+    ]);
+  });
+});

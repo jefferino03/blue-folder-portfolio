@@ -37,3 +37,4 @@ use the editor.
 - Keep project entries and replaceable media descriptors in browser-safe structured data; the CSS 3D CD carousel and shared viewers stay data-driven and static-hosting compatible.
 - Keep About Me copy and replaceable photo descriptors in browser-safe structured data; the dedicated dossier route uses subtle Motion reveals and remains static-hosting compatible.
 - Keep contact details in browser-safe configuration and use the shared ContactProvider/ContactWindow for both navigation and the homepage folder; preserve modal focus return and static hosting.
+- Frame archive media by its declared orientation in the shared media components, so supplied vertical video and portrait photos keep their shape instead of being letterboxed.

@@ -72,3 +72,7 @@
 ## UNIQLO styling videos
 - [x] Embed the three supplied videos in the existing UNIQLO styling placeholders.
 - [x] Verify playback, responsive layouts and existing project navigation.
+
+## Artdecor media
+- [x] Embed the supplied campaign video and interior photograph in the Artdecor Selected Work section.
+- [x] Verify playback, photo rendering, portrait framing and responsive layouts.

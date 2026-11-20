@@ -1,6 +1,8 @@
 import mmp2026Video from "@/assets/mmp-2026-final-video.mp4.asset.json";
 import mmpPresentationPhoto from "@/assets/mmp-case-challenge-presentation.jpeg.asset.json";
 import mmpWinningTeamPhoto from "@/assets/mmp-winning-team.jpeg.asset.json";
+import artdecorCampaignVideo from "@/assets/artdecor-tiktok-campaign-video.mp4.asset.json";
+import artdecorInteriorPhoto from "@/assets/artdecor-interior-design-photograph.jpg.asset.json";
 
 export type ArchiveMedia = {
   label: string;
@@ -8,6 +10,7 @@ export type ArchiveMedia = {
   caption?: string;
   src?: string;
   embedUrl?: string;
+  orientation?: "landscape" | "portrait";
 };
 export type ExperienceSection = {
   title: string;
@@ -87,8 +90,8 @@ export const experiences: ExperienceRecord[] = [
     sections: [
       { title: "Selected Contributions", bullets: ["Analysed social media trends and performance data to inform content strategies.", "Collaborated with a three-person team to develop and optimise social media content.", "Supported growth of more than 400 TikTok followers within three months.", "Contributed to social media campaigns that generated over 100 leads within two months.", "Coordinated content planning and filming with multiple subsidiaries.", "Participated in company merchandise design and production sourcing."] },
       { title: "Selected Work", media: [
-        { kind: "video", label: "Social Media Content — Coming Soon" },
-        { kind: "image", label: "Campaign Visuals — Coming Soon" },
+        { kind: "video", orientation: "portrait", label: "TikTok campaign video", src: artdecorCampaignVideo.url, caption: "Short-form campaign content produced for Artdecor's social channels." },
+        { kind: "image", orientation: "portrait", label: "Interior design campaign photograph", src: artdecorInteriorPhoto.url, caption: "Completed living-room project photographed for the studio's interior design campaign." },
         { kind: "image", label: "Content Performance Screenshots — Coming Soon" },
         { kind: "image", label: "Merchandise Design — Coming Soon" },
       ] },
