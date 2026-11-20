@@ -28,3 +28,19 @@ describe("Artdecor Design Studio record", () => {
     ]);
   });
 });
+
+const hogarth = experiences.find((record) => record.id === "hogarth")!;
+const hogarthWork = hogarth.sections.find((section) => section.title === "Selected Work")!;
+
+describe("Hogarth / L'Oréal record", () => {
+  it("shows only the three supplied campaign videos in Selected Work", () => {
+    expect(hogarthWork.media!.map((item) => item.label)).toEqual([
+      "Maybelline campaign video",
+      "Garnier campaign video",
+      "Singtel campaign video",
+    ]);
+    expect(hogarthWork.media!.every((item) => item.kind === "video" && item.orientation === "portrait" && item.src?.startsWith("/__l5e/assets-v1/"))).toBe(true);
+    expect(new Set(hogarthWork.media!.map((item) => item.src)).size).toBe(3);
+    expect(hogarthWork.media!.every((item) => Boolean(item.caption))).toBe(true);
+  });
+});

@@ -76,3 +76,7 @@
 ## Artdecor media
 - [x] Embed the supplied campaign video and interior photograph in the Artdecor Selected Work section.
 - [x] Verify playback, photo rendering, portrait framing and responsive layouts.
+
+## Hogarth campaign videos
+- [x] Embed the Maybelline, Garnier and Singtel clips as the only Selected Work media.
+- [x] Verify playback, three-up layout and responsive behaviour.

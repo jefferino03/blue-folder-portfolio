@@ -21,5 +21,7 @@ export function MediaPlaceholder({ media }: { media: ArchiveMedia }) {
 }
 
 export function MediaGallery({ media }: { media: ArchiveMedia[] }) {
-  return <div className={`grid gap-6 ${media.length > 1 ? "sm:grid-cols-2" : ""}`}>{media.map((item) => <MediaPlaceholder key={item.label} media={item} />)}</div>;
+  const portraitVideos = media.every((item) => item.kind === "video" && item.orientation === "portrait");
+  const columns = media.length > 1 ? (portraitVideos && media.length > 2 ? "sm:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2") : "";
+  return <div className={`grid gap-6 ${columns}`}>{media.map((item) => <MediaPlaceholder key={item.label} media={item} />)}</div>;
 }

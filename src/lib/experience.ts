@@ -3,6 +3,9 @@ import mmpPresentationPhoto from "@/assets/mmp-case-challenge-presentation.jpeg.
 import mmpWinningTeamPhoto from "@/assets/mmp-winning-team.jpeg.asset.json";
 import artdecorCampaignVideo from "@/assets/artdecor-tiktok-campaign-video.mp4.asset.json";
 import artdecorInteriorPhoto from "@/assets/artdecor-interior-design-photograph.jpg.asset.json";
+import hogarthMaybellineVideo from "@/assets/hogarth-maybelline-campaign-video.mp4.asset.json";
+import hogarthGarnierVideo from "@/assets/hogarth-garnier-campaign-video.mp4.asset.json";
+import hogarthSingtelVideo from "@/assets/hogarth-singtel-campaign-video.mp4.asset.json";
 
 export type ArchiveMedia = {
   label: string;
@@ -72,10 +75,9 @@ export const experiences: ExperienceRecord[] = [
     sections: [
       { title: "Selected Contributions", bullets: ["Produced visual content for social media and campaign use.", "Worked with brands including L'Oréal Paris, Maybelline, Garnier, and 3CE.", "Supported creative workflows through ideation, storyboarding, filming, and post-production.", "Applied AI tools to support selected creative production processes."] },
       { title: "Selected Work", media: [
-        { kind: "video", label: "Campaign Video — Coming Soon" },
-        { kind: "image", label: "Beauty Content — Coming Soon" },
-        { kind: "image", label: "Behind-the-Scenes Photography — Coming Soon" },
-        { kind: "image", label: "Creative Production Work — Coming Soon" },
+        { kind: "video", orientation: "portrait", label: "Maybelline campaign video", src: hogarthMaybellineVideo.url, caption: "Baby Matte cushion styling clip produced for Maybelline New York." },
+        { kind: "video", orientation: "portrait", label: "Garnier campaign video", src: hogarthGarnierVideo.url, caption: "Vitamin C Dry Touch Cream product clip produced for Garnier." },
+        { kind: "video", orientation: "portrait", label: "Singtel campaign video", src: hogarthSingtelVideo.url, caption: "Singtel 5G+ customer challenge clip." },
       ] },
     ],
   },
