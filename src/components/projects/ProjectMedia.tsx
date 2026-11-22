@@ -14,6 +14,14 @@ const orientationClass = {
   square: "aspect-square",
 };
 
+function frameClass(media: ProjectMediaItem, constrained: boolean) {
+  if (media.kind === "video") {
+    return media.orientation === "portrait" ? "mx-auto w-full max-w-[330px] aspect-[9/16]" : "aspect-video";
+  }
+  if (constrained && media.orientation === "portrait") return "mx-auto w-full max-w-[330px] aspect-[3/4]";
+  return orientationClass[media.orientation];
+}
+
 function VideoPlaceholder({ media }: { media: ProjectMediaItem }) {
   return (
     <figure className="min-w-0">
@@ -54,97 +62,113 @@ function GalleryImage({ media, large = false }: { media: ProjectMediaItem; large
   );
 }
 
+function ImageCard({ media, constrained, onOpen }: { media: ProjectMediaItem; constrained: boolean; onOpen: (element: HTMLButtonElement) => void }) {
+  return (
+    <figure className="min-w-0">
+      <button
+        type="button"
+        aria-label={`View larger: ${media.label}`}
+        onClick={(event) => onOpen(event.currentTarget)}
+        className={`group relative block w-full overflow-hidden rounded-lg border border-border bg-paper text-left outline-none focus-visible:ring-4 focus-visible:ring-ring ${frameClass(media, constrained)}`}
+      >
+        <GalleryImage media={media} />
+        <span className="absolute bottom-3 right-3 rounded-md bg-paper px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground opacity-0 shadow-small transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">View larger</span>
+      </button>
+      {media.caption && <figcaption className={`mt-2.5 text-xs leading-relaxed text-muted-foreground ${constrained && media.orientation === "portrait" ? "mx-auto max-w-[330px]" : ""}`}>{media.caption}</figcaption>}
+    </figure>
+  );
+}
+
 export function ProjectMedia({ project }: { project: ProjectRecord }) {
   const images = project.media.filter((item) => item.kind === "image");
+  const videos = project.media.filter((item) => item.kind === "video");
   const [photoOpen, setPhotoOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const photoTrigger = useRef<HTMLButtonElement | null>(null);
   const reduce = useReducedMotion();
   const current = photoIndex === null ? null : images[photoIndex];
 
-  if (project.mediaType !== "Image gallery") {
-    const videos = project.media.filter((item) => item.kind === "video");
-    if (videos.length === 1) {
-      return <div className="flex min-h-full items-center py-4">{videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}</div>;
-    }
-    return (
-      <div className="grid min-h-full content-center items-start gap-6 py-4 sm:grid-cols-2 xl:grid-cols-3" aria-label={`${project.title} video gallery`}>
-        {videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}
-      </div>
-    );
-  }
-
   const move = (direction: number) => {
     setPhotoIndex((index) => index === null ? null : (index + direction + images.length) % images.length);
   };
+
+  const openPhoto = (media: ProjectMediaItem, element: HTMLButtonElement) => {
+    photoTrigger.current = element;
+    setPhotoIndex(images.indexOf(media));
+    setPhotoOpen(true);
+  };
+
+  const lightbox = (
+    <DialogPrimitive.Root open={photoOpen} onOpenChange={(open) => { if (!open) setPhotoOpen(false); }}>
+      <AnimatePresence onExitComplete={() => { setPhotoIndex(null); photoTrigger.current?.focus(); }}>
+        {photoOpen && current && (
+          <DialogPrimitive.Portal forceMount>
+            <MotionOverlay forceMount className="experience-backdrop fixed inset-0 z-[70]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.2 }} />
+            <MotionContent
+              forceMount
+              className="project-lightbox fixed z-[80] m-auto flex flex-col overflow-hidden rounded-xl border border-border bg-paper outline-none"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+              transition={{ duration: reduce ? 0.1 : 0.25 }}
+              onCloseAutoFocus={(event) => { event.preventDefault(); photoTrigger.current?.focus(); }}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
+                if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
+              }}
+            >
+              <div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border px-4 sm:px-5">
+                <div className="min-w-0">
+                  <DialogPrimitive.Title className="truncate font-serif text-lg">{project.title} — {String((photoIndex ?? 0) + 1).padStart(2, "0")}</DialogPrimitive.Title>
+                  <DialogPrimitive.Description className="sr-only">Enlarged photograph. Use the left and right arrow keys to navigate.</DialogPrimitive.Description>
+                </div>
+                <DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close enlarged image" className="shrink-0 rounded-full"><X size={18} /></Button></DialogPrimitive.Close>
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden bg-experience-neutral p-3 sm:p-6">
+                <GalleryImage media={current} large />
+              </div>
+              <div className="flex shrink-0 flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold tracking-[0.12em]">{String((photoIndex ?? 0) + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>
+                  {current.caption && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{current.caption}</p>}
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <Button type="button" variant="outline" onClick={() => move(-1)} aria-label="Previous photograph"><ArrowLeft size={16} />Previous</Button>
+                  <Button type="button" variant="outline" onClick={() => move(1)} aria-label="Next photograph">Next<ArrowRight size={16} /></Button>
+                </div>
+              </div>
+            </MotionContent>
+          </DialogPrimitive.Portal>
+        )}
+      </AnimatePresence>
+    </DialogPrimitive.Root>
+  );
+
+  if (project.mediaType !== "Image gallery") {
+    if (videos.length === 1 && images.length === 0) {
+      return <div className="flex min-h-full items-center py-4">{videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}</div>;
+    }
+    return (
+      <>
+        <div className="grid min-h-full content-center items-start gap-6 py-4 sm:grid-cols-2 xl:grid-cols-3" aria-label={`${project.title} media gallery`}>
+          {project.media.map((item) => item.kind === "video"
+            ? <VideoPlaceholder key={item.id} media={item} />
+            : <ImageCard key={item.id} media={item} constrained onOpen={(element) => openPhoto(item, element)} />)}
+        </div>
+        {images.length > 0 && lightbox}
+      </>
+    );
+  }
 
   return (
     <>
       {project.collectionIntroduction && <p className="mb-7 max-w-2xl text-sm leading-[1.8] text-muted-foreground">{project.collectionIntroduction}</p>}
       <div className="grid items-start gap-5 sm:grid-cols-2" aria-label={`${project.title} image gallery`}>
-        {images.map((item, index) => (
-          <figure key={item.id} className="min-w-0">
-            <button
-              type="button"
-              aria-label={`View larger: ${item.label}`}
-              onClick={(event) => {
-                photoTrigger.current = event.currentTarget;
-                setPhotoIndex(index);
-                setPhotoOpen(true);
-              }}
-              className={`group relative block w-full overflow-hidden rounded-lg border border-border bg-paper text-left outline-none focus-visible:ring-4 focus-visible:ring-ring ${orientationClass[item.orientation]}`}
-            >
-              <GalleryImage media={item} />
-              <span className="absolute bottom-3 right-3 rounded-md bg-paper px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground opacity-0 shadow-small transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">View larger</span>
-            </button>
-            {item.caption && <figcaption className="mt-2.5 text-xs leading-relaxed text-muted-foreground">{item.caption}</figcaption>}
-          </figure>
+        {images.map((item) => (
+          <ImageCard key={item.id} media={item} constrained={false} onOpen={(element) => openPhoto(item, element)} />
         ))}
       </div>
-
-      <DialogPrimitive.Root open={photoOpen} onOpenChange={(open) => { if (!open) setPhotoOpen(false); }}>
-        <AnimatePresence onExitComplete={() => { setPhotoIndex(null); photoTrigger.current?.focus(); }}>
-          {photoOpen && current && (
-            <DialogPrimitive.Portal forceMount>
-              <MotionOverlay forceMount className="experience-backdrop fixed inset-0 z-[70]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.2 }} />
-              <MotionContent
-                forceMount
-                className="project-lightbox fixed z-[80] m-auto flex flex-col overflow-hidden rounded-xl border border-border bg-paper outline-none"
-                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-                transition={{ duration: reduce ? 0.1 : 0.25 }}
-                onCloseAutoFocus={(event) => { event.preventDefault(); photoTrigger.current?.focus(); }}
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
-                  if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
-                }}
-              >
-                <div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border px-4 sm:px-5">
-                  <div className="min-w-0">
-                    <DialogPrimitive.Title className="truncate font-serif text-lg">{project.title} — {String((photoIndex ?? 0) + 1).padStart(2, "0")}</DialogPrimitive.Title>
-                    <DialogPrimitive.Description className="sr-only">Enlarged photograph. Use the left and right arrow keys to navigate.</DialogPrimitive.Description>
-                  </div>
-                  <DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close enlarged image" className="shrink-0 rounded-full"><X size={18} /></Button></DialogPrimitive.Close>
-                </div>
-                <div className="min-h-0 flex-1 overflow-hidden bg-experience-neutral p-3 sm:p-6">
-                  <GalleryImage media={current} large />
-                </div>
-                <div className="flex shrink-0 flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold tracking-[0.12em]">{String((photoIndex ?? 0) + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>
-                    {current.caption && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{current.caption}</p>}
-                  </div>
-                  <div className="flex shrink-0 gap-2">
-                    <Button type="button" variant="outline" onClick={() => move(-1)} aria-label="Previous photograph"><ArrowLeft size={16} />Previous</Button>
-                    <Button type="button" variant="outline" onClick={() => move(1)} aria-label="Next photograph">Next<ArrowRight size={16} /></Button>
-                  </div>
-                </div>
-              </MotionContent>
-            </DialogPrimitive.Portal>
-          )}
-        </AnimatePresence>
-      </DialogPrimitive.Root>
+      {lightbox}
     </>
   );
 }

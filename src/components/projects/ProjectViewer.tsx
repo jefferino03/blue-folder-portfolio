@@ -18,6 +18,12 @@ type ProjectViewerProps = {
 
 export function ProjectViewer({ project, open, onOpenChange, onExited, returnFocus }: ProjectViewerProps) {
   const reduce = useReducedMotion();
+  const videoCount = project?.media.filter((item) => item.kind === "video").length ?? 0;
+  const imageCount = project?.media.filter((item) => item.kind === "image").length ?? 0;
+  const mediaSummary = [
+    videoCount > 0 && `${String(videoCount).padStart(2, "0")} videos`,
+    imageCount > 0 && `${String(imageCount).padStart(2, "0")} images`,
+  ].filter(Boolean).join(" / ");
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence onExitComplete={onExited}>
@@ -46,7 +52,7 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:grid lg:grid-cols-[3fr_2fr] lg:overflow-hidden">
                 <section className="bg-experience-neutral p-5 sm:p-8 lg:min-h-0 lg:overflow-y-auto" aria-label={`${project.title} media`}>
                   <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-                    {project.mediaType} / {project.media.every((item) => item.src) ? `${String(project.media.length).padStart(2, "0")} ${project.mediaType === "Image gallery" ? "images" : "videos"}` : "Temporary media"}
+                    {project.mediaType} / {project.media.every((item) => item.src) ? mediaSummary : "Temporary media"}
                   </p>
                   <ProjectMedia project={project} />
                 </section>

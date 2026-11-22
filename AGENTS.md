@@ -39,3 +39,4 @@ use the editor.
 - Scope the creative desk surfaces and decorative stationery to About Me, with an upright HTML dossier above a separate rotated folder; this preserves reading order and other archive sections.
 - Keep contact details in browser-safe configuration and use the shared ContactProvider/ContactWindow for both navigation and the homepage folder; preserve modal focus return and static hosting.
 - Frame archive media by its declared orientation in the shared media components, so supplied vertical video and portrait photos keep their shape instead of being letterboxed.
+- Render a project's videos and photographs together in declared order in the shared project gallery, with photographs enlarging through the same lightbox, so a mixed-media project needs no special-case layout.

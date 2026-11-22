@@ -81,6 +81,10 @@
 - [x] Embed the Maybelline, Garnier and Singtel clips as the only Selected Work media.
 - [x] Verify playback, three-up layout and responsive behaviour.
 
+## UNIQLO outfit photographs
+- [x] Embed the four supplied outfit photographs alongside the three styling videos.
+- [x] Verify mixed video/photo gallery, enlargement and responsive layouts.
+
 ## About Me creative desk
 - [x] Add a stable cutting-mat background, layered kraft folder and restrained outer-edge stationery.
 - [x] Preserve dossier content, hover effects, navigation and reduced-motion behaviour.

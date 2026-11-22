@@ -1,3 +1,7 @@
+import uniqloOutfit01 from "@/assets/uniqlo-outfit-01.jpg.asset.json";
+import uniqloOutfit02 from "@/assets/uniqlo-outfit-02.jpg.asset.json";
+import uniqloOutfit03 from "@/assets/uniqlo-outfit-03.jpg.asset.json";
+import uniqloOutfit04 from "@/assets/uniqlo-outfit-04.jpg.asset.json";
 import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
@@ -139,11 +143,15 @@ export const projects: ProjectRecord[] = [
       "Personal style storytelling",
     ],
     temporary: true,
-    temporaryNote: "Temporary cover artwork. The three styling videos are included in the media gallery.",
+    temporaryNote: "Temporary cover artwork. The three styling videos and four outfit photographs are included in the media gallery.",
     media: [
       { id: "uniqlo-styling-01", kind: "video", label: "UNIQLO Styling Video 01", orientation: "portrait", src: uniqloStyling01.url },
       { id: "uniqlo-styling-02", kind: "video", label: "UNIQLO Styling Video 02", orientation: "portrait", src: uniqloStyling02.url },
       { id: "uniqlo-styling-03", kind: "video", label: "UNIQLO Styling Video 03", orientation: "portrait", src: uniqloStyling03.url },
+      { id: "uniqlo-outfit-01", kind: "image", label: "UNIQLO Outfit Photograph 01", orientation: "portrait", src: uniqloOutfit01.url, caption: "Caramel polo shirt, pleated black shorts and white sneakers." },
+      { id: "uniqlo-outfit-02", kind: "image", label: "UNIQLO Outfit Photograph 02", orientation: "portrait", src: uniqloOutfit02.url, caption: "Open blue striped shirt over a white tee with dark wide-leg denim." },
+      { id: "uniqlo-outfit-03", kind: "image", label: "UNIQLO Outfit Photograph 03", orientation: "portrait", src: uniqloOutfit03.url, caption: "Charcoal knit cardigan over a white tee with cream trousers." },
+      { id: "uniqlo-outfit-04", kind: "image", label: "UNIQLO Outfit Photograph 04", orientation: "portrait", src: uniqloOutfit04.url, caption: "Cream bomber jacket over a dark shirt with black trousers." },
     ],
   },
 ];
