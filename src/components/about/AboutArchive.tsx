@@ -116,6 +116,15 @@ export function AboutArchive() {
           transition={{ duration: reduce ? 0 : 0.48, delay: reduce ? 0 : 0.06 }}
           className="about-dossier-wrap"
         >
+          <div className="about-kraft-folder paper-texture" aria-hidden="true">
+            <div className="about-kraft-tab paper-texture" />
+            <div className="about-kraft-fold" />
+          </div>
+          <div className="about-desk-objects" aria-hidden="true">
+            <div className="about-desk-film"><span /><span /><span /></div>
+            <div className="about-desk-ruler" />
+            <div className="about-desk-tape" />
+          </div>
           <article className="about-dossier paper-texture relative rounded-[28px] border border-border bg-paper px-6 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-14" aria-label="Jeff's personal dossier">
             <Paperclip className="about-paperclip text-muted-foreground" size={48} strokeWidth={1.25} aria-hidden="true" />
 

@@ -80,3 +80,8 @@
 ## Hogarth campaign videos
 - [x] Embed the Maybelline, Garnier and Singtel clips as the only Selected Work media.
 - [x] Verify playback, three-up layout and responsive behaviour.
+
+## About Me creative desk
+- [x] Add a stable cutting-mat background, layered kraft folder and restrained outer-edge stationery.
+- [x] Preserve dossier content, hover effects, navigation and reduced-motion behaviour.
+- [x] Verify desktop, tablet and narrow-phone reading layouts and Contact.
