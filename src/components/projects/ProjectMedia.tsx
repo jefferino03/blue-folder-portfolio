@@ -148,6 +148,21 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
     if (videos.length === 1 && images.length === 0) {
       return <div className="flex min-h-full items-center py-4">{videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}</div>;
     }
+    if (videos.length > 0 && images.length > 0) {
+      return (
+        <>
+          <div className="flex min-h-full flex-col justify-center gap-9 py-4">
+            <div className="grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-label={`${project.title} videos`}>
+              {videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}
+            </div>
+            <div className="mx-auto grid w-full max-w-[560px] grid-cols-2 gap-5" aria-label={`${project.title} photograph grid`}>
+              {images.map((item) => <ImageCard key={item.id} media={item} constrained={false} onOpen={(element) => openPhoto(item, element)} />)}
+            </div>
+          </div>
+          {lightbox}
+        </>
+      );
+    }
     return (
       <>
         <div className="grid min-h-full content-center items-start gap-6 py-4 sm:grid-cols-2 xl:grid-cols-3" aria-label={`${project.title} media gallery`}>

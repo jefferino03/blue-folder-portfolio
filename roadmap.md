@@ -89,3 +89,7 @@
 - [x] Add a stable cutting-mat background, layered kraft folder and restrained outer-edge stationery.
 - [x] Preserve dossier content, hover effects, navigation and reduced-motion behaviour.
 - [x] Verify desktop, tablet and narrow-phone reading layouts and Contact.
+
+## UNIQLO photograph grid
+- [x] Arrange the four outfit photographs as a two-by-two grid below the three styling videos.
+- [x] Remove the photograph captions and verify enlargement, playback and responsive layouts.

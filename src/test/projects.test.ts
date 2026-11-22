@@ -42,7 +42,7 @@ describe("Project archive data", () => {
     const images = project.media.filter((item) => item.kind === "image");
     expect(videos.map((item) => item.src)).toEqual([uniqloStyling01.url, uniqloStyling02.url, uniqloStyling03.url]);
     expect(images.map((item) => item.src)).toEqual([uniqloOutfit01.url, uniqloOutfit02.url, uniqloOutfit03.url, uniqloOutfit04.url]);
-    expect(images.every((item) => Boolean(item.caption))).toBe(true);
+    expect(images.every((item) => !item.caption)).toBe(true);
     expect(new Set(project.media.map((item) => item.src)).size).toBe(7);
     expect(project.media.every((item) => !item.performanceMetrics)).toBe(true);
     expect(project.contributions).toHaveLength(4);
