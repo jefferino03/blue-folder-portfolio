@@ -14,6 +14,10 @@ import photographyGraduationCaps from "@/assets/photography-graduation-caps.jpg.
 import photographyPedestrianDiptych from "@/assets/photography-pedestrian-diptych.jpg.asset.json";
 import photographyStairwellLight from "@/assets/photography-stairwell-light.jpg.asset.json";
 import photographyStorefrontPansies from "@/assets/photography-storefront-pansies.jpg.asset.json";
+import photographyClerestoryWindows from "@/assets/photography-clerestory-windows.jpg.asset.json";
+import photographyElevatedTrain from "@/assets/photography-elevated-train.jpg.asset.json";
+import photographyGraduationTriptych from "@/assets/photography-graduation-triptych.jpg.asset.json";
+import photographyStationRoofTruss from "@/assets/photography-station-roof-truss.jpg.asset.json";
 
 export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography" | "fashion";
 
@@ -128,15 +132,19 @@ export const projects: ProjectRecord[] = [
     role: "Photographer",
     temporary: false,
     media: [
-      { id: "photography-cafe-counter", kind: "image", label: "Café counter with hanging sweatshirts, potted plants, a pink cap and a framed print of a person holding a cat", orientation: "landscape", src: photographyCafeCounter.url },
-      { id: "photography-cafe-courtyard", kind: "image", label: "Woman in a white cardigan seated at a round table in a sunlit courtyard", orientation: "portrait", src: photographyCafeCourtyard.url },
+      { id: "photography-graduation-caps", kind: "image", label: "Four graduates in gowns throwing their caps into a cloudy sky", orientation: "portrait", src: photographyGraduationCaps.url },
+      { id: "photography-station-roof-truss", kind: "image", label: "Dark station roof truss with triangular skylights above a sign pointing to Pasir Ris, Changi Airport and the Transit Link", orientation: "portrait", src: photographyStationRoofTruss.url },
+      { id: "photography-stairwell-light", kind: "image", label: "A stairwell with a wooden handrail and a shaft of light across the tiled floor", orientation: "landscape", src: photographyStairwellLight.url },
+      { id: "photography-elevated-train", kind: "image", label: "Elevated train track seen from below, a train behind a metal mesh screen against a blue sky", orientation: "portrait", src: photographyElevatedTrain.url },
+      { id: "photography-airport-gate", kind: "image", label: "Silhouetted travellers at airport gate 48 beneath a curved wall of windows", orientation: "portrait", src: photographyAirportGate.url },
       { id: "photography-daruma-shelf", kind: "image", label: "Shelves stacked with red daruma dolls painted with the character for victory", orientation: "portrait", src: photographyDarumaShelf.url },
       { id: "photography-daruma-flowers", kind: "image", label: "Two red daruma dolls nestled among small white flowers", orientation: "landscape", src: photographyDarumaFlowers.url },
-      { id: "photography-graduation-caps", kind: "image", label: "Four graduates in gowns throwing their caps into a cloudy sky", orientation: "portrait", src: photographyGraduationCaps.url },
+      { id: "photography-cafe-courtyard", kind: "image", label: "Woman in a white cardigan seated at a round table in a sunlit courtyard", orientation: "portrait", src: photographyCafeCourtyard.url },
+      { id: "photography-cafe-counter", kind: "image", label: "Café counter with hanging sweatshirts, potted plants, a pink cap and a framed print of a person holding a cat", orientation: "landscape", src: photographyCafeCounter.url },
       { id: "photography-pedestrian-diptych", kind: "image", label: "Black-and-white diptych of blurred pedestrians crossing a paved square", orientation: "portrait", src: photographyPedestrianDiptych.url },
-      { id: "photography-airport-gate", kind: "image", label: "Silhouetted travellers at airport gate 48 beneath a curved wall of windows", orientation: "portrait", src: photographyAirportGate.url },
+      { id: "photography-graduation-triptych", kind: "image", label: "Three-frame vertical sequence of graduates in gowns walking, blurred by motion", orientation: "portrait", src: photographyGraduationTriptych.url },
       { id: "photography-storefront-pansies", kind: "image", label: "Diptych of a Lawson convenience store and a bed of purple pansies", orientation: "portrait", src: photographyStorefrontPansies.url },
-      { id: "photography-stairwell-light", kind: "image", label: "A stairwell with a wooden handrail and a shaft of light across the tiled floor", orientation: "landscape", src: photographyStairwellLight.url },
+      { id: "photography-clerestory-windows", kind: "image", label: "Row of clerestory windows showing a cloudy sky above a pale wall with cast shadows", orientation: "landscape", src: photographyClerestoryWindows.url },
     ],
   },
   {

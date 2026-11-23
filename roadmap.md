@@ -98,3 +98,7 @@
 - [x] Embed the nine supplied photographs in the Photography project.
 - [x] Show Photography as a full-width, text-free masonry gallery with square-cornered prints and a charcoal full-screen viewer.
 - [x] Verify desktop, mobile, keyboard, swipe and the unchanged behaviour of the other five project viewers.
+
+## Photography photographs added
+- [x] Embed the four further supplied photographs and resequence the thirteen prints for even columns.
+- [x] Verify the masonry gallery, full-screen viewer and responsive layouts.

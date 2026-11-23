@@ -15,6 +15,10 @@ import photographyGraduationCaps from "@/assets/photography-graduation-caps.jpg.
 import photographyPedestrianDiptych from "@/assets/photography-pedestrian-diptych.jpg.asset.json";
 import photographyStairwellLight from "@/assets/photography-stairwell-light.jpg.asset.json";
 import photographyStorefrontPansies from "@/assets/photography-storefront-pansies.jpg.asset.json";
+import photographyClerestoryWindows from "@/assets/photography-clerestory-windows.jpg.asset.json";
+import photographyElevatedTrain from "@/assets/photography-elevated-train.jpg.asset.json";
+import photographyGraduationTriptych from "@/assets/photography-graduation-triptych.jpg.asset.json";
+import photographyStationRoofTruss from "@/assets/photography-station-roof-truss.jpg.asset.json";
 import { projects } from "@/lib/projects";
 
 describe("Project archive data", () => {
@@ -29,24 +33,28 @@ describe("Project archive data", () => {
     expect(new Set(projects.map((project) => project.id)).size).toBe(6);
   });
 
-  it("shows Photography as an image-only gallery with the nine supplied photographs", () => {
+  it("shows Photography as an image-only gallery with the thirteen supplied photographs", () => {
     const project = projects[4]!;
     expect(project).toMatchObject({ immersiveGallery: true, temporary: false });
     expect(project.collectionIntroduction).toBeUndefined();
-    expect(project.media).toHaveLength(9);
+    expect(project.media).toHaveLength(13);
     expect(project.media.map((item) => item.src)).toEqual([
-      photographyCafeCounter.url,
-      photographyCafeCourtyard.url,
+      photographyGraduationCaps.url,
+      photographyStationRoofTruss.url,
+      photographyStairwellLight.url,
+      photographyElevatedTrain.url,
+      photographyAirportGate.url,
       photographyDarumaShelf.url,
       photographyDarumaFlowers.url,
-      photographyGraduationCaps.url,
+      photographyCafeCourtyard.url,
+      photographyCafeCounter.url,
       photographyPedestrianDiptych.url,
-      photographyAirportGate.url,
+      photographyGraduationTriptych.url,
       photographyStorefrontPansies.url,
-      photographyStairwellLight.url,
+      photographyClerestoryWindows.url,
     ]);
     expect(project.media.every((item) => item.kind === "image" && item.src?.startsWith("/__l5e/assets-v1/"))).toBe(true);
-    expect(new Set(project.media.map((item) => item.src)).size).toBe(9);
+    expect(new Set(project.media.map((item) => item.src)).size).toBe(13);
     expect(project.media.every((item) => !item.caption)).toBe(true);
     expect(new Set(project.media.map((item) => item.orientation))).toEqual(new Set(["landscape", "portrait"]));
     expect(projects.filter((item) => item.immersiveGallery === true).map((item) => item.id)).toEqual(["photography"]);
