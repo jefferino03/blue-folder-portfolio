@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ContactProvider } from "@/components/contact/ContactContext";
 import { ContactWindow } from "@/components/contact/ContactWindow";
 import { ArchiveProvider } from "@/components/ArchiveContext";
+import { RouteTransitionProvider } from "@/components/RouteTransition";
 
 function NotFoundComponent() {
   return (
@@ -129,7 +130,9 @@ function RootComponent() {
       <ArchiveProvider>
         <ContactProvider>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
+          <RouteTransitionProvider>
+            <Outlet />
+          </RouteTransitionProvider>
           <ContactWindow />
         </ContactProvider>
       </ArchiveProvider>
