@@ -5,6 +5,15 @@ import uniqloOutfit04 from "@/assets/uniqlo-outfit-04.jpg.asset.json";
 import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
+import photographyAirportGate from "@/assets/photography-airport-gate.jpg.asset.json";
+import photographyCafeCounter from "@/assets/photography-cafe-counter.jpg.asset.json";
+import photographyCafeCourtyard from "@/assets/photography-cafe-courtyard.jpg.asset.json";
+import photographyDarumaFlowers from "@/assets/photography-daruma-flowers.jpg.asset.json";
+import photographyDarumaShelf from "@/assets/photography-daruma-shelf.jpg.asset.json";
+import photographyGraduationCaps from "@/assets/photography-graduation-caps.jpg.asset.json";
+import photographyPedestrianDiptych from "@/assets/photography-pedestrian-diptych.jpg.asset.json";
+import photographyStairwellLight from "@/assets/photography-stairwell-light.jpg.asset.json";
+import photographyStorefrontPansies from "@/assets/photography-storefront-pansies.jpg.asset.json";
 
 export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography" | "fashion";
 
@@ -32,6 +41,7 @@ export type ProjectRecord = {
   coverImage?: string;
   coverTheme: ProjectCoverTheme;
   mediaType: "Landscape video" | "Vertical video" | "Image gallery";
+  immersiveGallery?: boolean;
   subtitle?: string;
   description: string;
   creativeProcess: string;
@@ -112,18 +122,21 @@ export const projects: ProjectRecord[] = [
     category: "Photography",
     coverTheme: "photography",
     mediaType: "Image gallery",
-    description: "Photography project description placeholder — to be replaced later.",
-    creativeProcess: "Creative process placeholder — add notes about the photographic approach and selection process later.",
-    role: "Personal contribution placeholder — describe your role in this collection here.",
-    collectionIntroduction: "Collection introduction coming soon. This space will introduce the themes, moments and approach behind the photographs.",
-    temporary: true,
+    immersiveGallery: true,
+    description: "Photographs collected over time, presented as an image-only gallery.",
+    creativeProcess: "Selected and sequenced without captions or written commentary.",
+    role: "Photographer",
+    temporary: false,
     media: [
-      { id: "photography-01", kind: "image", label: "High-resolution Photograph 01 — Image Coming Soon", orientation: "landscape", caption: "Optional caption placeholder — add location or context here." },
-      { id: "photography-02", kind: "image", label: "High-resolution Photograph 02 — Image Coming Soon", orientation: "portrait" },
-      { id: "photography-03", kind: "image", label: "High-resolution Photograph 03 — Image Coming Soon", orientation: "landscape" },
-      { id: "photography-04", kind: "image", label: "High-resolution Photograph 04 — Image Coming Soon", orientation: "portrait", caption: "Optional caption placeholder — add a note about this photograph." },
-      { id: "photography-05", kind: "image", label: "High-resolution Photograph 05 — Image Coming Soon", orientation: "landscape" },
-      { id: "photography-06", kind: "image", label: "High-resolution Photograph 06 — Image Coming Soon", orientation: "portrait" },
+      { id: "photography-cafe-counter", kind: "image", label: "Café counter with hanging sweatshirts, potted plants, a pink cap and a framed print of a person holding a cat", orientation: "landscape", src: photographyCafeCounter.url },
+      { id: "photography-cafe-courtyard", kind: "image", label: "Woman in a white cardigan seated at a round table in a sunlit courtyard", orientation: "portrait", src: photographyCafeCourtyard.url },
+      { id: "photography-daruma-shelf", kind: "image", label: "Shelves stacked with red daruma dolls painted with the character for victory", orientation: "portrait", src: photographyDarumaShelf.url },
+      { id: "photography-daruma-flowers", kind: "image", label: "Two red daruma dolls nestled among small white flowers", orientation: "landscape", src: photographyDarumaFlowers.url },
+      { id: "photography-graduation-caps", kind: "image", label: "Four graduates in gowns throwing their caps into a cloudy sky", orientation: "portrait", src: photographyGraduationCaps.url },
+      { id: "photography-pedestrian-diptych", kind: "image", label: "Black-and-white diptych of blurred pedestrians crossing a paved square", orientation: "portrait", src: photographyPedestrianDiptych.url },
+      { id: "photography-airport-gate", kind: "image", label: "Silhouetted travellers at airport gate 48 beneath a curved wall of windows", orientation: "portrait", src: photographyAirportGate.url },
+      { id: "photography-storefront-pansies", kind: "image", label: "Diptych of a Lawson convenience store and a bed of purple pansies", orientation: "portrait", src: photographyStorefrontPansies.url },
+      { id: "photography-stairwell-light", kind: "image", label: "A stairwell with a wooden handrail and a shaft of light across the tiled floor", orientation: "landscape", src: photographyStairwellLight.url },
     ],
   },
   {

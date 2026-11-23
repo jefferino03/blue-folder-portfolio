@@ -79,12 +79,29 @@ function ImageCard({ media, constrained, onOpen }: { media: ProjectMediaItem; co
   );
 }
 
+function PhotoPrint({ media, onOpen }: { media: ProjectMediaItem; onOpen: (element: HTMLButtonElement) => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={`View larger: ${media.label}`}
+      onClick={(event) => onOpen(event.currentTarget)}
+      className="photo-print group block w-full overflow-hidden bg-experience-neutral outline-none focus-visible:ring-4 focus-visible:ring-ring"
+    >
+      {media.src
+        ? <img src={media.src} alt={media.label} loading="lazy" className="block h-auto w-full" />
+        : <div className={`w-full ${orientationClass[media.orientation]}`} aria-hidden="true" />}
+    </button>
+  );
+}
+
 export function ProjectMedia({ project }: { project: ProjectRecord }) {
   const images = project.media.filter((item) => item.kind === "image");
   const videos = project.media.filter((item) => item.kind === "video");
+  const immersive = project.immersiveGallery === true;
   const [photoOpen, setPhotoOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const photoTrigger = useRef<HTMLButtonElement | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const reduce = useReducedMotion();
   const current = photoIndex === null ? null : images[photoIndex];
 
@@ -103,10 +120,10 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
       <AnimatePresence onExitComplete={() => { setPhotoIndex(null); photoTrigger.current?.focus(); }}>
         {photoOpen && current && (
           <DialogPrimitive.Portal forceMount>
-            <MotionOverlay forceMount className="experience-backdrop fixed inset-0 z-[70]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.2 }} />
+            <MotionOverlay forceMount className={`fixed inset-0 z-[70] ${immersive ? "photo-viewer-backdrop" : "experience-backdrop"}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.2 }} />
             <MotionContent
               forceMount
-              className="project-lightbox fixed z-[80] m-auto flex flex-col overflow-hidden rounded-xl border border-border bg-paper outline-none"
+              className={`fixed z-[80] m-auto flex flex-col overflow-hidden outline-none ${immersive ? "photo-viewer" : "project-lightbox rounded-xl border border-border bg-paper"}`}
               initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
@@ -116,33 +133,76 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
                 if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
                 if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
               }}
+              onTouchStart={immersive ? (event) => {
+                const touch = event.changedTouches[0];
+                if (touch) touchStart.current = { x: touch.clientX, y: touch.clientY };
+              } : undefined}
+              onTouchEnd={immersive ? (event) => {
+                const start = touchStart.current;
+                const end = event.changedTouches[0];
+                touchStart.current = null;
+                if (!start || !end) return;
+                const dx = end.clientX - start.x;
+                const dy = end.clientY - start.y;
+                if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+              } : undefined}
             >
-              <div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border px-4 sm:px-5">
-                <div className="min-w-0">
-                  <DialogPrimitive.Title className="truncate font-serif text-lg">{project.title} — {String((photoIndex ?? 0) + 1).padStart(2, "0")}</DialogPrimitive.Title>
-                  <DialogPrimitive.Description className="sr-only">Enlarged photograph. Use the left and right arrow keys to navigate.</DialogPrimitive.Description>
-                </div>
-                <DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close enlarged image" className="shrink-0 rounded-full"><X size={18} /></Button></DialogPrimitive.Close>
-              </div>
-              <div className="min-h-0 flex-1 overflow-hidden bg-experience-neutral p-3 sm:p-6">
-                <GalleryImage media={current} large />
-              </div>
-              <div className="flex shrink-0 flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold tracking-[0.12em]">{String((photoIndex ?? 0) + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>
-                  {current.caption && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{current.caption}</p>}
-                </div>
-                <div className="flex shrink-0 gap-2">
-                  <Button type="button" variant="outline" onClick={() => move(-1)} aria-label="Previous photograph"><ArrowLeft size={16} />Previous</Button>
-                  <Button type="button" variant="outline" onClick={() => move(1)} aria-label="Next photograph">Next<ArrowRight size={16} /></Button>
-                </div>
-              </div>
+              {immersive ? (
+                <>
+                  <DialogPrimitive.Title className="sr-only">{`${project.title} photograph ${(photoIndex ?? 0) + 1} of ${images.length}`}</DialogPrimitive.Title>
+                  <DialogPrimitive.Description className="sr-only">Enlarged photograph. Use the left and right arrow keys to move between photographs, or press Escape to close.</DialogPrimitive.Description>
+                  <div className="relative min-h-0 flex-1 overflow-hidden">
+                    {current.src
+                      ? <img src={current.src} alt={current.label} className="h-full w-full object-contain" />
+                      : <div className="h-full w-full" aria-hidden="true" />}
+                    <DialogPrimitive.Close asChild>
+                      <button type="button" aria-label="Close enlarged image" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-photo-viewer-ink/10 text-photo-viewer-ink transition-colors hover:bg-photo-viewer-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-photo-viewer-ink"><X size={18} /></button>
+                    </DialogPrimitive.Close>
+                    <button type="button" aria-label="Previous photograph" onClick={() => move(-1)} className="absolute left-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-photo-viewer-ink/10 text-photo-viewer-ink transition-colors hover:bg-photo-viewer-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-photo-viewer-ink"><ArrowLeft size={18} /></button>
+                    <button type="button" aria-label="Next photograph" onClick={() => move(1)} className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-photo-viewer-ink/10 text-photo-viewer-ink transition-colors hover:bg-photo-viewer-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-photo-viewer-ink"><ArrowRight size={18} /></button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border px-4 sm:px-5">
+                    <div className="min-w-0">
+                      <DialogPrimitive.Title className="truncate font-serif text-lg">{project.title} — {String((photoIndex ?? 0) + 1).padStart(2, "0")}</DialogPrimitive.Title>
+                      <DialogPrimitive.Description className="sr-only">Enlarged photograph. Use the left and right arrow keys to navigate.</DialogPrimitive.Description>
+                    </div>
+                    <DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close enlarged image" className="shrink-0 rounded-full"><X size={18} /></Button></DialogPrimitive.Close>
+                  </div>
+                  <div className="min-h-0 flex-1 overflow-hidden bg-experience-neutral p-3 sm:p-6">
+                    <GalleryImage media={current} large />
+                  </div>
+                  <div className="flex shrink-0 flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold tracking-[0.12em]">{String((photoIndex ?? 0) + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>
+                      {current.caption && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{current.caption}</p>}
+                    </div>
+                    <div className="flex shrink-0 gap-2">
+                      <Button type="button" variant="outline" onClick={() => move(-1)} aria-label="Previous photograph"><ArrowLeft size={16} />Previous</Button>
+                      <Button type="button" variant="outline" onClick={() => move(1)} aria-label="Next photograph">Next<ArrowRight size={16} /></Button>
+                    </div>
+                  </div>
+                </>
+              )}
             </MotionContent>
           </DialogPrimitive.Portal>
         )}
       </AnimatePresence>
     </DialogPrimitive.Root>
   );
+
+  if (immersive) {
+    return (
+      <>
+        <div className="photo-masonry" aria-label={`${project.title} photographs`}>
+          {images.map((item) => <PhotoPrint key={item.id} media={item} onOpen={(element) => openPhoto(item, element)} />)}
+        </div>
+        {images.length > 0 && lightbox}
+      </>
+    );
+  }
 
   if (project.mediaType !== "Image gallery") {
     if (videos.length === 1 && images.length === 0) {

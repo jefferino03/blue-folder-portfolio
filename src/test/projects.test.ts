@@ -6,6 +6,15 @@ import uniqloOutfit04 from "@/assets/uniqlo-outfit-04.jpg.asset.json";
 import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
+import photographyAirportGate from "@/assets/photography-airport-gate.jpg.asset.json";
+import photographyCafeCounter from "@/assets/photography-cafe-counter.jpg.asset.json";
+import photographyCafeCourtyard from "@/assets/photography-cafe-courtyard.jpg.asset.json";
+import photographyDarumaFlowers from "@/assets/photography-daruma-flowers.jpg.asset.json";
+import photographyDarumaShelf from "@/assets/photography-daruma-shelf.jpg.asset.json";
+import photographyGraduationCaps from "@/assets/photography-graduation-caps.jpg.asset.json";
+import photographyPedestrianDiptych from "@/assets/photography-pedestrian-diptych.jpg.asset.json";
+import photographyStairwellLight from "@/assets/photography-stairwell-light.jpg.asset.json";
+import photographyStorefrontPansies from "@/assets/photography-storefront-pansies.jpg.asset.json";
 import { projects } from "@/lib/projects";
 
 describe("Project archive data", () => {
@@ -20,13 +29,27 @@ describe("Project archive data", () => {
     expect(new Set(projects.map((project) => project.id)).size).toBe(6);
   });
 
-  it("uses replaceable high-resolution Photography placeholders in both orientations", () => {
-    const media = projects[4]!.media;
-    expect(media.length).toBeGreaterThan(1);
-    expect(media.every((item) => item.kind === "image" && !item.src && /high-resolution/i.test(item.label))).toBe(true);
-    expect(new Set(media.map((item) => item.orientation))).toEqual(new Set(["landscape", "portrait"]));
-    expect(media.some((item) => item.caption)).toBe(true);
-    expect(media.some((item) => !item.caption)).toBe(true);
+  it("shows Photography as an image-only gallery with the nine supplied photographs", () => {
+    const project = projects[4]!;
+    expect(project).toMatchObject({ immersiveGallery: true, temporary: false });
+    expect(project.collectionIntroduction).toBeUndefined();
+    expect(project.media).toHaveLength(9);
+    expect(project.media.map((item) => item.src)).toEqual([
+      photographyCafeCounter.url,
+      photographyCafeCourtyard.url,
+      photographyDarumaShelf.url,
+      photographyDarumaFlowers.url,
+      photographyGraduationCaps.url,
+      photographyPedestrianDiptych.url,
+      photographyAirportGate.url,
+      photographyStorefrontPansies.url,
+      photographyStairwellLight.url,
+    ]);
+    expect(project.media.every((item) => item.kind === "image" && item.src?.startsWith("/__l5e/assets-v1/"))).toBe(true);
+    expect(new Set(project.media.map((item) => item.src)).size).toBe(9);
+    expect(project.media.every((item) => !item.caption)).toBe(true);
+    expect(new Set(project.media.map((item) => item.orientation))).toEqual(new Set(["landscape", "portrait"]));
+    expect(projects.filter((item) => item.immersiveGallery === true).map((item) => item.id)).toEqual(["photography"]);
   });
 
   it("stores UNIQLO Style Creator as project 06 with three playable vertical videos and four outfit photographs", () => {

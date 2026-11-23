@@ -93,3 +93,8 @@
 ## UNIQLO photograph grid
 - [x] Arrange the four outfit photographs as a two-by-two grid below the three styling videos.
 - [x] Remove the photograph captions and verify enlargement, playback and responsive layouts.
+
+## Photography exhibition gallery
+- [x] Embed the nine supplied photographs in the Photography project.
+- [x] Show Photography as a full-width, text-free masonry gallery with square-cornered prints and a charcoal full-screen viewer.
+- [x] Verify desktop, mobile, keyboard, swipe and the unchanged behaviour of the other five project viewers.
