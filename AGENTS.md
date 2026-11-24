@@ -34,6 +34,7 @@ use the editor.
 - Lock archive toggling until the stagger finishes, and remove stagger and spatial motion for reduced-motion visitors; this avoids interrupted reveal sequences.
 - Keep professional records and replaceable media descriptors in browser-safe structured data; reusable Experience views remain static-hosting compatible with no service dependency.
 - Use the dedicated /experience leaf and Radix modal focus management with Motion presence; preserve other section placeholders and return focus after document retraction.
+- Scope the full-bleed dark-cardstock filing dividers and cream graph-paper surface to Experience; keep folder content, tabs and the existing document viewer unchanged by visual refinements.
 - Keep project entries and replaceable media descriptors in browser-safe structured data; the CSS 3D CD carousel and shared viewers stay data-driven and static-hosting compatible.
 - Keep About Me copy and replaceable photo descriptors in browser-safe structured data; the dedicated dossier route uses subtle Motion reveals and remains static-hosting compatible.
 - Scope the creative desk surfaces and decorative stationery to About Me, with an upright HTML dossier above a separate rotated folder; this preserves reading order and other archive sections.

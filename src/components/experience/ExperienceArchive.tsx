@@ -42,10 +42,10 @@ function ExperienceFolder({ record, index, selected, busy, onSelect }: { record:
   const reduce = useReducedMotion();
   return (
     <motion.div className={`experience-divider divider-${index + 1} relative ${selected ? "is-retrieved" : ""}`} animate={selected && !reduce ? { y: -14, scale: 1.015 } : { y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 220, damping: 28 }}>
-      <motion.button type="button" aria-label={`Open ${record.company}`} aria-disabled={busy} onClick={(event) => onSelect(event.currentTarget)} whileHover={busy || reduce ? {} : { y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} className={`experience-folder relative block w-full cursor-pointer text-left text-foreground ${record.color} paper-texture`}>
-        <span className={`experience-tab absolute flex items-center rounded-t-[14px] px-5 text-sm font-semibold ${record.color} paper-texture`}>{record.tab}</span>
+      <motion.button type="button" aria-label={`Open ${record.company}`} aria-disabled={busy} onClick={(event) => onSelect(event.currentTarget)} whileHover={busy || reduce ? {} : { y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} className={`experience-folder relative block w-full cursor-pointer text-left text-experience-ink ${record.color} paper-texture`}>
+        <span className={`experience-tab absolute flex items-center px-5 text-sm font-semibold ${record.color} paper-texture`}>{record.tab}</span>
         <span className="experience-fold" aria-hidden="true" />
-        <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-6 pt-6 sm:px-9">
+        <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-6 pt-7 sm:px-12">
           <span><span className="block font-serif text-xl sm:text-2xl">{record.role}</span><span className="mt-1.5 block text-xs sm:text-sm">{record.period}</span></span>
           <span className="flex items-center gap-3 pt-1"><span className="text-xs opacity-60">0{index + 1}</span><ArrowUpRight size={18} strokeWidth={1.4} aria-hidden="true" /></span>
         </span>
@@ -66,9 +66,9 @@ export function ExperienceArchive() {
     setOpen(true);
   };
   return (
-    <main className="min-h-screen px-6 py-6 sm:px-12 sm:py-8">
+    <main className="experience-page min-h-screen py-6 sm:py-8">
       <ArchiveHeader fileLabel="FILE 01 / EXPERIENCE" />
-      <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mx-auto w-full max-w-[1120px] lg:w-[80%]">
+      <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="w-full">
         <div className="experience-intro"><h1 className="experience-heading font-serif">Experience</h1><p className="mt-3 text-base text-muted-foreground">A collection of chapters, people, and work.</p></div>
         <section aria-label="Professional experience folders" className="experience-stack">
           {experiences.map((record, index) => <ExperienceFolder key={record.id} record={record} index={index} selected={open && selected?.id === record.id} busy={selected !== null} onSelect={(element) => select(record, element)} />)}

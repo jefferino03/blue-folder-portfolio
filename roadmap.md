@@ -102,3 +102,7 @@
 ## Photography photographs added
 - [x] Embed the four further supplied photographs and resequence the thirteen prints for even columns.
 - [x] Verify the masonry gallery, full-screen viewer and responsive layouts.
+
+## Experience filing cabinet redesign
+- [x] Restyle the existing folder stack with full-width dark cardstock, warm-white lettering and a cream graph-paper ground.
+- [x] Verify desktop, tablet and narrow-phone layouts, folder selection, document viewing, Contact and reduced motion.
