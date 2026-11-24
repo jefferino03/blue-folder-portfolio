@@ -752,3 +752,16 @@ a.contact-option:hover {
   .contact-option svg { transform: none; }
 }
 .experience-stack > .experience-divider:last-child .experience-folder-shape { height: calc(100% + 44px); }
+
+/* Homepage matte cardstock: static SVG grain, fibres and mottling; tiles anchored to the viewport-independent element box so tab and body share grain scale. */
+.archive-cardstock {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.075 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.06 0.35' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 -0.01'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 -0.01'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"), linear-gradient(165deg, oklch(1 0 0 / 0.07), transparent 40%, oklch(0 0 0 / 0.05));
+  background-size: 220px 220px, 260px 260px, 400px 400px, 100% 100%;
+  background-position: 0 0;
+}
+.archive-front-flap.archive-cardstock { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28), inset 0 -2px 0 oklch(0 0 0 / 0.08), inset 0 -3px 6px -3px oklch(0 0 0 / 0.12), var(--shadow-folder), 0 -6px 14px -8px oklch(0.25 0.04 245 / 0.32); }
+.archive-back-panel { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18), var(--shadow-folder); }
+.archive-back-tab { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.2); }
+.archive-file-body.archive-cardstock { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), inset 0 -1.5px 0 oklch(0 0 0 / 0.07), 0 1px 0 oklch(0.3 0.02 60 / 0.12), var(--shadow-file); }
+.is-selected .archive-file-body.archive-cardstock { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), inset 0 -1.5px 0 oklch(0 0 0 / 0.07), 0 1px 0 oklch(0.3 0.02 60 / 0.12), var(--shadow-file-lift); }
+.archive-file-body.archive-cardstock::after { content: ""; position: absolute; inset: 9% 0 auto; height: 1px; background: linear-gradient(90deg, transparent, oklch(0 0 0 / 0.07) 12%, oklch(0 0 0 / 0.07) 88%, transparent); box-shadow: 0 1px 0 oklch(1 0 0 / 0.18); pointer-events: none; }

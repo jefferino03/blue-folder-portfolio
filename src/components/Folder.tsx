@@ -13,8 +13,8 @@ type ArchiveSection = (typeof sections)[number];
 function ArchiveFileSurface({ section, selected, moving, reduce }: { section: ArchiveSection; selected: boolean; moving: boolean; reduce: boolean }) {
   return (
     <motion.div animate={{ y: selected && !moving && !reduce ? -5 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className={`archive-file-surface relative h-full w-full ${selected && !moving ? "is-selected" : ""}`}>
-      <div className={`absolute left-[8%] -top-[10%] h-[16%] w-[42%] rounded-t-[16px] ${section.color} paper-texture paper-edge`} />
-      <div className={`archive-file-body absolute inset-0 rounded-[22px] ${section.color} paper-texture paper-edge`} />
+      <div className={`absolute left-[8%] -top-[10%] h-[16%] w-[42%] rounded-t-[16px] ${section.color} archive-cardstock paper-edge`} />
+      <div className={`archive-file-body absolute inset-0 rounded-[22px] ${section.color} archive-cardstock paper-edge`} />
       <span className="archive-file-label absolute rounded-md bg-paper px-2 py-1 font-serif text-foreground shadow-small">
         {section.label}
       </span>
@@ -61,8 +61,8 @@ export function ArchiveFolder() {
     <div ref={ref} className={`archive-composition relative mx-auto w-full max-w-[560px] [perspective:1400px] ${open ? "is-open" : ""}`} onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative aspect-[4/3]">
         {/* back panel */}
-        <div className="archive-back-panel absolute inset-0 top-[6%] rounded-[28px] bg-folder-dark paper-texture paper-edge shadow-folder" />
-        <div className="archive-back-tab absolute left-[6%] top-0 h-[14%] w-[38%] rounded-t-[22px] bg-folder-dark paper-texture paper-edge" />
+        <div className="archive-back-panel absolute inset-0 top-[6%] rounded-[28px] bg-folder-dark archive-cardstock paper-edge shadow-folder" />
+        <div className="archive-back-tab absolute left-[6%] top-0 h-[14%] w-[38%] rounded-t-[22px] bg-folder-dark archive-cardstock paper-edge" />
 
         {/* inner folders */}
         <div className="absolute inset-0">
@@ -126,7 +126,7 @@ export function ArchiveFolder() {
           aria-expanded={open}
           aria-label={open ? "Close archive" : "Open my archive"}
           aria-disabled={moving}
-          className="archive-front-flap absolute inset-x-0 bottom-0 top-[16%] z-30 h-auto origin-bottom rounded-[28px] bg-folder hover:bg-folder paper-texture paper-edge shadow-folder outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          className="archive-front-flap absolute inset-x-0 bottom-0 top-[16%] z-30 h-auto origin-bottom rounded-[28px] bg-folder hover:bg-folder archive-cardstock paper-edge shadow-folder outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           initial={false}
           animate={open ? { rotateX: reduce ? 0 : -30, y: "7%", scaleY: 0.72 } : { rotateX: 0, y: "0%", scaleY: 1 }}
           whileHover={open || moving || reduce ? {} : { y: -4 }}
