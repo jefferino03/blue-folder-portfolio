@@ -106,3 +106,8 @@
 ## Experience filing cabinet redesign
 - [x] Restyle the existing folder stack with full-width dark cardstock, warm-white lettering and a cream graph-paper ground.
 - [x] Verify desktop, tablet and narrow-phone layouts, folder selection, document viewing, Contact and reduced motion.
+
+## Experience folder realism
+- [x] Replace separate rectangular tabs with continuous curved die-cut cardstock silhouettes.
+- [x] Add fine procedural paper grain, fibres, edge thickness and localized contact shadows without changing the layout.
+- [x] Verify desktop, tablet and narrow-phone rendering, keyboard/touch selection, document viewing and reduced motion.

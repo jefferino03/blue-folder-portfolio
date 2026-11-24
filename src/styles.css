@@ -111,11 +111,14 @@
   --experience-ink: oklch(0.975 0.0093 99.98);
   --experience-paper: oklch(0.975 0.0093 99.98);
   --experience-grid: oklch(0.65 0.025 235 / 0.15);
-  --experience-edge: oklch(0.975 0.0093 99.98 / 0.13);
+  --experience-edge: oklch(0.975 0.0093 99.98 / 0.18);
+  --experience-thickness: oklch(0.2 0.02 60 / 0.24);
+  --experience-light: oklch(1 0 0 / 0.045);
+  --experience-shade: oklch(0.2 0.02 60 / 0.055);
   --card-highlight: oklch(1 0 0 / 0.34);
   --card-crease: oklch(0.3 0.03 60 / 0.11);
-  --shadow-cardstock: inset 0 1px 0 var(--experience-edge), inset 0 -2px 0 oklch(0.2 0.02 60 / 0.16), 0 -3px 7px -5px oklch(0.2 0.02 60 / 0.32), 0 2px 3px oklch(0.2 0.02 60 / 0.16), 0 12px 22px -12px oklch(0.2 0.02 60 / 0.32);
-  --shadow-cardstock-lift: inset 0 1px 0 var(--experience-edge), inset 0 -2px 0 oklch(0.2 0.02 60 / 0.18), 0 -5px 10px -5px oklch(0.2 0.02 60 / 0.4), 0 5px 8px -3px oklch(0.2 0.02 60 / 0.22), 0 20px 30px -14px oklch(0.2 0.02 60 / 0.38);
+  --shadow-cardstock: drop-shadow(0 -3px 3px oklch(0.2 0.02 60 / 0.24)) drop-shadow(0 2px 2px oklch(0.2 0.02 60 / 0.2)) drop-shadow(0 10px 13px oklch(0.2 0.02 60 / 0.16));
+  --shadow-cardstock-lift: drop-shadow(0 -4px 4px oklch(0.2 0.02 60 / 0.28)) drop-shadow(0 4px 4px oklch(0.2 0.02 60 / 0.22)) drop-shadow(0 16px 20px oklch(0.2 0.02 60 / 0.2));
   --experience-neutral: oklch(0.952 0.008 100);
   --experience-close: oklch(0.78 0.095 24);
   --experience-dim: oklch(0.31 0 0 / 0.22);
@@ -287,11 +290,17 @@
 .experience-stack { --folder-h: clamp(172px, 23svh, 200px); --folder-step: clamp(100px, 13svh, 112px); --paper-wash: oklch(1 0 0 / 0.035); margin-top: clamp(60px, 8svh, 80px); padding-bottom: clamp(24px, 5svh, 48px); }
 .experience-divider { margin-top: calc(var(--folder-step) - var(--folder-h)); }
 .experience-divider:first-child { margin-top: 0; }
-.experience-folder { height: var(--folder-h); border-radius: 3px; outline: none; box-shadow: var(--shadow-cardstock); transition: box-shadow 220ms ease-out; }
-.experience-folder:hover, .experience-folder:focus-visible { box-shadow: var(--shadow-cardstock-lift); }
+.experience-folder { height: var(--folder-h); border-radius: 3px; outline: none; }
 .experience-folder:focus-visible { outline: 2px solid var(--ring); outline-offset: -4px; }
-.experience-fold { position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: oklch(0.2 0.02 60 / 0.16); box-shadow: 0 1px 0 var(--experience-edge); pointer-events: none; }
-.experience-tab { top: -40px; height: 44px; left: 3%; max-width: 94%; white-space: nowrap; border-radius: 4px 4px 0 0; box-shadow: inset 0 1px 0 var(--experience-edge), inset 1px 0 0 var(--experience-edge), inset -1px 0 0 var(--experience-edge), 0 -2px 4px -3px oklch(0.2 0.02 60 / 0.28); }
+.experience-folder-shape { position: absolute; z-index: 0; top: -44px; left: 0; width: 100%; height: calc(100% + 47px); overflow: visible; pointer-events: none; filter: var(--shadow-cardstock); transition: filter 220ms ease-out; }
+.experience-folder:hover .experience-folder-shape, .experience-folder:focus-visible .experience-folder-shape { filter: var(--shadow-cardstock-lift); }
+.experience-fold { position: absolute; z-index: 1; left: 0; right: 0; top: 12px; height: 1px; background: oklch(0.2 0.02 60 / 0.18); box-shadow: 0 1px 0 var(--experience-edge); pointer-events: none; }
+.experience-folder-meta { z-index: 1; }
+.experience-tab { z-index: 1; top: -40px; height: 44px; left: 3%; max-width: 94%; white-space: nowrap; pointer-events: none; }
+.divider-1 { --folder-color: var(--experience-blue); }
+.divider-2 { --folder-color: var(--experience-sage); }
+.divider-3 { --folder-color: var(--experience-rose); }
+.divider-4 { --folder-color: var(--experience-kraft); }
 .divider-2 .experience-tab { left: 30%; }
 .divider-3 .experience-tab { left: 49%; }
 .divider-4 .experience-tab { left: 77%; }
@@ -309,7 +318,7 @@
   .divider-4 .experience-tab { left: 56%; }
   .experience-window { top: 2svh; left: 2vw; width: 96vw; height: 96svh; }
 }
-@media (prefers-reduced-motion: reduce) { .experience-folder { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .experience-folder-shape { transition: none; } }
 
 /* Projects: physical CD cases, perspective carousel and shared media viewers. */
 :root {

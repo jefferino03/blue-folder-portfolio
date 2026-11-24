@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Minus, Square, X } from "lucide-react";
@@ -38,14 +38,87 @@ function ExperienceDocument({ record }: { record: ExperienceRecord }) {
   );
 }
 
+type FolderDimensions = { width: number; height: number; left: number; tabWidth: number };
+
+function folderPath({ width, height, left, tabWidth }: FolderDimensions) {
+  const top = 3;
+  const body = 44;
+  const bottom = height + body;
+  const tabLeft = Math.max(0, Math.min(left, width - 88));
+  const tabRight = tabLeft + Math.max(70, Math.min(tabWidth, width - tabLeft - 18));
+  return [
+    `M 0 ${body}`, `H ${tabLeft}`,
+    `C ${tabLeft} ${body - 14} ${tabLeft + 2} ${body - 28} ${tabLeft + 12} ${top + 6}`,
+    `C ${tabLeft + 18} ${top + 1} ${tabLeft + 25} ${top} ${tabLeft + 34} ${top}`,
+    `H ${tabRight - 26}`,
+    `C ${tabRight - 16} ${top} ${tabRight - 9} ${top + 2} ${tabRight - 5} ${top + 9}`,
+    `C ${tabRight} ${body - 21} ${tabRight + 3} ${body - 10} ${tabRight + 14} ${body}`,
+    `H ${width}`, `V ${bottom - 3}`, `Q ${width} ${bottom} ${width - 3} ${bottom}`,
+    `H 3`, `Q 0 ${bottom} 0 ${bottom - 3}`, "Z",
+  ].join(" ");
+}
+
+function FolderShape({ id, index, dimensions }: { id: string; index: number; dimensions: FolderDimensions }) {
+  const path = folderPath(dimensions);
+  const grainId = `experience-grain-${id}`;
+  const lightId = `experience-light-${id}`;
+  return (
+    <svg className="experience-folder-shape" viewBox={`0 0 ${dimensions.width} ${dimensions.height + 47}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id={grainId} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.64 0.82" numOctaves={3} seed={index * 7 + 11} stitchTiles="stitch" result="grain" />
+          <feColorMatrix in="grain" type="saturate" values="0" result="monoGrain" />
+          <feComponentTransfer in="monoGrain" result="softGrain"><feFuncA type="linear" slope={0.2} /></feComponentTransfer>
+          <feBlend in="SourceGraphic" in2="softGrain" mode="soft-light" result="grainedPaper" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.58" numOctaves={2} seed={index * 7 + 18} stitchTiles="stitch" result="fibres" />
+          <feColorMatrix in="fibres" type="saturate" values="0" result="monoFibres" />
+          <feComponentTransfer in="monoFibres" result="softFibres"><feFuncA type="linear" slope={0.075} /></feComponentTransfer>
+          <feBlend in="grainedPaper" in2="softFibres" mode="soft-light" result="fibredPaper" />
+          <feComposite in="fibredPaper" in2="SourceGraphic" operator="in" />
+        </filter>
+        <linearGradient id={lightId} x1="0" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor="var(--experience-light)" />
+          <stop offset="0.52" stopColor="var(--experience-light)" stopOpacity="0" />
+          <stop offset="1" stopColor="var(--experience-shade)" />
+        </linearGradient>
+      </defs>
+      <path d={path} transform="translate(0 1.4)" fill="var(--experience-thickness)" />
+      <path d={path} fill="var(--folder-color)" filter={`url(#${grainId})`} />
+      <path d={path} fill={`url(#${lightId})`} />
+      <path d={path} fill="none" stroke="var(--experience-edge)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
 function ExperienceFolder({ record, index, selected, busy, onSelect }: { record: ExperienceRecord; index: number; selected: boolean; busy: boolean; onSelect: (element: HTMLButtonElement) => void }) {
   const reduce = useReducedMotion();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const tabRef = useRef<HTMLSpanElement>(null);
+  const [dimensions, setDimensions] = useState<FolderDimensions>({ width: 1000, height: 200, left: [30, 300, 490, 770][index] ?? 30, tabWidth: [190, 100, 175, 120][index] ?? 140 });
+  useLayoutEffect(() => {
+    const button = buttonRef.current;
+    const tab = tabRef.current;
+    if (!button || !tab) return;
+    let active = true;
+    const measure = () => {
+      if (!active || !button.clientWidth) return;
+      const next = { width: button.clientWidth, height: button.clientHeight, left: tab.offsetLeft, tabWidth: tab.offsetWidth };
+      setDimensions((current) => Object.keys(next).every((key) => current[key as keyof FolderDimensions] === next[key as keyof FolderDimensions]) ? current : next);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(button);
+    observer?.observe(tab);
+    void document.fonts?.ready.then(measure);
+    return () => { active = false; observer?.disconnect(); };
+  }, []);
   return (
     <motion.div className={`experience-divider divider-${index + 1} relative ${selected ? "is-retrieved" : ""}`} animate={selected && !reduce ? { y: -14, scale: 1.015 } : { y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 220, damping: 28 }}>
-      <motion.button type="button" aria-label={`Open ${record.company}`} aria-disabled={busy} onClick={(event) => onSelect(event.currentTarget)} whileHover={busy || reduce ? {} : { y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} className={`experience-folder relative block w-full cursor-pointer text-left text-experience-ink ${record.color} paper-texture`}>
-        <span className={`experience-tab absolute flex items-center px-5 text-sm font-semibold ${record.color} paper-texture`}>{record.tab}</span>
+      <motion.button ref={buttonRef} type="button" aria-label={`Open ${record.company}`} aria-disabled={busy} onClick={(event) => onSelect(event.currentTarget)} whileHover={busy || reduce ? {} : { y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} className="experience-folder relative block w-full cursor-pointer text-left text-experience-ink">
+        <FolderShape id={record.id} index={index} dimensions={dimensions} />
+        <span ref={tabRef} className="experience-tab absolute flex items-center px-5 text-sm font-semibold">{record.tab}</span>
         <span className="experience-fold" aria-hidden="true" />
-        <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-6 pt-7 sm:px-12">
+        <span className="experience-folder-meta absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-6 pt-7 sm:px-12">
           <span><span className="block font-serif text-xl sm:text-2xl">{record.role}</span><span className="mt-1.5 block text-xs sm:text-sm">{record.period}</span></span>
           <span className="flex items-center gap-3 pt-1"><span className="text-xs opacity-60">0{index + 1}</span><ArrowUpRight size={18} strokeWidth={1.4} aria-hidden="true" /></span>
         </span>
