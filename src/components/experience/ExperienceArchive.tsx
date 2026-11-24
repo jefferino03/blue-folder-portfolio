@@ -141,7 +141,7 @@ export function ExperienceArchive() {
   return (
     <main className="experience-page min-h-screen py-6 sm:py-8">
       <ArchiveHeader fileLabel="FILE 01 / EXPERIENCE" />
-      <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="w-full">
+      <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="experience-body w-full">
         <div className="experience-intro"><h1 className="experience-heading font-serif">Experience</h1><p className="mt-3 text-base text-muted-foreground">A collection of chapters, people, and work.</p></div>
         <section aria-label="Professional experience folders" className="experience-stack">
           {experiences.map((record, index) => <ExperienceFolder key={record.id} record={record} index={index} selected={open && selected?.id === record.id} busy={selected !== null} onSelect={(element) => select(record, element)} />)}

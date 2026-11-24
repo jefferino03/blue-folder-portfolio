@@ -282,12 +282,17 @@
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.018 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-position: -1px -1px, -1px -1px, 0 0;
   background-size: 28px 28px, 28px 28px, 180px 180px;
+  display: flex; flex-direction: column; min-height: 100svh; padding-bottom: 0 !important;
 }
+.experience-page > .experience-body { flex: 1 0 auto; display: flex; flex-direction: column; }
+.experience-stack { flex: 1 0 auto; display: flex; flex-direction: column; }
+.experience-stack > .experience-divider:last-child { flex: 1 0 auto; display: flex; flex-direction: column; }
+.experience-stack > .experience-divider:last-child > .experience-folder { flex: 1 0 auto; height: auto; min-height: var(--folder-h); }
 .experience-page > .archive-site-header { margin-inline: 24px; }
 .experience-page .archive-site-header::before { background: color-mix(in oklab, var(--experience-paper) 92%, transparent); }
 .experience-heading { font-size: clamp(60px, min(11svh, 16vw), 96px); line-height: 1; }
 .experience-intro { margin-top: clamp(16px, 3.5svh, 40px); padding-inline: 24px; }
-.experience-stack { --folder-h: clamp(172px, 23svh, 200px); --folder-step: clamp(100px, 13svh, 112px); --paper-wash: oklch(1 0 0 / 0.035); margin-top: clamp(60px, 8svh, 80px); padding-bottom: clamp(24px, 5svh, 48px); }
+.experience-stack { --folder-h: clamp(172px, 23svh, 200px); --folder-step: clamp(100px, 13svh, 112px); --paper-wash: oklch(1 0 0 / 0.035); margin-top: clamp(60px, 8svh, 80px); }
 .experience-divider { margin-top: calc(var(--folder-step) - var(--folder-h)); }
 .experience-divider:first-child { margin-top: 0; }
 .experience-folder { height: var(--folder-h); border-radius: 3px; outline: none; }
@@ -746,3 +751,4 @@ a.contact-option:hover {
   .global-contact-button:hover, a.contact-option:hover { transform: none; }
   .contact-option svg { transform: none; }
 }
+.experience-stack > .experience-divider:last-child .experience-folder-shape { height: calc(100% + 44px); }
