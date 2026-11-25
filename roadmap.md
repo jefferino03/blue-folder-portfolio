@@ -119,3 +119,8 @@
 ## About Me scrapbook removal
 - [x] Remove the "Little things worth keeping" section and its three photograph placeholders.
 - [x] Verify the dossier ends cleanly after the interest cards on desktop and phone.
+
+## Zines project
+- [x] Rename the third project from "Travel Zine" to "Zines".
+- [x] Add the supplied vertical zine announcement video above the four photograph placeholders.
+- [x] Verify playback, the CD cover name and the viewer layout on desktop and phone.

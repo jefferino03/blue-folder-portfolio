@@ -212,7 +212,7 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
       return (
         <>
           <div className="flex min-h-full flex-col justify-center gap-9 py-4">
-            <div className="grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-label={`${project.title} videos`}>
+            <div className={videos.length === 1 ? "mx-auto w-full max-w-[330px]" : "grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3"} aria-label={`${project.title} videos`}>
               {videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}
             </div>
             <div className="mx-auto grid w-full max-w-[560px] grid-cols-2 gap-5" aria-label={`${project.title} photograph grid`}>

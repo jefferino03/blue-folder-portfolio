@@ -5,6 +5,7 @@ import uniqloOutfit04 from "@/assets/uniqlo-outfit-04.jpg.asset.json";
 import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
+import zineMakingVideo from "@/assets/zine-making-video.mp4.asset.json";
 import photographyAirportGate from "@/assets/photography-airport-gate.jpg.asset.json";
 import photographyCafeCounter from "@/assets/photography-cafe-counter.jpg.asset.json";
 import photographyCafeCourtyard from "@/assets/photography-cafe-courtyard.jpg.asset.json";
@@ -87,16 +88,17 @@ export const projects: ProjectRecord[] = [
     ],
   },
   {
-    id: "travel-zine",
-    title: "Travel Zine",
+    id: "zines",
+    title: "Zines",
     category: "Arts & Crafts",
     coverTheme: "zine",
-    mediaType: "Image gallery",
-    description: "Temporary project description — replace with an introduction to the zine and its making.",
+    mediaType: "Vertical video",
+    description: "Temporary project description — replace with an introduction to the zines and their making.",
     creativeProcess: "Creative process placeholder — add notes about the format, materials, layout and assembly later.",
     role: "Personal contribution placeholder — describe your role in the project here.",
     temporary: true,
     media: [
+      { id: "zine-making-video", kind: "video", label: "Zine announcement — holding a printed zine and showing the Paperbacks and Manuals app screens", orientation: "portrait", src: zineMakingVideo.url },
       { id: "zine-cover", kind: "image", label: "Zine Cover — Photo Coming Soon", orientation: "portrait", caption: "Caption placeholder for the zine cover." },
       { id: "zine-spread", kind: "image", label: "Zine Spread — Photo Coming Soon", orientation: "landscape" },
       { id: "zine-details", kind: "image", label: "Zine Details — Photo Coming Soon", orientation: "square" },

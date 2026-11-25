@@ -6,6 +6,7 @@ import uniqloOutfit04 from "@/assets/uniqlo-outfit-04.jpg.asset.json";
 import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
+import zineMakingVideo from "@/assets/zine-making-video.mp4.asset.json";
 import photographyAirportGate from "@/assets/photography-airport-gate.jpg.asset.json";
 import photographyCafeCounter from "@/assets/photography-cafe-counter.jpg.asset.json";
 import photographyCafeCourtyard from "@/assets/photography-cafe-courtyard.jpg.asset.json";
@@ -22,6 +23,28 @@ import photographyStationRoofTruss from "@/assets/photography-station-roof-truss
 import { projects } from "@/lib/projects";
 
 describe("Project archive data", () => {
+  it("stores the third project as Zines with the supplied vertical video above four photographs", () => {
+    const project = projects[2]!;
+    expect(project).toMatchObject({
+      id: "zines",
+      title: "Zines",
+      category: "Arts & Crafts",
+      mediaType: "Vertical video",
+    });
+    expect(projects.some((item) => item.title === "Travel Zine" || item.id === "travel-zine")).toBe(false);
+    expect(project.media).toHaveLength(5);
+    expect(project.media[0]).toMatchObject({
+      id: "zine-making-video",
+      kind: "video",
+      orientation: "portrait",
+      src: zineMakingVideo.url,
+    });
+    expect(project.media[0]?.src?.startsWith("/__l5e/assets-v1/")).toBe(true);
+    const images = project.media.filter((item) => item.kind === "image");
+    expect(images).toHaveLength(4);
+    expect(images.every((item) => item.src === undefined)).toBe(true);
+  });
+
   it("stores Photography as the fifth image-gallery project", () => {
     expect(projects).toHaveLength(6);
     expect(projects[4]).toMatchObject({
