@@ -580,12 +580,46 @@
 .about-desk-objects {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
+}
+.about-desk-headphones,
+.about-desk-camera,
+.about-desk-keyboard,
+.about-desk-mouse {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(2px 3px 2px var(--desk-shade)) drop-shadow(7px 12px 8px var(--desk-shade));
+}
+.about-desk-headphones {
+  top: -120px;
+  right: -165px;
+  width: 320px;
+  transform: rotate(11deg);
+}
+.about-desk-camera {
+  bottom: -145px;
+  left: -112px;
+  width: 330px;
+  transform: rotate(-8deg);
+}
+.about-desk-keyboard {
+  right: -128px;
+  bottom: -185px;
+  width: 455px;
+  transform: rotate(12deg);
+}
+.about-desk-mouse {
+  right: 365px;
+  bottom: -145px;
+  width: 108px;
+  transform: rotate(14deg);
 }
 .about-desk-film {
   position: absolute;
-  top: 94px;
+  top: 430px;
   right: -76px;
   width: 96px;
   height: auto;
@@ -674,7 +708,9 @@
 .about-scrapbook-photo:nth-child(3) { transform: rotate(-1deg); }
 
 @media (max-width: 1199px) {
-  .about-desk-film, .about-desk-ruler { display: none; }
+  .about-desk-film, .about-desk-ruler, .about-desk-headphones, .about-desk-camera { display: none; }
+  .about-desk-keyboard { right: -60px; bottom: -145px; width: 350px; }
+  .about-desk-mouse { right: 290px; bottom: -110px; width: 86px; }
   .about-kraft-folder { inset-inline: -16px; transform: rotate(-0.5deg); }
 }
 @media (max-width: 639px) {

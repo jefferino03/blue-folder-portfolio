@@ -1,4 +1,8 @@
 import { Fragment } from "react";
+import cameraAsset from "@/assets/about-camera.webp.asset.json";
+import headphonesAsset from "@/assets/about-headphones.webp.asset.json";
+import keyboardAsset from "@/assets/about-keyboard.webp.asset.json";
+import mouseAsset from "@/assets/about-mouse.webp.asset.json";
 
 const sprocketRows = Array.from({ length: 16 }, (_, index) => 14 + index * 24);
 const rulerTicks = Array.from({ length: 41 }, (_, index) => index * 10);
@@ -107,6 +111,47 @@ export function AboutDeskObjects() {
         })}
         <text x="44" y="410" fill="var(--desk-ruler-mark)" fontSize="6.5" fontFamily="var(--font-sans)" letterSpacing="1" opacity="0.72">CM</text>
       </svg>
+
+      <img
+        className="about-desk-headphones"
+        src={headphonesAsset.url}
+        alt=""
+        width={720}
+        height={795}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        className="about-desk-camera"
+        src={cameraAsset.url}
+        alt=""
+        width={760}
+        height={426}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        className="about-desk-keyboard"
+        src={keyboardAsset.url}
+        alt=""
+        width={920}
+        height={681}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        className="about-desk-mouse"
+        src={mouseAsset.url}
+        alt=""
+        width={265}
+        height={372}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
     </div>
   );
 }
