@@ -482,19 +482,11 @@
   --desk-ink: oklch(0.24 0.015 150);
   --desk-light: oklch(0.98 0.01 95 / 0.08);
   --desk-shade: oklch(0.2 0.03 155 / 0.12);
-  --desk-film: oklch(0.25 0.012 70 / 0.94);
-  --desk-film-edge: oklch(0.17 0.014 65);
-  --desk-film-glaze: oklch(0.4 0.025 65 / 0.88);
-  --desk-film-highlight: oklch(0.88 0.025 90 / 0.28);
-  --desk-film-sprocket: oklch(0.34 0.035 150 / 0.8);
-  --desk-negative: oklch(0.48 0.075 57);
-  --desk-negative-light: oklch(0.72 0.09 75);
-  --desk-tape: oklch(0.83 0.055 85 / 0.78);
-  --desk-tape-fibre: oklch(0.97 0.02 95 / 0.26);
-  --desk-ruler-mark: oklch(0.24 0.015 150 / 0.84);
-  --desk-metal: oklch(0.64 0.008 95);
-  --desk-metal-dark: oklch(0.4 0.01 95);
-  --desk-metal-highlight: oklch(0.93 0.008 95);
+  --desk-film: oklch(0.25 0.012 70);
+  --desk-negative: oklch(0.5 0.06 62);
+  --desk-tape: oklch(0.83 0.055 85 / 0.86);
+  --desk-ruler: oklch(0.84 0.035 90 / 0.87);
+  --desk-metal: oklch(0.61 0.008 95);
   --shadow-desk-folder: 0 2px 2px var(--desk-shade), 0 8px 14px var(--desk-shade), 0 28px 52px -14px var(--desk-shade);
   --shadow-desk-paper: 0 1px 0 var(--desk-edge), 0 3px 0 var(--desk-paper), 0 4px 0 var(--desk-edge), 0 6px 9px var(--desk-shade), 0 18px 34px -8px var(--desk-shade);
   --shadow-desk-object: 0 1px 2px var(--desk-shade), 0 6px 9px var(--desk-shade);
@@ -580,105 +572,70 @@
 .about-desk-objects {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: -1;
   pointer-events: none;
-}
-.about-desk-headphones,
-.about-desk-camera,
-.about-desk-keyboard,
-.about-desk-mouse {
-  position: absolute;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(2px 3px 2px var(--desk-shade)) drop-shadow(7px 12px 8px var(--desk-shade));
-}
-.about-desk-headphones {
-  top: -120px;
-  right: -165px;
-  width: 320px;
-  transform: rotate(11deg);
-}
-.about-desk-camera {
-  bottom: -145px;
-  left: -112px;
-  width: 330px;
-  transform: rotate(-8deg);
-}
-.about-desk-keyboard {
-  right: -128px;
-  bottom: -185px;
-  width: 455px;
-  transform: rotate(12deg);
-}
-.about-desk-mouse {
-  right: 365px;
-  bottom: -145px;
-  width: 108px;
-  transform: rotate(14deg);
 }
 .about-desk-film {
   position: absolute;
-  top: 430px;
-  right: -76px;
-  width: 96px;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(1px 2px 1px var(--desk-shade)) drop-shadow(3px 9px 6px var(--desk-shade));
-  transform: rotate(8deg);
-  transform-origin: 50% 12%;
+  top: 100px;
+  right: -67px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 57px;
+  padding: 14px 10px;
+  background: var(--desk-film);
+  box-shadow: var(--shadow-desk-object);
+  transform: rotate(9deg);
 }
-.about-film-frame {
-  opacity: 0.82;
-  mix-blend-mode: screen;
+.about-desk-film::before, .about-desk-film::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  width: 4px;
+  background: repeating-linear-gradient(0deg, var(--desk-mat) 0 5px, transparent 5px 11px);
+}
+.about-desk-film::before { left: 3px; }
+.about-desk-film::after { right: 3px; }
+.about-desk-film span {
+  height: 46px;
+  border: 1px solid var(--desk-ink);
+  background: linear-gradient(130deg, var(--desk-negative), var(--desk-film));
 }
 .about-desk-ruler {
   position: absolute;
-  top: 660px;
-  left: -68px;
-  width: 64px;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(1px 2px 1px var(--desk-shade)) drop-shadow(4px 10px 6px var(--desk-shade));
-  transform: rotate(-6deg);
-  transform-origin: 50% 20%;
+  top: 740px;
+  left: -70px;
+  width: 32px;
+  height: 280px;
+  border: 1px solid var(--card-crease);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(0deg, var(--desk-ink) 0 1px, transparent 1px 10px) left / 7px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--desk-ink) 0 1px, transparent 1px 50px) left / 13px 100% no-repeat,
+    linear-gradient(90deg, var(--paper-highlight), transparent), var(--desk-ruler);
+  box-shadow: var(--shadow-desk-object);
+  transform: rotate(-7deg);
 }
 .about-desk-tape {
   position: absolute;
-  top: -15px;
-  right: -30px;
-  z-index: 9;
-  width: 138px;
-  height: 38px;
-  pointer-events: none;
-  background-color: var(--desk-tape);
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='48'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.5 0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    repeating-linear-gradient(4deg, transparent 0 3px, var(--desk-tape-fibre) 3px 3.5px, transparent 3.5px 7px),
-    linear-gradient(90deg, var(--desk-tape-fibre), transparent 24%, var(--paper-highlight) 52%, transparent 80%);
-  clip-path: polygon(1% 3%, 8% 0, 17% 2%, 27% 0, 38% 2%, 51% 0, 64% 2%, 76% 0, 89% 2%, 99% 0, 98% 13%, 100% 26%, 98% 41%, 100% 55%, 98% 70%, 100% 84%, 98% 100%, 87% 97%, 75% 100%, 62% 98%, 49% 100%, 37% 98%, 23% 100%, 11% 97%, 0 100%, 2% 85%, 0 71%, 2% 57%, 0 42%, 2% 27%, 0 14%);
-  box-shadow: 0 3px 4px var(--desk-shade), inset 0 1px 0 var(--paper-highlight);
-  transform: rotate(32deg);
-}
-.about-desk-tape::after {
-  content: "";
-  position: absolute;
-  inset: 3px 5px;
-  border-top: 1px solid var(--desk-tape-fibre);
-  border-bottom: 1px solid var(--desk-tape-fibre);
-  opacity: 0.65;
+  top: -10px;
+  right: -36px;
+  width: 98px;
+  height: 29px;
+  background: repeating-linear-gradient(90deg, var(--paper-highlight) 0 1px, transparent 1px 4px), var(--desk-tape);
+  clip-path: polygon(2% 0, 98% 2%, 100% 16%, 98% 30%, 100% 50%, 98% 70%, 100% 90%, 98% 100%, 0 98%, 2% 75%, 0 50%, 2% 25%);
+  transform: rotate(34deg);
 }
 .about-paperclip {
   position: absolute;
   z-index: 10;
-  top: -29px;
-  right: 22%;
-  width: 58px;
-  height: 116px;
-  overflow: visible;
-  pointer-events: none;
+  top: -18px;
+  right: 10%;
   transform: rotate(13deg);
-  transform-origin: 50% 12%;
+  color: var(--desk-metal);
+  filter: drop-shadow(1px 2px 1px var(--desk-shade));
 }
 .about-stamp {
   border: 1px solid var(--kraft);
@@ -708,9 +665,7 @@
 .about-scrapbook-photo:nth-child(3) { transform: rotate(-1deg); }
 
 @media (max-width: 1199px) {
-  .about-desk-film, .about-desk-ruler, .about-desk-headphones, .about-desk-camera { display: none; }
-  .about-desk-keyboard { right: -60px; bottom: -145px; width: 350px; }
-  .about-desk-mouse { right: 290px; bottom: -110px; width: 86px; }
+  .about-desk-film, .about-desk-ruler { display: none; }
   .about-kraft-folder { inset-inline: -16px; transform: rotate(-0.5deg); }
 }
 @media (max-width: 639px) {
@@ -719,8 +674,9 @@
   .about-dossier-wrap { margin-top: 54px; }
   .about-kraft-folder { inset: -12px -6px -14px; transform: rotate(-0.15deg); }
   .about-kraft-tab { width: 126px; height: 24px; top: -22px; }
-  .about-desk-objects, .about-desk-tape, .about-paperclip { display: none; }
+  .about-desk-objects { display: none; }
   .about-dossier { border-radius: 16px; }
+  .about-paperclip { top: -12px; right: 8%; }
   .about-photo-strip { padding: 5px 8px; }
   .about-scrapbook-photo:nth-child(2) { transform: rotate(1.4deg); }
 }

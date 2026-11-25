@@ -4,12 +4,12 @@ import {
   Camera,
   Clapperboard,
   Image as ImageIcon,
+  Paperclip,
   Plane,
   Scissors,
   Shirt,
 } from "lucide-react";
 import { ArchiveHeader } from "@/components/ArchiveHeader";
-import { AboutDeskObjects, AboutDossierHardware } from "@/components/about/DeskStationery";
 import {
   aboutInterests,
   aboutPhotos,
@@ -120,9 +120,13 @@ export function AboutArchive() {
             <div className="about-kraft-tab paper-texture" />
             <div className="about-kraft-fold" />
           </div>
-          <AboutDeskObjects />
+          <div className="about-desk-objects" aria-hidden="true">
+            <div className="about-desk-film"><span /><span /><span /></div>
+            <div className="about-desk-ruler" />
+            <div className="about-desk-tape" />
+          </div>
           <article className="about-dossier paper-texture relative rounded-[28px] border border-border bg-paper px-6 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-14" aria-label="Jeff's personal dossier">
-            <AboutDossierHardware />
+            <Paperclip className="about-paperclip text-muted-foreground" size={48} strokeWidth={1.25} aria-hidden="true" />
 
             <header className="border-b border-border pb-6">
               <div className="flex items-start justify-between gap-5 pr-5 sm:pr-9">

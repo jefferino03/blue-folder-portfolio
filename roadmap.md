@@ -111,8 +111,3 @@
 - [x] Replace separate rectangular tabs with continuous curved die-cut cardstock silhouettes.
 - [x] Add fine procedural paper grain, fibres, edge thickness and localized contact shadows without changing the layout.
 - [x] Verify desktop, tablet and narrow-phone rendering, keyboard/touch selection, document viewing and reduced motion.
-
-## About Me supplied desk objects
-- [x] Isolate and optimise the supplied keyboard, mouse, headphones and camera images without distorting them.
-- [x] Compose the actual assets around the dossier while preserving existing stationery, content and interactions.
-- [x] Verify desktop, tablet and phone layouts, Contact, asset loading and overflow.
