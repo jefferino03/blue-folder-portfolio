@@ -1,3 +1,5 @@
+import aboutProfilePhoto from "@/assets/about-profile-photo.jpg.asset.json";
+
 export type AboutPhoto = {
   id: string;
   label: string;
@@ -21,7 +23,9 @@ export const aboutProfile = {
   status: "CURRENTLY: EXPLORING & CREATING",
   profilePhoto: {
     id: "profile",
-    label: "Profile photograph — Photo Coming Soon",
+    label: "Profile photograph",
+    src: aboutProfilePhoto.url,
+    alt: "Jeff sitting on a concrete staircase wearing a striped shirt and glasses",
   } satisfies AboutPhoto,
   professionalInterests: [
     "Marketing & Communications",

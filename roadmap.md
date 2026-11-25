@@ -111,3 +111,7 @@
 - [x] Replace separate rectangular tabs with continuous curved die-cut cardstock silhouettes.
 - [x] Add fine procedural paper grain, fibres, edge thickness and localized contact shadows without changing the layout.
 - [x] Verify desktop, tablet and narrow-phone rendering, keyboard/touch selection, document viewing and reduced motion.
+
+## About Me profile photograph
+- [x] Replace the profile placeholder with the supplied portrait photograph.
+- [x] Verify the polaroid renders on desktop and phone without changing the dossier layout.
