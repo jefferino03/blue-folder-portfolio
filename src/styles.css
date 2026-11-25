@@ -659,10 +659,6 @@
   box-shadow: var(--shadow-file-lift);
   transform: translateY(-4px) rotate(-0.5deg);
 }
-.about-photo-strip { padding: 6px; }
-.about-scrapbook-photo:nth-child(1) { transform: rotate(-2deg); }
-.about-scrapbook-photo:nth-child(2) { transform: rotate(1.4deg) translateY(5px); }
-.about-scrapbook-photo:nth-child(3) { transform: rotate(-1deg); }
 
 @media (max-width: 1199px) {
   .about-desk-film, .about-desk-ruler { display: none; }
@@ -677,8 +673,6 @@
   .about-desk-objects { display: none; }
   .about-dossier { border-radius: 16px; }
   .about-paperclip { top: -12px; right: 8%; }
-  .about-photo-strip { padding: 5px 8px; }
-  .about-scrapbook-photo:nth-child(2) { transform: rotate(1.4deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

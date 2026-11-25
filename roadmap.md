@@ -115,3 +115,7 @@
 ## About Me profile photograph
 - [x] Replace the profile placeholder with the supplied portrait photograph.
 - [x] Verify the polaroid renders on desktop and phone without changing the dossier layout.
+
+## About Me scrapbook removal
+- [x] Remove the "Little things worth keeping" section and its three photograph placeholders.
+- [x] Verify the dossier ends cleanly after the interest cards on desktop and phone.

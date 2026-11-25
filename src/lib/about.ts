@@ -78,9 +78,3 @@ export const aboutInterests: AboutInterest[] = [
     accent: "bg-sky",
   },
 ];
-
-export const aboutPhotos: AboutPhoto[] = [
-  { id: "adventure", label: "A little adventure — Photo Coming Soon", caption: "A little adventure" },
-  { id: "behind-camera", label: "Behind the camera — Photo Coming Soon", caption: "Behind the camera" },
-  { id: "made", label: "Something I've made — Photo Coming Soon", caption: "Something I've made" },
-];

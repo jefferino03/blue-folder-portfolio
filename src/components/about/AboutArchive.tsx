@@ -12,7 +12,6 @@ import {
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import {
   aboutInterests,
-  aboutPhotos,
   aboutProfile,
   type AboutInterest,
   type AboutPhoto,
@@ -198,26 +197,6 @@ export function AboutArchive() {
                 <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
                   {aboutInterests.map((interest, index) => <InterestCard key={interest.id} interest={interest} index={index} />)}
                 </ul>
-              </section>
-            </Reveal>
-
-            <Reveal delay={0.35} reduce={reduce}>
-              <section className="border-t border-border pt-12 sm:pt-14" aria-labelledby="photo-strip">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">03 / From the scrapbook</p>
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                  <h2 id="photo-strip" className="font-serif text-4xl sm:text-5xl">Little things worth keeping.</h2>
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Personal photograph strip</span>
-                </div>
-                <div className="about-photo-strip mt-10 grid gap-8 sm:grid-cols-3 sm:gap-5 lg:gap-8">
-                  {aboutPhotos.map((photo) => (
-                    <figure key={photo.id} className="about-scrapbook-photo rounded-[3px] border border-border bg-background p-2.5 pb-4 shadow-small">
-                      <div className="overflow-hidden bg-experience-neutral">
-                        <PhotoSurface photo={photo} />
-                      </div>
-                      <figcaption className="mt-3 px-1 text-center text-[10px] leading-relaxed text-muted-foreground">{photo.caption ?? photo.label}</figcaption>
-                    </figure>
-                  ))}
-                </div>
               </section>
             </Reveal>
 
