@@ -28,14 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-
 - Keep folder layout and animation in ArchiveFolder and its global semantic surface tokens; a single perspective composition keeps all layers coordinated.
 - Keep archive sticker offsets shared and folder stacking fixed during hover; responsive spread preserves exposed labels without raising a folder over its neighbours.
 - Lock archive toggling until the stagger finishes, and remove stagger and spatial motion for reduced-motion visitors; this avoids interrupted reveal sequences.
 - Keep professional records and replaceable media descriptors in browser-safe structured data; reusable Experience views remain static-hosting compatible with no service dependency.
 - Use the dedicated /experience leaf and Radix modal focus management with Motion presence; preserve other section placeholders and return focus after document retraction.
 - Scope the full-bleed dark-cardstock filing dividers and cream graph-paper surface to Experience; keep folder content, tabs and the existing document viewer unchanged by visual refinements.
-- Keep project entries and replaceable media descriptors in browser-safe structured data; the CSS 3D CD carousel and shared viewers stay data-driven and static-hosting compatible.
+- Keep project entries, publication presentation and replaceable media descriptors in browser-safe structured data; the CSS 3D publication collection and shared viewers stay data-driven and static-hosting compatible.
 - Declare optional video-column preferences in project data and honor them in the shared gallery, so dedicated video layouts do not alter other projects.
 - Keep About Me copy and replaceable photo descriptors in browser-safe structured data; the dedicated dossier route uses subtle Motion reveals and remains static-hosting compatible.
 - Scope the creative desk surfaces and decorative stationery to About Me, with an upright HTML dossier above a separate rotated folder; this preserves reading order and other archive sections.

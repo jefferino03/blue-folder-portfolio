@@ -148,3 +148,9 @@
 ## CapCut icon
 - [x] Replace the labelled CapCut placeholder with the supplied CapCut icon.
 - [x] Verify the icon renders on desktop and tablet without disturbing the other marks or the blue folder.
+
+## Projects publication archive
+- [x] Replace only the Projects CD browsing interface with six rotating physical publications, preserving all project data and viewers.
+- [x] Intermix eleven noninteractive decorative books for a continuous desktop/tablet collection.
+- [x] Add controlled desktop edge browsing, touch swiping, keyboard navigation and reduced-motion behaviour.
+- [x] Verify every project, correct viewer opening, responsive layouts and unchanged Contact/navigation.

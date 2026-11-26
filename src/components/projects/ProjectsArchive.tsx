@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { projects, type ProjectRecord } from "@/lib/projects";
-import { CdCarousel } from "./CdCarousel";
+import { PublicationArchive } from "./PublicationArchive";
 import { ProjectViewer } from "./ProjectViewer";
 
 export function ProjectsArchive() {
@@ -35,7 +35,7 @@ export function ProjectsArchive() {
           <h1 className="projects-heading font-serif">Projects</h1>
           <p className="mt-3 text-base text-muted-foreground">A collection of things I've made.</p>
         </div>
-        <CdCarousel projects={projects} active={active} selectedId={selected?.id} busy={selected !== null} onActiveChange={setActive} onOpen={selectProject} />
+        <PublicationArchive projects={projects} active={active} selectedId={selected?.id} busy={selected !== null} onActiveChange={setActive} onOpen={selectProject} />
       </motion.div>
       <ProjectViewer
         project={selected}
