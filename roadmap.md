@@ -144,3 +144,7 @@
 - [x] Scatter the four decorations asymmetrically and remove their navigation behaviour.
 - [x] Add licensed Canva/Premiere Pro marks and a labelled CapCut placeholder; replacement can be supplied later.
 - [x] Verify desktop/tablet/mobile, reduced motion, and central folder navigation and persistence.
+
+## CapCut icon
+- [x] Replace the labelled CapCut placeholder with the supplied CapCut icon.
+- [x] Verify the icon renders on desktop and tablet without disturbing the other marks or the blue folder.

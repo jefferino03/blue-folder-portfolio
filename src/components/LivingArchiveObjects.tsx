@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useArchive } from "@/components/ArchiveContext";
 import { livingArchiveEntries, type LivingArchiveEntry } from "@/lib/living-archive";
 import canvaMark from "@/assets/canva-mark.svg.asset.json";
+import capcutMark from "@/assets/capcut-mark.png.asset.json";
 import premiereMark from "@/assets/premiere-pro-mark.svg.asset.json";
 
 const motionSettings: Record<LivingArchiveEntry["id"], CSSProperties> = {
@@ -97,8 +98,8 @@ export function LivingArchiveObjects() {
       </div>
       <div className="living-object living-tool living-tool-capcut">
         <div className="living-object-motion">
-          <span className="living-software-placeholder living-object-artwork">
-            <span>CapCut</span><small>Icon pending</small>
+          <span className="living-software-icon living-object-artwork">
+            <img src={capcutMark.url} alt="" draggable={false} />
           </span>
         </div>
       </div>

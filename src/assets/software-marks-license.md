@@ -10,4 +10,5 @@ Sources:
 
 Brand marks remain trademarks of their respective owners. Their use identifies
 creative software used in the portfolio, without suggesting endorsement.
-CapCut is a labelled placeholder, not a recreated logo.
+The CapCut icon was supplied by the site owner and is stored at
+capcut-mark.png.asset.json.

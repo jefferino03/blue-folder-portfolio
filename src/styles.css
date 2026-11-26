@@ -352,7 +352,7 @@
 .living-object-document { left: 10%; top: 158px; --object-scale: 0.9; }
 .living-object-personal { right: 10%; top: 240px; --object-scale: 0.88; }
 .living-tool-canva { left: 18%; top: -65px; --float-duration: 6.8s; --float-delay: -2.8s; --object-rotate: -8deg; --tool-size: 46px; }
-.living-tool-capcut { right: 5%; top: 135px; --float-duration: 5.4s; --float-delay: -0.7s; --object-rotate: 7deg; --tool-size: 50px; }
+.living-tool-capcut { right: 5%; top: 135px; --float-duration: 5.4s; --float-delay: -0.7s; --object-rotate: 7deg; --tool-size: 76px; }
 .living-tool-premiere { left: 4%; top: 215px; --float-duration: 6.3s; --float-delay: -4.5s; --object-rotate: 4deg; --tool-size: 39px; }
 .living-software-mark, .living-software-placeholder {
   display: grid;
@@ -366,6 +366,18 @@
   box-shadow: var(--shadow-living-object);
 }
 .living-software-mark img { display: block; width: 100%; height: 100%; opacity: 0.75; }
+/* Supplied app icons carry their own rounded-square fill, so they skip the paper card. */
+.living-software-icon {
+  display: block;
+  width: var(--tool-size);
+  height: var(--tool-size);
+}
+.living-software-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 6px oklch(0.3 0.03 60 / 0.2)) drop-shadow(0 0 0.5px oklch(0.45 0.02 60 / 0.5));
+}
 .living-software-placeholder { padding: 3px; border-style: dashed; color: var(--muted-foreground); text-align: center; }
 .living-software-placeholder span { font-size: 9px; font-weight: 600; }
 .living-software-placeholder small { font-size: 6px; line-height: 1.5; }
