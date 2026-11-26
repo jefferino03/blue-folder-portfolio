@@ -129,3 +129,8 @@
 - [x] Add the six supplied clips in upload order with browser-compatible playback and preview images.
 - [x] Arrange them in three columns and two rows on desktop/tablet, with two columns on phones.
 - [x] Verify all six videos play and the gallery fits desktop, tablet and phone screens.
+
+## Résumé viewing and download
+- [x] Replace only the Contact résumé placeholder with view and download actions using the original PDF.
+- [x] Add an accessible nested viewer with all pages, close, download and Open PDF fallback.
+- [x] Verify desktop/tablet/mobile viewing, focus return, unchanged PDF downloads and existing contact actions; published access awaits publishing.

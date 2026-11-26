@@ -39,14 +39,16 @@ describe("Contact window rows", () => {
     expect(row.getAttribute("rel")).toContain("noreferrer");
   });
 
-  it("keeps the email row a mail link and the résumé row unlinked", () => {
+  it("keeps the email row a mail link and downloads the supplied résumé", () => {
     openWindow();
 
     const email = screen.getByRole("link", { name: /Email/i });
     expect(email.getAttribute("href")).toBe("mailto:jefferino03@gmail.com");
     expect(email.getAttribute("target")).toBeNull();
 
-    expect(screen.queryByRole("link", { name: /Résumé/i })).toBeNull();
-    expect(screen.getByText("Coming Soon")).toBeInTheDocument();
+    const download = screen.getByRole("link", { name: "Download CV" });
+    expect(download.getAttribute("href")).toBe("/Jeff_Pang_CV.pdf");
+    expect(download.getAttribute("download")).toBe("Jeff_Pang_CV.pdf");
+    expect(screen.getByRole("button", { name: "View Résumé" })).toBeEnabled();
   });
 });

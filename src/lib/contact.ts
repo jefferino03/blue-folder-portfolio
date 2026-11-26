@@ -10,10 +10,11 @@ export const contactConfig = {
     href: "https://www.linkedin.com/in/pang-jin-kai-a268aa310/",
   },
   resume: {
-    label: "Résumé",
-    description: "View or download my CV.",
-    available: false,
-    status: "Coming Soon",
+    label: "Résumé / CV",
+    description: "A little more about my experience.",
+    available: true,
+    href: "/Jeff_Pang_CV.pdf",
+    filename: "Jeff_Pang_CV.pdf",
   },
 } as const;
 

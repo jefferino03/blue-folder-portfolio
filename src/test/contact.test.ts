@@ -19,8 +19,9 @@ describe("Contact configuration", () => {
     );
   });
 
-  it("keeps the résumé unavailable until a real file is supplied", () => {
-    expect(contactConfig.resume.available).toBe(false);
-    expect(contactConfig.resume).not.toHaveProperty("href");
+  it("uses the supplied static CV for viewing and downloading", () => {
+    expect(contactConfig.resume.available).toBe(true);
+    expect(contactConfig.resume.href).toBe("/Jeff_Pang_CV.pdf");
+    expect(contactConfig.resume.filename).toBe("Jeff_Pang_CV.pdf");
   });
 });

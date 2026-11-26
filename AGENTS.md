@@ -40,6 +40,7 @@ use the editor.
 - Keep About Me copy and replaceable photo descriptors in browser-safe structured data; the dedicated dossier route uses subtle Motion reveals and remains static-hosting compatible.
 - Scope the creative desk surfaces and decorative stationery to About Me, with an upright HTML dossier above a separate rotated folder; this preserves reading order and other archive sections.
 - Keep contact details in browser-safe configuration and use the shared ContactProvider/ContactWindow for both navigation and the homepage folder; preserve modal focus return and static hosting.
+- Serve the original résumé from public with shared view/download configuration; load PDF.js only in the nested Contact dialog's browser effect so every page renders on mobile without a server dependency.
 - Frame archive media by its declared orientation in the shared media components, so supplied vertical video and portrait photos keep their shape instead of being letterboxed.
 - Render a mixed-media project's videos in declared order above a two-column photograph grid in the shared project gallery, with photographs enlarging through the same lightbox, so the layout stays data-driven.
 - Keep the Photography project an immersive image-only gallery: full-width masonry of square-cornered prints with no written commentary, enlarging into a charcoal full-screen viewer; the other project viewers keep the split media-and-text layout.

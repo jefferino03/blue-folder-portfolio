@@ -1,9 +1,11 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, FileText, Linkedin, Mail, X } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Download, FileText, Linkedin, Mail, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { contactConfig, externalContactLinkProps } from "@/lib/contact";
 import { useContact } from "./ContactContext";
+import { ResumeViewer } from "./ResumeViewer";
 
 const MotionOverlay = motion.create(DialogPrimitive.Overlay);
 const MotionContent = motion.create(DialogPrimitive.Content);
@@ -68,6 +70,7 @@ function ContactLink({
 export function ContactWindow() {
   const { open, closeContact, returnFocus } = useContact();
   const reduce = useReducedMotion() ?? false;
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={(nextOpen) => { if (!nextOpen) closeContact(); }}>
@@ -129,15 +132,25 @@ export function ContactWindow() {
                     href={contactConfig.linkedIn.href}
                     external
                   />
-                  <div className="contact-option is-disabled flex min-h-[72px] items-center gap-3 rounded-2xl border border-border bg-experience-neutral p-3.5 sm:gap-4 sm:p-4" aria-disabled="true">
+                  <div className="contact-option flex min-h-[72px] items-start gap-3 rounded-2xl border border-border bg-experience-neutral p-3.5 sm:gap-4 sm:p-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky/50">
                       <FileText size={21} strokeWidth={1.4} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{contactConfig.resume.label}</span>
                       <span className="mt-1 block text-xs font-semibold sm:text-sm">{contactConfig.resume.description}</span>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <DialogPrimitive.Root open={resumeOpen} onOpenChange={setResumeOpen}>
+                          <DialogPrimitive.Trigger asChild>
+                            <Button variant="outline" className="min-h-11 px-3 text-xs"><FileText />View Résumé</Button>
+                          </DialogPrimitive.Trigger>
+                          {resumeOpen && <ResumeViewer />}
+                        </DialogPrimitive.Root>
+                        <Button asChild variant="outline" className="min-h-11 px-3 text-xs">
+                          <a href={contactConfig.resume.href} download={contactConfig.resume.filename}><Download />Download CV</a>
+                        </Button>
+                      </div>
                     </span>
-                    <span className="shrink-0 rounded-full border border-border bg-paper px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-muted-foreground">{contactConfig.resume.status}</span>
                   </div>
                 </div>
 

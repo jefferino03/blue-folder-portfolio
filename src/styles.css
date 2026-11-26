@@ -725,6 +725,16 @@ a.contact-option:hover {
   transform: translateY(-2px);
 }
 .contact-option.is-disabled { cursor: default; }
+.resume-window {
+  inset: 0;
+  margin: auto;
+  width: min(88vw, 1200px);
+  height: 90svh;
+  box-shadow: var(--shadow-document);
+}
+@media (max-width: 639px) {
+  .resume-window { width: calc(100vw - 16px); height: calc(100svh - 16px); }
+}
 
 @media (min-width: 640px) {
   .archive-site-header { min-height: 36px; }
