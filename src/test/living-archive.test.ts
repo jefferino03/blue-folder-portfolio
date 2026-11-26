@@ -3,19 +3,16 @@ import { livingArchiveEntries } from "@/lib/living-archive";
 import { projects } from "@/lib/projects";
 
 describe("Living homepage archive objects", () => {
-  it("uses four existing archive destinations without inventing project records", () => {
+  it("keeps four existing records decorative without navigation destinations", () => {
     expect(livingArchiveEntries.map((entry) => entry.title)).toEqual([
       "Short Film",
       "Photography",
       "Design Collection",
       "About Me",
     ]);
-    expect(livingArchiveEntries.map((entry) => entry.to)).toEqual([
-      "/projects",
-      "/projects",
-      "/projects",
-      "/about",
-    ]);
+    for (const entry of livingArchiveEntries) {
+      expect(entry).not.toHaveProperty("to");
+    }
     expect(projects).toHaveLength(6);
   });
 

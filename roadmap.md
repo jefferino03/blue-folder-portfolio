@@ -139,3 +139,8 @@
 - [x] Add four responsive floating archive objects using existing project records and supplied photography.
 - [x] Add the subtle homepage grid, editorial annotations and restrained text-selection details.
 - [x] Verify closed/open states, keyboard navigation, reduced motion and desktop/tablet/mobile layouts.
+
+## Floating archive refinement
+- [x] Scatter the four decorations asymmetrically and remove their navigation behaviour.
+- [x] Add licensed Canva/Premiere Pro marks and a labelled CapCut placeholder; replacement can be supplied later.
+- [x] Verify desktop/tablet/mobile, reduced motion, and central folder navigation and persistence.

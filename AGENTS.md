@@ -45,3 +45,4 @@ use the editor.
 - Render a mixed-media project's videos in declared order above a two-column photograph grid in the shared project gallery, with photographs enlarging through the same lightbox, so the layout stays data-driven.
 - Keep the Photography project an immersive image-only gallery: full-width masonry of square-cornered prints with no written commentary, enlarging into a charcoal full-screen viewer; the other project viewers keep the split media-and-text layout.
 - Route return transitions go through RouteTransitionProvider in __root; back links call returnToArchive so exit animation completes before navigation and archive stays open.
+- Keep homepage floating records and software marks in an aria-hidden, pointer-inert layer; navigation stays in the central folder and decorative motion respects reduced motion.

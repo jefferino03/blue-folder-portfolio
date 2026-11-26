@@ -1,29 +1,29 @@
 import type { CSSProperties } from "react";
-import { Link } from "@tanstack/react-router";
-import { MousePointer2 } from "lucide-react";
 import { useArchive } from "@/components/ArchiveContext";
 import { livingArchiveEntries, type LivingArchiveEntry } from "@/lib/living-archive";
+import canvaMark from "@/assets/canva-mark.svg.asset.json";
+import premiereMark from "@/assets/premiere-pro-mark.svg.asset.json";
 
 const motionSettings: Record<LivingArchiveEntry["id"], CSSProperties> = {
   film: {
     "--float-duration": "5.8s",
     "--float-delay": "-1.4s",
-    "--object-rotate": "-3deg",
+    "--object-rotate": "-7deg",
   } as CSSProperties,
   photography: {
     "--float-duration": "6.6s",
     "--float-delay": "-3.1s",
-    "--object-rotate": "2deg",
+    "--object-rotate": "6deg",
   } as CSSProperties,
   document: {
     "--float-duration": "5.2s",
     "--float-delay": "-2.2s",
-    "--object-rotate": "-2deg",
+    "--object-rotate": "-4deg",
   } as CSSProperties,
   personal: {
     "--float-duration": "6.1s",
     "--float-delay": "-4s",
-    "--object-rotate": "2.5deg",
+    "--object-rotate": "-9deg",
   } as CSSProperties,
 };
 
@@ -70,7 +70,7 @@ export function LivingArchiveObjects() {
   const { open } = useArchive();
 
   return (
-    <div className={`living-archive-objects ${open ? "is-archive-open" : ""}`} aria-hidden={open}>
+    <div className={`living-archive-objects ${open ? "is-archive-open" : ""}`} aria-hidden="true">
       {livingArchiveEntries.map((entry) => (
         <div
           key={entry.id}
@@ -78,27 +78,37 @@ export function LivingArchiveObjects() {
           style={motionSettings[entry.id]}
         >
           <div className="living-object-motion">
-            <Link
-              to={entry.to}
-              tabIndex={open ? -1 : 0}
-              aria-label={`Open ${entry.title} archive`}
-              className="living-object-link"
-            >
+            <div className="living-object-artwork">
               <ObjectArtwork entry={entry} />
               <span className="living-object-caption">
                 <span className="living-object-title">{entry.title}</span>
                 <span className="living-object-meta">{entry.meta}</span>
               </span>
-              <MousePointer2
-                className="living-object-cursor"
-                size={17}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </Link>
+            </div>
           </div>
         </div>
       ))}
+      <div className="living-object living-tool living-tool-canva">
+        <div className="living-object-motion">
+          <span className="living-software-mark living-object-artwork">
+            <img src={canvaMark.url} alt="" draggable={false} />
+          </span>
+        </div>
+      </div>
+      <div className="living-object living-tool living-tool-capcut">
+        <div className="living-object-motion">
+          <span className="living-software-placeholder living-object-artwork">
+            <span>CapCut</span><small>Icon pending</small>
+          </span>
+        </div>
+      </div>
+      <div className="living-object living-tool living-tool-premiere">
+        <div className="living-object-motion">
+          <span className="living-software-mark living-object-artwork">
+            <img src={premiereMark.url} alt="" draggable={false} />
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

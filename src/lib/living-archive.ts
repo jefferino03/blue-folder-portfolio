@@ -5,7 +5,6 @@ export type LivingArchiveEntry = {
   kind: "folder" | "photograph" | "document";
   title: string;
   meta: string;
-  to: "/projects" | "/about";
   image?: { src: string; alt: string };
 };
 
@@ -29,13 +28,12 @@ const photograph = photography.media.find(
 );
 
 export const livingArchiveEntries: LivingArchiveEntry[] = [
-  { id: "film", kind: "folder", title: film.title, meta: fileNumber(film.id), to: "/projects" },
+  { id: "film", kind: "folder", title: film.title, meta: fileNumber(film.id) },
   {
     id: "photography",
     kind: "photograph",
     title: photography.title,
     meta: fileNumber(photography.id),
-    to: "/projects",
     ...(photograph?.src ? { image: { src: photograph.src, alt: photograph.label } } : {}),
   },
   {
@@ -43,7 +41,6 @@ export const livingArchiveEntries: LivingArchiveEntry[] = [
     kind: "document",
     title: design.title,
     meta: fileNumber(design.id),
-    to: "/projects",
   },
-  { id: "personal", kind: "folder", title: "About Me", meta: "FILE 003", to: "/about" },
+  { id: "personal", kind: "folder", title: "About Me", meta: "FILE 003" },
 ];
