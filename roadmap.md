@@ -124,3 +124,8 @@
 - [x] Rename the third project from "Travel Zine" to "Zines".
 - [x] Add the supplied vertical zine announcement video above the four photograph placeholders.
 - [x] Verify playback, the CD cover name and the viewer layout on desktop and phone.
+
+## TikTok videos
+- [x] Add the six supplied clips in upload order with browser-compatible playback and preview images.
+- [x] Arrange them in three columns and two rows on desktop/tablet, with two columns on phones.
+- [x] Verify all six videos play and the gallery fits desktop, tablet and phone screens.

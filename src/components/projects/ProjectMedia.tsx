@@ -27,7 +27,7 @@ function VideoPlaceholder({ media }: { media: ProjectMediaItem }) {
     <figure className="min-w-0">
       <div className={`mx-auto w-full overflow-hidden rounded-lg border border-border bg-paper ${media.orientation === "portrait" ? "max-w-[330px] aspect-[9/16]" : "aspect-video"}`}>
         {media.src ? (
-          <video src={media.src} poster={media.poster} controls preload="metadata" className="h-full w-full object-contain" aria-label={media.label} />
+          <video src={media.src} poster={media.poster} controls playsInline preload="metadata" className="h-full w-full object-contain" aria-label={media.label} />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-5 p-8 text-center text-muted-foreground">
             <span className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-experience-neutral"><Play size={26} strokeWidth={1.25} aria-hidden="true" /></span>
@@ -225,7 +225,7 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
     }
     return (
       <>
-        <div className="grid min-h-full content-center items-start gap-6 py-4 sm:grid-cols-2 xl:grid-cols-3" aria-label={`${project.title} media gallery`}>
+        <div className={project.videoColumns === 3 ? "grid content-start items-start grid-cols-2 gap-3 py-4 sm:grid-cols-3 sm:gap-5" : "grid min-h-full content-center items-start gap-6 py-4 sm:grid-cols-2 xl:grid-cols-3"} aria-label={`${project.title} media gallery`}>
           {project.media.map((item) => item.kind === "video"
             ? <VideoPlaceholder key={item.id} media={item} />
             : <ImageCard key={item.id} media={item} constrained onOpen={(element) => openPhoto(item, element)} />)}

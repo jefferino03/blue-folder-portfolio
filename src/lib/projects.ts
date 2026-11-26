@@ -19,6 +19,18 @@ import photographyClerestoryWindows from "@/assets/photography-clerestory-window
 import photographyElevatedTrain from "@/assets/photography-elevated-train.jpg.asset.json";
 import photographyGraduationTriptych from "@/assets/photography-graduation-triptych.jpg.asset.json";
 import photographyStationRoofTruss from "@/assets/photography-station-roof-truss.jpg.asset.json";
+import tiktokVideo01 from "@/assets/tiktok-video-01.mp4.asset.json";
+import tiktokVideo02 from "@/assets/tiktok-video-02.mp4.asset.json";
+import tiktokVideo03 from "@/assets/tiktok-video-03.mp4.asset.json";
+import tiktokVideo04 from "@/assets/tiktok-video-04.mp4.asset.json";
+import tiktokVideo05 from "@/assets/tiktok-video-05.mp4.asset.json";
+import tiktokVideo06 from "@/assets/tiktok-video-06.mp4.asset.json";
+import tiktokPoster01 from "@/assets/tiktok-video-01.jpg.asset.json";
+import tiktokPoster02 from "@/assets/tiktok-video-02.jpg.asset.json";
+import tiktokPoster03 from "@/assets/tiktok-video-03.jpg.asset.json";
+import tiktokPoster04 from "@/assets/tiktok-video-04.jpg.asset.json";
+import tiktokPoster05 from "@/assets/tiktok-video-05.jpg.asset.json";
+import tiktokPoster06 from "@/assets/tiktok-video-06.jpg.asset.json";
 
 export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography" | "fashion";
 
@@ -46,6 +58,7 @@ export type ProjectRecord = {
   coverImage?: string;
   coverTheme: ProjectCoverTheme;
   mediaType: "Landscape video" | "Vertical video" | "Image gallery";
+  videoColumns?: 3;
   immersiveGallery?: boolean;
   subtitle?: string;
   description: string;
@@ -79,12 +92,18 @@ export const projects: ProjectRecord[] = [
     category: "Short-form Video",
     coverTheme: "shortform",
     mediaType: "Vertical video",
+    videoColumns: 3,
     description: "Temporary project description — replace with the idea and intended audience for this vertical video.",
     creativeProcess: "Creative process placeholder — add details about the concept, filming and short-form edit later.",
     role: "Personal contribution placeholder — describe your role in the project here.",
     temporary: true,
     media: [
-      { id: "tiktok-video-video", kind: "video", label: "TikTok Video — 9:16 Video Coming Soon", orientation: "portrait" },
+      { id: "tiktok-video-01", kind: "video", label: "TikTok Video 01", orientation: "portrait", src: tiktokVideo01.url, poster: tiktokPoster01.url },
+      { id: "tiktok-video-02", kind: "video", label: "TikTok Video 02", orientation: "portrait", src: tiktokVideo02.url, poster: tiktokPoster02.url },
+      { id: "tiktok-video-03", kind: "video", label: "TikTok Video 03", orientation: "portrait", src: tiktokVideo03.url, poster: tiktokPoster03.url },
+      { id: "tiktok-video-04", kind: "video", label: "TikTok Video 04", orientation: "portrait", src: tiktokVideo04.url, poster: tiktokPoster04.url },
+      { id: "tiktok-video-05", kind: "video", label: "TikTok Video 05", orientation: "portrait", src: tiktokVideo05.url, poster: tiktokPoster05.url },
+      { id: "tiktok-video-06", kind: "video", label: "TikTok Video 06", orientation: "portrait", src: tiktokVideo06.url, poster: tiktokPoster06.url },
     ],
   },
   {

@@ -7,6 +7,12 @@ import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
 import zineMakingVideo from "@/assets/zine-making-video.mp4.asset.json";
+import tiktokVideo01 from "@/assets/tiktok-video-01.mp4.asset.json";
+import tiktokVideo02 from "@/assets/tiktok-video-02.mp4.asset.json";
+import tiktokVideo03 from "@/assets/tiktok-video-03.mp4.asset.json";
+import tiktokVideo04 from "@/assets/tiktok-video-04.mp4.asset.json";
+import tiktokVideo05 from "@/assets/tiktok-video-05.mp4.asset.json";
+import tiktokVideo06 from "@/assets/tiktok-video-06.mp4.asset.json";
 import photographyAirportGate from "@/assets/photography-airport-gate.jpg.asset.json";
 import photographyCafeCounter from "@/assets/photography-cafe-counter.jpg.asset.json";
 import photographyCafeCourtyard from "@/assets/photography-cafe-courtyard.jpg.asset.json";
@@ -23,6 +29,18 @@ import photographyStationRoofTruss from "@/assets/photography-station-roof-truss
 import { projects } from "@/lib/projects";
 
 describe("Project archive data", () => {
+  it("stores the six supplied TikTok videos in upload order with a three-column layout", () => {
+    const project = projects.find((item) => item.id === "tiktok-video");
+    expect(project).toBeDefined();
+    if (!project) throw new Error("TikTok Video project missing");
+    expect(project.videoColumns).toBe(3);
+    expect(project.media).toHaveLength(6);
+    expect(project.media.map((item) => item.src)).toEqual([
+      tiktokVideo01.url, tiktokVideo02.url, tiktokVideo03.url,
+      tiktokVideo04.url, tiktokVideo05.url, tiktokVideo06.url,
+    ]);
+    expect(project.media.every((item) => item.kind === "video" && item.orientation === "portrait" && item.poster?.startsWith("/__l5e/assets-v1/"))).toBe(true);
+  });
   it("stores the third project as Zines with the supplied vertical video above four photographs", () => {
     const project = projects[2]!;
     expect(project).toMatchObject({
