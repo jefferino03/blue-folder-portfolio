@@ -134,3 +134,8 @@
 - [x] Replace only the Contact résumé placeholder with view and download actions using the original PDF.
 - [x] Add an accessible nested viewer with all pages, close, download and Open PDF fallback.
 - [x] Verify desktop/tablet/mobile viewing, focus return, unchanged PDF downloads and existing contact actions; published access awaits publishing.
+
+## Living archive homepage
+- [x] Add four responsive floating archive objects using existing project records and supplied photography.
+- [x] Add the subtle homepage grid, editorial annotations and restrained text-selection details.
+- [x] Verify closed/open states, keyboard navigation, reduced motion and desktop/tablet/mobile layouts.
