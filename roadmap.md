@@ -154,3 +154,8 @@
 - [x] Intermix eleven noninteractive decorative books for a continuous desktop/tablet collection.
 - [x] Add controlled desktop edge browsing, touch swiping, keyboard navigation and reduced-motion behaviour.
 - [x] Verify every project, correct viewer opening, responsive layouts and unchanged Contact/navigation.
+
+## Homepage and Experience folder colours
+- [x] Apply the four specified richer colours only to the homepage category folders.
+- [x] Apply the four specified pastel colours and charcoal text only to the Experience folders.
+- [x] Verify exact colour values, responsive appearance and unchanged folder interactions.

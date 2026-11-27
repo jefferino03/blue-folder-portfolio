@@ -39,6 +39,10 @@
   --color-sage: var(--sage);
   --color-rose: var(--rose);
   --color-mustard: var(--mustard);
+  --color-archive-experience: var(--archive-experience);
+  --color-archive-projects: var(--archive-projects);
+  --color-archive-about: var(--archive-about);
+  --color-archive-contact: var(--archive-contact);
   --color-paper: var(--paper);
   --color-experience-blue: var(--experience-blue);
   --color-experience-sage: var(--experience-sage);
@@ -103,12 +107,20 @@
   --sage: oklch(0.78 0.045 150);
   --rose: oklch(0.79 0.05 30);
   --mustard: oklch(0.84 0.075 88);
+  --archive-experience: #C58F60;
+  --archive-projects: #D99B9D;
+  --archive-about: #88B59A;
+  --archive-contact: #E7C46F;
   --paper: oklch(0.99 0.006 95);
   --experience-blue: oklch(0.5301 0.0917 271.76);
   --experience-sage: oklch(0.4438 0.0881 30.48);
   --experience-rose: oklch(0.5532 0.0558 206.89);
   --experience-kraft: oklch(0.3912 0.0229 30.49);
-  --experience-ink: oklch(0.975 0.0093 99.98);
+  --experience-folder-mbs: #9DBBDD;
+  --experience-folder-motul: #C9A39A;
+  --experience-folder-hogarth: #9EC5C1;
+  --experience-folder-artdecor: #B7A4A1;
+  --experience-ink: #343434;
   --experience-paper: oklch(0.975 0.0093 99.98);
   --experience-grid: oklch(0.65 0.025 235 / 0.15);
   --experience-edge: oklch(0.975 0.0093 99.98 / 0.18);
@@ -499,10 +511,10 @@
 .experience-fold { position: absolute; z-index: 1; left: 0; right: 0; top: 12px; height: 1px; background: oklch(0.2 0.02 60 / 0.18); box-shadow: 0 1px 0 var(--experience-edge); pointer-events: none; }
 .experience-folder-meta { z-index: 1; }
 .experience-tab { z-index: 1; top: -40px; height: 44px; left: 3%; max-width: 94%; white-space: nowrap; pointer-events: none; }
-.divider-1 { --folder-color: var(--experience-blue); }
-.divider-2 { --folder-color: var(--experience-sage); }
-.divider-3 { --folder-color: var(--experience-rose); }
-.divider-4 { --folder-color: var(--experience-kraft); }
+.divider-1 { --folder-color: var(--experience-folder-mbs); }
+.divider-2 { --folder-color: var(--experience-folder-motul); }
+.divider-3 { --folder-color: var(--experience-folder-hogarth); }
+.divider-4 { --folder-color: var(--experience-folder-artdecor); }
 .divider-2 .experience-tab { left: 30%; }
 .divider-3 .experience-tab { left: 49%; }
 .divider-4 .experience-tab { left: 77%; }
