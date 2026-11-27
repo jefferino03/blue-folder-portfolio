@@ -159,3 +159,9 @@
 - [x] Apply the four specified richer colours only to the homepage category folders.
 - [x] Apply the four specified pastel colours and charcoal text only to the Experience folders.
 - [x] Verify exact colour values, responsive appearance and unchanged folder interactions.
+
+## Projects direct bookshelf exploration
+- [x] Centre the six real project books with decorative fillers framing both sides.
+- [x] Replace sequential browsing with independent hover, focus, touch and click interactions.
+- [x] Reuse the cream grid and preserve every project viewer and shared navigation element.
+- [x] Verify desktop, tablet, mobile, keyboard and reduced-motion behaviour.

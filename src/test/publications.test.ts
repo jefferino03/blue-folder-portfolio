@@ -13,20 +13,20 @@ describe("Projects publication archive", () => {
     expect(publicationArchive).toHaveLength(17);
   });
 
-  it("intersperses eleven decorative books without adding project content", () => {
-    const decorative = publicationArchive.filter((entry) => entry.type === "decorative");
-    const decorativePositions = publicationArchive.flatMap((entry, index) =>
-      entry.type === "decorative" ? [index] : [],
+  it("centres the six real projects with eleven decorative books framing both sides", () => {
+    const projectPositions = publicationArchive.flatMap((entry, index) =>
+      entry.type === "project" ? [index] : [],
     );
+    const decorative = publicationArchive.filter((entry) => entry.type === "decorative");
 
     expect(decorative).toHaveLength(11);
     expect(new Set(decorative.map((entry) => entry.id)).size).toBe(11);
     expect(decorative.every((entry) => entry.title.length > 0 && entry.volume.length > 0)).toBe(
       true,
     );
-    expect(decorativePositions.some((position) => position < 3)).toBe(true);
-    expect(decorativePositions.some((position) => position > 3 && position < 15)).toBe(true);
-    expect(decorativePositions.some((position) => position > 14)).toBe(true);
+    expect(projectPositions).toEqual([5, 6, 7, 8, 9, 10]);
+    expect(publicationArchive.slice(0, 5).every((entry) => entry.type === "decorative")).toBe(true);
+    expect(publicationArchive.slice(11).every((entry) => entry.type === "decorative")).toBe(true);
   });
 
   it("gives every physical publication a stable spine, cover and baseline height", () => {

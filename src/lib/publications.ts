@@ -34,7 +34,7 @@ export type DecorativePublication = PublicationDimensions & {
 
 export type PublicationEntry = ProjectPublication | DecorativePublication;
 
-export const publicationArchive: PublicationEntry[] = [
+const publications: PublicationEntry[] = [
   {
     id: "decor-visual-notes",
     type: "decorative",
@@ -233,4 +233,17 @@ export const publicationArchive: PublicationEntry[] = [
     publicationType: "Narrow booklet",
     theme: "decor-pink",
   },
+];
+
+const decorativePublications = publications.filter(
+  (entry): entry is DecorativePublication => entry.type === "decorative",
+);
+const projectPublications = publications.filter(
+  (entry): entry is ProjectPublication => entry.type === "project",
+);
+
+export const publicationArchive: PublicationEntry[] = [
+  ...decorativePublications.slice(0, 5),
+  ...projectPublications,
+  ...decorativePublications.slice(5),
 ];
