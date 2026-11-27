@@ -31,7 +31,7 @@ export function ProjectsArchive() {
     <main className="projects-page min-h-screen px-6 py-6 sm:px-12 sm:py-8">
       <ArchiveHeader fileLabel="FILE 02 / PROJECTS" />
       <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.1 : 0.35 }} className="mx-auto w-full max-w-[1120px] lg:w-[92%]">
-        <div className="projects-intro">
+        <div className="projects-intro text-center">
           <h1 className="projects-heading font-serif">Projects</h1>
           <p className="mt-3 text-base text-muted-foreground">A collection of things I've made.</p>
         </div>
