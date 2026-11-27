@@ -23,7 +23,7 @@ const experienceColours = [
   { company: "Marina Bay Sands", divider: 1, token: "--experience-folder-mbs", colour: "#9DBBDD" },
   { company: "Motul", divider: 2, token: "--experience-folder-motul", colour: "#C9A39A" },
   { company: "Hogarth / L'Oréal", divider: 3, token: "--experience-folder-hogarth", colour: "#9EC5C1" },
-  { company: "Artdecor", divider: 4, token: "--experience-folder-artdecor", colour: "#B7A4A1" },
+  { company: "Artdecor", divider: 4, token: "--experience-folder-artdecor", colour: "#E3C77F" },
 ] as const;
 
 describe("Experience folder colours", () => {
