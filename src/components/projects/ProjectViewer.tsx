@@ -30,10 +30,10 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
       <AnimatePresence onExitComplete={onExited}>
         {open && project && (
           <DialogPrimitive.Portal forceMount>
-            <MotionOverlay forceMount className="experience-backdrop fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.25 }} />
+            <MotionOverlay forceMount className="experience-backdrop project-backdrop fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.25 }} />
             <MotionContent
               forceMount
-              className="experience-window project-window fixed z-50 flex flex-col overflow-hidden rounded-xl border border-border bg-paper outline-none"
+              className="experience-window project-window @container fixed z-50 flex flex-col overflow-hidden rounded-xl border border-border bg-paper outline-none"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 70, scale: 0.93 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: 55, scale: 0.95 }}
@@ -64,14 +64,14 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
                   </section>
                 </>
               ) : (
-                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:grid lg:grid-cols-[3fr_2fr] lg:overflow-hidden">
-                  <section className="bg-experience-neutral p-5 sm:p-8 lg:min-h-0 lg:overflow-y-auto" aria-label={`${project.title} media`}>
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain @min-[720px]:grid @min-[720px]:grid-cols-[3fr_2fr] @min-[720px]:overflow-hidden">
+                  <section className="bg-experience-neutral p-5 sm:p-8 @min-[720px]:min-h-0 @min-[720px]:overflow-y-auto" aria-label={`${project.title} media`}>
                     <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
                       {project.mediaType} / {project.media.every((item) => item.src) ? mediaSummary : "Temporary media"}
                     </p>
                     <ProjectMedia project={project} />
                   </section>
-                  <aside className="border-t border-border p-6 sm:p-9 lg:min-h-0 lg:overflow-y-auto lg:border-l lg:border-t-0">
+                  <aside className="border-t border-border p-6 sm:p-9 @min-[720px]:min-h-0 @min-[720px]:overflow-y-auto @min-[720px]:border-l @min-[720px]:border-t-0">
                     <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{project.category}{project.year ? ` / ${project.year}` : ""}</p>
                     <DialogPrimitive.Title className="mt-4 font-serif text-4xl leading-[1.05] sm:text-5xl">{project.title}</DialogPrimitive.Title>
                     {project.subtitle && <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{project.subtitle}</p>}

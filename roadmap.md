@@ -171,3 +171,7 @@
 - [x] Replace sequential browsing with independent hover, focus, touch and click interactions.
 - [x] Reuse the cream grid and preserve every project viewer and shared navigation element.
 - [x] Verify desktop, tablet, mobile, keyboard and reduced-motion behaviour.
+
+## Projects books behind the open window
+- [x] Keep the other spines visible behind the open project window instead of hiding them.
+- [x] Verify desktop, tablet, phone, the photography gallery, lightbox and the unchanged Experience window.

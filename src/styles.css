@@ -137,6 +137,7 @@
   --experience-neutral: oklch(0.952 0.008 100);
   --experience-close: oklch(0.78 0.095 24);
   --experience-dim: oklch(0.31 0 0 / 0.22);
+  --project-dim: oklch(0.31 0 0 / 0.12);
   --shadow-document: 0 28px 90px -20px oklch(0.31 0 0 / 0.3), 0 2px 8px oklch(0.31 0 0 / 0.08);
   --shadow-dossier: 0 2px 3px oklch(0.3 0.02 60 / 0.08), 0 22px 50px -24px oklch(0.3 0.03 60 / 0.26);
   --shadow-polaroid: 0 2px 3px oklch(0.3 0.02 60 / 0.1), 0 18px 28px -14px oklch(0.3 0.03 60 / 0.28);
@@ -188,6 +189,7 @@
 .dark {
   --experience-neutral: oklch(0.24 0.01 100);
   --experience-dim: oklch(0.12 0 0 / 0.5);
+  --project-dim: oklch(0.12 0 0 / 0.36);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -933,7 +935,7 @@
   box-shadow: var(--shadow-publication-selected);
 }
 .publication-stage.is-busy .publication-item:not(.is-opening) {
-  opacity: 0.42;
+  opacity: 0.62;
 }
 .publication-hit-target:focus-visible {
   outline: 2px solid var(--ring);
@@ -1003,6 +1005,20 @@
 }
 .project-window {
   max-width: 1120px;
+}
+.project-backdrop {
+  background: var(--project-dim);
+}
+/* The window sits clear of the shelf so the other spines stay visible behind it. */
+@media (min-width: 768px) {
+  .project-window {
+    top: 9svh;
+    left: 0;
+    right: 0;
+    width: clamp(420px, 58vw, 1000px);
+    height: 74svh;
+    margin-inline: auto;
+  }
 }
 .project-lightbox {
   inset: 4svh 4vw;
