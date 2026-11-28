@@ -173,5 +173,5 @@
 - [x] Verify desktop, tablet, mobile, keyboard and reduced-motion behaviour.
 
 ## Projects books behind the open window
-- [x] Keep the other spines visible behind the open project window instead of hiding them.
+- [x] Keep the window solid and at its full original size; the other spines fade but sit behind it.
 - [x] Verify desktop, tablet, phone, the photography gallery, lightbox and the unchanged Experience window.

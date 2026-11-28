@@ -1009,11 +1009,7 @@
 .project-backdrop {
   background: var(--project-dim);
 }
-/* A translucent sheet lets the faded shelf stay visible behind the open window. */
-.project-window {
-  background: color-mix(in oklab, var(--paper) 80%, transparent);
-  backdrop-filter: blur(1.5px);
-}
+
 .project-lightbox {
   inset: 4svh 4vw;
   max-width: 1200px;
