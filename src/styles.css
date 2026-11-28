@@ -1009,16 +1009,10 @@
 .project-backdrop {
   background: var(--project-dim);
 }
-/* The window sits clear of the shelf so the other spines stay visible behind it. */
-@media (min-width: 768px) {
-  .project-window {
-    top: 9svh;
-    left: 0;
-    right: 0;
-    width: clamp(420px, 58vw, 1000px);
-    height: 74svh;
-    margin-inline: auto;
-  }
+/* A translucent sheet lets the faded shelf stay visible behind the open window. */
+.project-window {
+  background: color-mix(in oklab, var(--paper) 80%, transparent);
+  backdrop-filter: blur(1.5px);
 }
 .project-lightbox {
   inset: 4svh 4vw;
