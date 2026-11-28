@@ -1,4 +1,10 @@
 # Homepage refinement
+## Experience labels and window extraction
+- [x] Add cream paper job-title labels without changing folder geometry or dates.
+- [x] Animate windows from and back to the selected folder with stable modal focus and reduced motion.
+- [x] Verify all four documents, rapid interaction, desktop, tablet and mobile.
+
+## Previous homepage refinement
 - [x] Reposition the coordinated folder composition with viewport-aware spacing.
 - [x] Refine the overlapping fan, paper surfaces and reversible motion.
 - [x] Verify desktop, tablet, mobile, keyboard and navigation.

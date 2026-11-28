@@ -33,6 +33,7 @@ use the editor.
 - Lock archive toggling until the stagger finishes, and remove stagger and spatial motion for reduced-motion visitors; this avoids interrupted reveal sequences.
 - Keep professional records and replaceable media descriptors in browser-safe structured data; reusable Experience views remain static-hosting compatible with no service dependency.
 - Use the dedicated /experience leaf and Radix modal focus management with Motion presence; preserve other section placeholders and return focus after document retraction.
+- Measure Experience window and source-folder bounds for transform-based extraction; keep the Radix modal mounted through retraction so focus and scroll locking last until exit completes.
 - Scope the full-bleed dark-cardstock filing dividers and cream graph-paper surface to Experience; keep folder content, tabs and the existing document viewer unchanged by visual refinements.
 - Keep project entries, publication presentation and replaceable media descriptors in browser-safe structured data; the CSS 3D publication collection and shared viewers stay data-driven and static-hosting compatible.
 - Declare optional video-column preferences in project data and honor them in the shared gallery, so dedicated video layouts do not alter other projects.

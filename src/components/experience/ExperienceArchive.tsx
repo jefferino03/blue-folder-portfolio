@@ -1,14 +1,55 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimationControls, usePresence, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Minus, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { experiences, type ExperienceRecord } from "@/lib/experience";
 import { MediaGallery } from "./Media";
+import { folderWindowOrigin, type WindowBounds } from "@/lib/experience-transition";
 
 const MotionContent = motion.create(DialogPrimitive.Content);
 const MotionOverlay = motion.create(DialogPrimitive.Overlay);
+
+function ExtractedWindow({ source, children }: { source: HTMLButtonElement | null; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const bounds = useRef<WindowBounds | null>(null);
+  const controls = useAnimationControls();
+  const reduce = useReducedMotion();
+  const [present, safeToRemove] = usePresence();
+  const compact = useRef(false);
+
+  useLayoutEffect(() => {
+    const window = ref.current;
+    if (!window || !source) return;
+    bounds.current = window.getBoundingClientRect();
+    compact.current = matchMedia("(max-width: 639px)").matches;
+    const origin = folderWindowOrigin(source.getBoundingClientRect(), bounds.current);
+    controls.set(reduce ? { opacity: 0 } : { ...origin, opacity: 0, borderRadius: 6, boxShadow: "var(--shadow-document-origin)" });
+    void controls.start({
+      opacity: 1, x: 0, y: 0, scaleX: 1, scaleY: 1,
+      borderRadius: 12, boxShadow: "var(--shadow-document)",
+      transition: reduce ? { duration: 0.1 } : {
+        type: "spring", duration: compact.current ? 0.5 : 0.7, bounce: 0.08, delay: 0.1,
+        opacity: { duration: 0.16, delay: 0.1 },
+      },
+    });
+  }, [controls, reduce, source]);
+
+  useEffect(() => {
+    if (present) return;
+    const origin = source && bounds.current ? folderWindowOrigin(source.getBoundingClientRect(), bounds.current) : { x: 0, y: 0, scaleX: 0.9, scaleY: 0.9 };
+    void controls.start(reduce ? { opacity: 0, transition: { duration: 0.1 } } : {
+      ...origin, opacity: 0, borderRadius: 6, boxShadow: "var(--shadow-document-origin)",
+      transition: {
+        duration: compact.current ? 0.35 : 0.5, ease: [0.32, 0, 0.22, 1],
+        opacity: { duration: 0.12, delay: compact.current ? 0.23 : 0.38 },
+      },
+    }).then(() => safeToRemove?.());
+  }, [present, controls, reduce, safeToRemove, source]);
+
+  return <MotionContent ref={ref} forceMount className="experience-window fixed z-50 flex flex-col overflow-hidden rounded-xl border border-border bg-paper outline-none" initial={{ opacity: 0 }} animate={controls} onCloseAutoFocus={(event) => event.preventDefault()}>{children}</MotionContent>;
+}
 
 function AchievementStatistic({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   return <div><p className="font-serif text-6xl sm:text-7xl">{value}{suffix}</p><p className="mt-3 max-w-64 text-sm leading-relaxed text-muted-foreground">{label}</p></div>;
@@ -119,7 +160,7 @@ function ExperienceFolder({ record, index, selected, busy, onSelect }: { record:
         <span ref={tabRef} className="experience-tab absolute flex items-center px-5 text-sm font-semibold">{record.tab}</span>
         <span className="experience-fold" aria-hidden="true" />
         <span className="experience-folder-meta absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-6 pt-7 sm:px-12">
-          <span><span className="block font-serif text-xl sm:text-2xl">{record.role}</span><span className="mt-1.5 block text-xs sm:text-sm">{record.period}</span></span>
+          <span><span className="experience-title-label font-serif text-xl sm:text-2xl">{record.role}</span><span className="mt-1.5 block text-xs sm:text-sm">{record.period}</span></span>
           <span className="flex items-center gap-3 pt-1"><span className="text-xs opacity-60">0{index + 1}</span><ArrowUpRight size={18} strokeWidth={1.4} aria-hidden="true" /></span>
         </span>
       </motion.button>
@@ -131,9 +172,11 @@ export function ExperienceArchive() {
   const [selected, setSelected] = useState<ExperienceRecord | null>(null);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
+  const locked = useRef(false);
   const reduce = useReducedMotion();
   const select = (record: ExperienceRecord, element: HTMLButtonElement) => {
-    if (selected) return;
+    if (locked.current) return;
+    locked.current = true;
     trigger.current = element;
     setSelected(record);
     setOpen(true);
@@ -144,21 +187,21 @@ export function ExperienceArchive() {
       <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="experience-body w-full">
         <div className="experience-intro"><h1 className="experience-heading font-serif">Experience</h1><p className="mt-3 text-base text-muted-foreground">A collection of chapters, people, and work.</p></div>
         <section aria-label="Professional experience folders" className="experience-stack">
-          {experiences.map((record, index) => <ExperienceFolder key={record.id} record={record} index={index} selected={open && selected?.id === record.id} busy={selected !== null} onSelect={(element) => select(record, element)} />)}
+          {experiences.map((record, index) => <ExperienceFolder key={record.id} record={record} index={index} selected={selected?.id === record.id} busy={selected !== null} onSelect={(element) => select(record, element)} />)}
         </section>
       </motion.div>
-      <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
-        <AnimatePresence onExitComplete={() => { setSelected(null); trigger.current?.focus(); }}>
+      <DialogPrimitive.Root open={selected !== null} onOpenChange={(next) => { if (!next) setOpen(false); }}>
+        <AnimatePresence onExitComplete={() => { setSelected(null); locked.current = false; trigger.current?.focus({ preventScroll: true }); }}>
           {open && selected && <DialogPrimitive.Portal forceMount>
             <MotionOverlay forceMount className="experience-backdrop fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.25 }} />
-            <MotionContent forceMount className="experience-window fixed z-50 flex flex-col overflow-hidden rounded-xl border border-border bg-paper outline-none" initial={reduce ? { opacity: 0 } : { opacity: 0, y: 90, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 75, scale: 0.93 }} transition={reduce ? { duration: 0.1 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 }} onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus(); }}>
+            <ExtractedWindow source={trigger.current}>
               <div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border px-4 sm:px-6">
                 <div className="flex items-center gap-2"><DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close document" title="Close document" className="h-8 w-8 rounded-full bg-experience-close text-foreground hover:bg-experience-close"><X size={14} /></Button></DialogPrimitive.Close><span className="flex h-3 w-3 items-center justify-center rounded-full bg-mustard" aria-hidden="true"><Minus size={9} /></span><span className="flex h-3 w-3 items-center justify-center rounded-full bg-experience-sage" aria-hidden="true"><Square size={7} /></span></div>
                 <span className="truncate text-xs text-muted-foreground">{selected.tab} / Professional record</span>
                 <FileMark />
               </div>
               <div className="min-h-0 overflow-y-auto overscroll-contain"><ExperienceDocument record={selected} /></div>
-            </MotionContent>
+            </ExtractedWindow>
           </DialogPrimitive.Portal>}
         </AnimatePresence>
       </DialogPrimitive.Root>
