@@ -36,6 +36,7 @@ use the editor.
 - Measure Experience window and source-folder bounds for transform-based extraction; keep the Radix modal mounted through retraction so focus and scroll locking last until exit completes.
 - Scope the full-bleed dark-cardstock filing dividers and cream graph-paper surface to Experience; keep folder content, tabs and the existing document viewer unchanged by visual refinements.
 - Keep project entries, publication presentation and replaceable media descriptors in browser-safe structured data; the CSS 3D publication collection and shared viewers stay data-driven and static-hosting compatible.
+- Apply bookshelf selection opacity and saturation only to individual book faces, never preserve-3d ancestors; ancestor compositing flattens edge-on spines and makes them disappear.
 - Declare optional video-column preferences in project data and honor them in the shared gallery, so dedicated video layouts do not alter other projects.
 - Keep About Me copy and replaceable photo descriptors in browser-safe structured data; the dedicated dossier route uses subtle Motion reveals and remains static-hosting compatible.
 - Scope the creative desk surfaces and decorative stationery to About Me, with an upright HTML dossier above a separate rotated folder; this preserves reading order and other archive sections.

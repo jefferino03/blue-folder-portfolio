@@ -616,8 +616,7 @@
   pointer-events: none;
   transition:
     left 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 240ms ease-out;
+    width 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .publication-item::after {
   content: "";
@@ -934,8 +933,23 @@
 .publication-item.is-selected .publication-front {
   box-shadow: var(--shadow-publication-selected);
 }
-.publication-stage.is-busy .publication-item:not(.is-opening) {
+.publication-front,
+.publication-back,
+.publication-spine,
+.publication-pages {
+  transition: opacity 240ms ease-out, filter 240ms ease-out;
+}
+.publication-item.is-selected .publication-spine {
+  transition: opacity 180ms ease 160ms, filter 240ms ease-out;
+}
+/* Fade the faces, not their preserve-3d ancestor: ancestor opacity/filter
+   flattens the turned books and makes their edge-on spines disappear. */
+.publication-stage.is-busy .publication-item:not(.is-opening) .publication-front,
+.publication-stage.is-busy .publication-item:not(.is-opening) .publication-back,
+.publication-stage.is-busy .publication-item:not(.is-opening) .publication-spine,
+.publication-stage.is-busy .publication-item:not(.is-opening) .publication-pages {
   opacity: 0.62;
+  filter: saturate(0.8);
 }
 .publication-hit-target:focus-visible {
   outline: 2px solid var(--ring);
@@ -1120,7 +1134,11 @@
 @media (prefers-reduced-motion: reduce) {
   .publication-track,
   .publication-item,
-  .publication-book {
+  .publication-book,
+  .publication-front,
+  .publication-back,
+  .publication-spine,
+  .publication-pages {
     transition-duration: 1ms !important;
   }
 }

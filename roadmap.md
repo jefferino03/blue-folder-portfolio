@@ -175,3 +175,7 @@
 ## Projects books behind the open window
 - [x] Keep the window solid and at its full original size; the other spines fade but sit behind it.
 - [x] Verify desktop, tablet, phone, the photography gallery, lightbox and the unchanged Experience window.
+
+## Preserve bookshelf during project selection
+- [x] Fade and desaturate individual faces without flattening the 3D books or changing the window.
+- [x] Verify selection, closing, repeated interaction and reduced motion on desktop, tablet and mobile.
