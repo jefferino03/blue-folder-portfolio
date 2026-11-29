@@ -182,3 +182,8 @@
 
 ## Full-width bookshelf
 - [x] Wall-to-wall decorative fillers, projects centred
+
+## Project bookshelf prominence
+- [x] Widen desktop/tablet project spines by 25% without changing covers, heights or phone proportions.
+- [x] Soften decorative-book saturation, shadows and typography; improve project spine readability.
+- [x] Verify centring, edge coverage, hover/open/close, phone controls and reduced motion.

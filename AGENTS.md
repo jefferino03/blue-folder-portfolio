@@ -49,3 +49,4 @@ use the editor.
 - Keep homepage floating records and software marks in an aria-hidden, pointer-inert layer; navigation stays in the central folder and decorative motion respects reduced motion.
 - Bookshelf is full-bleed: PublicationArchive computes fillers per side to pass both viewport edges and buildShelf adds deterministic generated fillers beyond the base set; projects stay centred at preferred scale, phones show projects only.
 - Bookshelf perspective lives on each .publication-item, not the stage; a shared stage perspective skews wall-to-wall edge books into visible covers.
+- Derive wider desktop/tablet project spines in PublicationArchive before track layout, keeping cover and height dimensions and mobile spines unchanged; faces and stable hit targets then share the same geometry without changing selection logic.

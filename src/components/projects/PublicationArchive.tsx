@@ -48,7 +48,13 @@ export function PublicationArchive({
 
   const gap = compact ? 10 : 12;
   const preferredScale = compact ? 0.78 : viewportWidth >= 1600 ? 1.08 : 1;
-  const projectEntries = useMemo(() => publicationArchive.filter((e) => e.type === "project"), []);
+  // Widen only resting project spines; covers, heights and phone proportions stay unchanged.
+  const projectEntries = useMemo(
+    () => publicationArchive
+      .filter((entry) => entry.type === "project")
+      .map((entry) => ({ ...entry, spineWidth: entry.spineWidth * (compact ? 1 : 1.25) })),
+    [compact],
+  );
   const projectsResting = projectEntries.reduce((sum, e) => sum + e.spineWidth, 0);
   const projectsFitScale =
     viewportWidth > 0
@@ -62,7 +68,9 @@ export function PublicationArchive({
     const sideNeeded = Math.max(0, (viewportWidth - projectsWidth) / 2) + 60;
     const averageFiller = 40 * scale + gap;
     const perSide = Math.max(5, Math.min(60, Math.ceil(sideNeeded / averageFiller)));
-    return buildShelf(perSide);
+    return buildShelf(perSide).map((entry) =>
+      entry.type === "project" ? { ...entry, spineWidth: entry.spineWidth * 1.25 } : entry,
+    );
   }, [compact, gap, projectEntries, projectsResting, scale, viewportWidth]);
 
   const layout = useMemo(() => {
