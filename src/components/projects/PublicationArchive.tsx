@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ProjectRecord } from "@/lib/projects";
-import { MAX_FILLERS_PER_SIDE, MIN_FILLERS_PER_SIDE, publicationArchive, trimFillers } from "@/lib/publications";
+import { buildShelf, publicationArchive } from "@/lib/publications";
 import { PublicationBook } from "./PublicationBook";
 
 type PublicationArchiveProps = {
@@ -48,24 +48,22 @@ export function PublicationArchive({
 
   const gap = compact ? 10 : 12;
   const preferredScale = compact ? 0.78 : viewportWidth >= 1600 ? 1.08 : 1;
+  const projectEntries = useMemo(() => publicationArchive.filter((e) => e.type === "project"), []);
+  const projectsResting = projectEntries.reduce((sum, e) => sum + e.spineWidth, 0);
+  const projectsFitScale =
+    viewportWidth > 0
+      ? (viewportWidth - (compact ? 24 : 48) - gap * (projectEntries.length - 1)) / projectsResting
+      : 1;
+  const scale = Math.min(preferredScale, projectsFitScale);
   const visibleItems = useMemo(() => {
-    if (compact) return publicationArchive.filter((entry) => entry.type === "project");
-    // Show as many fillers per side as fit without shrinking books below ~85% of preferred size.
-    for (let perSide = MAX_FILLERS_PER_SIDE; perSide > MIN_FILLERS_PER_SIDE; perSide--) {
-      const items = trimFillers(publicationArchive, perSide);
-      const resting = items.reduce((sum, entry) => sum + entry.spineWidth, 0);
-      const available = viewportWidth - 48 - gap * (items.length - 1);
-      if (viewportWidth > 0 && available / resting >= preferredScale * 0.85) return items;
-    }
-    return trimFillers(publicationArchive, MIN_FILLERS_PER_SIDE);
-  }, [compact, gap, preferredScale, viewportWidth]);
-  const restingWidth = visibleItems.reduce((sum, entry) => sum + entry.spineWidth, 0);
-  const availableWidth = Math.max(
-    0,
-    viewportWidth - (compact ? 24 : 48) - gap * Math.max(0, visibleItems.length - 1),
-  );
-  const fitScale = viewportWidth > 0 && restingWidth > 0 ? availableWidth / restingWidth : 1;
-  const scale = Math.min(preferredScale, fitScale);
+    if (compact) return projectEntries;
+    // Add fillers until each side reaches past the viewport edge (outermost books may clip).
+    const projectsWidth = projectsResting * scale + gap * (projectEntries.length - 1);
+    const sideNeeded = Math.max(0, (viewportWidth - projectsWidth) / 2) + 60;
+    const averageFiller = 40 * scale + gap;
+    const perSide = Math.max(5, Math.min(60, Math.ceil(sideNeeded / averageFiller)));
+    return buildShelf(perSide);
+  }, [compact, gap, projectEntries, projectsResting, scale, viewportWidth]);
 
   const layout = useMemo(() => {
     let cursor = 0;
@@ -82,8 +80,11 @@ export function PublicationArchive({
   const activeLayout = layout.entries.find(
     (item) => item.entry.type === "project" && item.entry.projectId === activeProject?.id,
   );
-  const centredTrack = viewportWidth > 0 ? (viewportWidth - layout.totalWidth) / 2 : 0;
-  let trackOffset = centredTrack;
+  const projectLayouts = layout.entries.filter((item) => item.entry.type === "project");
+  const groupStart = projectLayouts[0]?.left ?? 0;
+  const lastProject = projectLayouts[projectLayouts.length - 1];
+  const groupEnd = lastProject ? lastProject.left + lastProject.width : layout.totalWidth;
+  let trackOffset = viewportWidth > 0 ? viewportWidth / 2 - (groupStart + groupEnd) / 2 : 0;
   if (compact && viewportWidth > 0 && activeLayout) {
     trackOffset = viewportWidth / 2 - (activeLayout.left + activeLayout.width / 2);
   }

@@ -591,8 +591,6 @@
   width: 100vw;
   height: clamp(490px, 57svh, 590px);
   margin-left: -50vw;
-  perspective: 1700px;
-  perspective-origin: 50% 42%;
   touch-action: pan-y;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -611,6 +609,9 @@
 .publication-item {
   position: absolute;
   bottom: 48px;
+  /* Per-book perspective: every book is viewed head-on, so wall-to-wall edge books stay upright spines. */
+  perspective: 1700px;
+  perspective-origin: 50% 42%;
   height: var(--book-height);
   transform-style: preserve-3d;
   pointer-events: none;
@@ -1080,7 +1081,6 @@
 @media (max-width: 1023px) {
   .publication-stage {
     height: clamp(480px, 54svh, 570px);
-    perspective: 1400px;
   }
 }
 @media (max-width: 767px) {

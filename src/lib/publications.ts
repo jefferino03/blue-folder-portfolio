@@ -330,3 +330,43 @@ export function trimFillers(entries: PublicationEntry[], perSide: number): Publi
   const leftStart = Math.max(0, first - perSide);
   return entries.slice(leftStart, Math.min(entries.length, last + 1 + perSide));
 }
+
+const fillerThemes: DecorativePublicationTheme[] = [
+  "decor-cream", "decor-blue", "decor-pink", "decor-orange",
+  "decor-green", "decor-navy", "decor-yellow", "decor-red",
+];
+const fillerTitles = [
+  "Loose Leaf", "Sketchbook", "Contact Sheets", "Proofs", "Fragments", "Swatches",
+  "Reference", "Annotations", "Small Hours", "Collected Works", "Paper Trail", "Outtakes",
+  "Ephemera", "Studio Log", "Test Prints", "Clippings",
+];
+const fillerVolumes = ["VOL. 03", "NOTES", "SERIES 02", "ARCHIVE", "VOL. 09", "STUDIES", "INDEX", "VOL. 12"];
+
+/** Deterministic extra filler (stable across renders); side + distance from the base set. */
+function generatedFiller(side: "l" | "r", n: number): DecorativePublication {
+  const seed = (n + 1) * (side === "l" ? 7 : 11) + (side === "l" ? 3 : 5);
+  const pick = (mod: number, salt: number) => (seed * 31 + salt * 17) % mod;
+  const spineWidth = 28 + pick(26, 1);
+  return {
+    id: `decor-gen-${side}-${n}`,
+    type: "decorative",
+    title: fillerTitles[(n * 2 + (side === "l" ? 0 : 1)) % fillerTitles.length]!,
+    volume: fillerVolumes[pick(fillerVolumes.length, 3)]!,
+    height: 282 + pick(110, 4),
+    spineWidth,
+    coverWidth: spineWidth + 130 + pick(50, 5),
+    lean: pick(7, 6) - 3,
+    publicationType: "Decorative filler",
+    theme: fillerThemes[(pick(5, 7) + n * 3 + (side === "l" ? 0 : 4)) % fillerThemes.length]!,
+  };
+}
+
+/** Shelf with exactly `perSide` fillers each side: base fillers first, then generated ones outward. */
+export function buildShelf(perSide: number): PublicationEntry[] {
+  const trimmed = trimFillers(publicationArchive, perSide);
+  const first = publicationArchive.findIndex((e) => e.type === "project");
+  const extra = Math.max(0, perSide - first);
+  const left = Array.from({ length: extra }, (_, i) => generatedFiller("l", extra - 1 - i));
+  const right = Array.from({ length: extra }, (_, i) => generatedFiller("r", i));
+  return [...left, ...trimmed, ...right];
+}

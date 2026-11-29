@@ -45,4 +45,14 @@ describe("Projects publication archive", () => {
     expect(trimmed.slice(0, 5).every((e) => e.type === "decorative")).toBe(true);
     expect(trimmed.slice(11).every((e) => e.type === "decorative")).toBe(true);
   });
+
+  it("builds a stable, balanced shelf with generated fillers beyond the base set", async () => {
+    const { buildShelf } = await import("@/lib/publications");
+    const shelf = buildShelf(14);
+    const ids = shelf.map((e) => e.id);
+    expect(shelf).toHaveLength(34);
+    expect(new Set(ids).size).toBe(34);
+    expect(shelf.slice(14, 20).every((e) => e.type === "project")).toBe(true);
+    expect(buildShelf(14).map((e) => e.id)).toEqual(ids);
+  });
 });

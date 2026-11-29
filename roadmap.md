@@ -179,3 +179,6 @@
 ## Preserve bookshelf during project selection
 - [x] Fade and desaturate individual faces without flattening the 3D books or changing the window.
 - [x] Verify selection, closing, repeated interaction and reduced motion on desktop, tablet and mobile.
+
+## Full-width bookshelf
+- [x] Wall-to-wall decorative fillers, projects centred
