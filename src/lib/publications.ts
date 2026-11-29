@@ -242,8 +242,91 @@ const projectPublications = publications.filter(
   (entry): entry is ProjectPublication => entry.type === "project",
 );
 
+const leftExtras: DecorativePublication[] = [
+  {
+    id: "decor-observations",
+    type: "decorative",
+    title: "Observations",
+    volume: "VOL. 04",
+    height: 300,
+    spineWidth: 38,
+    coverWidth: 170,
+    lean: -1,
+    publicationType: "Clothbound notebook",
+    theme: "decor-navy",
+  },
+  {
+    id: "decor-archive-notes",
+    type: "decorative",
+    title: "Archive Notes",
+    volume: "NOTES",
+    height: 342,
+    spineWidth: 46,
+    coverWidth: 190,
+    lean: 2,
+    publicationType: "Hardcover book",
+    theme: "decor-yellow",
+  },
+  {
+    id: "decor-visual-studies",
+    type: "decorative",
+    title: "Visual Studies",
+    volume: "STUDIES",
+    height: 292,
+    spineWidth: 32,
+    coverWidth: 160,
+    lean: -2,
+    publicationType: "Paperback",
+    theme: "decor-green",
+  },
+];
+const rightExtras: DecorativePublication[] = [
+  {
+    id: "decor-volume-01",
+    type: "decorative",
+    title: "Volume 01",
+    volume: "VOL. 01",
+    height: 330,
+    spineWidth: 44,
+    coverWidth: 186,
+    lean: 1,
+    publicationType: "Hardcover book",
+    theme: "decor-cream",
+  },
+  {
+    id: "decor-margin-notes",
+    type: "decorative",
+    title: "Margin Notes",
+    volume: "VOL. 07",
+    height: 304,
+    spineWidth: 36,
+    coverWidth: 168,
+    lean: -2,
+    publicationType: "Clothbound notebook",
+    theme: "decor-orange",
+  },
+];
+
+/** Decorative fillers per side; the outermost are dropped first on narrower viewports. */
+export const MAX_FILLERS_PER_SIDE = 8;
+export const MIN_FILLERS_PER_SIDE = 5;
+
 export const publicationArchive: PublicationEntry[] = [
+  ...leftExtras,
   ...decorativePublications.slice(0, 5),
   ...projectPublications,
   ...decorativePublications.slice(5),
+  ...rightExtras,
 ];
+
+/** Trim fillers symmetrically from the outer edges, keeping the projects centred. */
+export function trimFillers(entries: PublicationEntry[], perSide: number): PublicationEntry[] {
+  const first = entries.findIndex((e) => e.type === "project");
+  let last = -1;
+  entries.forEach((e, i) => {
+    if (e.type === "project") last = i;
+  });
+  if (first < 0) return entries;
+  const leftStart = Math.max(0, first - perSide);
+  return entries.slice(leftStart, Math.min(entries.length, last + 1 + perSide));
+}
