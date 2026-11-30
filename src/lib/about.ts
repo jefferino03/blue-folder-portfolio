@@ -78,3 +78,34 @@ export const aboutInterests: AboutInterest[] = [
     accent: "bg-sky",
   },
 ];
+
+export type ToolkitSoftware = {
+  id: "capcut" | "premiere" | "photoshop" | "canva" | "microsoft365";
+  name: string;
+};
+
+export const aboutToolkit = {
+  software: [
+    { id: "capcut", name: "CapCut" },
+    { id: "premiere", name: "Adobe Premiere Pro" },
+    { id: "photoshop", name: "Adobe Photoshop" },
+    { id: "canva", name: "Canva" },
+    { id: "microsoft365", name: "Microsoft 365" },
+  ] satisfies ToolkitSoftware[],
+  skills: [
+    "Videography",
+    "Video Editing",
+    "Photography",
+    "Content Creation",
+    "Visual Storytelling",
+    "Social Media Content",
+    "Copywriting",
+    "Campaign Planning",
+    "Marketing Communications",
+    "Creative Production",
+  ],
+  languages: [
+    { id: "english", name: "English" },
+    { id: "mandarin", name: "Mandarin", native: "中文" },
+  ],
+};

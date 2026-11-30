@@ -50,3 +50,4 @@ use the editor.
 - Bookshelf is full-bleed: PublicationArchive computes fillers per side to pass both viewport edges and buildShelf adds deterministic generated fillers beyond the base set; projects stay centred at preferred scale, phones show projects only.
 - Bookshelf perspective lives on each .publication-item, not the stage; a shared stage perspective skews wall-to-wall edge books into visible covers.
 - Derive wider desktop/tablet project spines in PublicationArchive before track layout, keeping cover and height dimensions and mobile spines unchanged; faces and stable hit targets then share the same geometry without changing selection logic.
+- Keep About Me toolkit content (software, skills, languages) in src/lib/about.ts; brand marks are drawn in ToolkitIcon so no icon dependency is needed.

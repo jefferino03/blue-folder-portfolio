@@ -23,3 +23,12 @@ describe("About Me interests", () => {
     expect(aboutProfile.profilePhoto.alt).toContain("Jeff");
   });
 });
+
+import { aboutToolkit } from "@/lib/about";
+describe("About Me creative toolkit", () => {
+  it("lists the five apps, ten skills and two languages", () => {
+    expect(aboutToolkit.software).toHaveLength(5);
+    expect(aboutToolkit.skills).toHaveLength(10);
+    expect(aboutToolkit.languages.map((l) => l.name)).toEqual(["English", "Mandarin"]);
+  });
+});

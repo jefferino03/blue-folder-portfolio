@@ -1481,3 +1481,11 @@ a.contact-option:hover {
 .archive-file-body.archive-cardstock { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), inset 0 -1.5px 0 oklch(0 0 0 / 0.07), 0 1px 0 oklch(0.3 0.02 60 / 0.12), var(--shadow-file); }
 .is-selected .archive-file-body.archive-cardstock { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), inset 0 -1.5px 0 oklch(0 0 0 / 0.07), 0 1px 0 oklch(0.3 0.02 60 / 0.12), var(--shadow-file-lift); }
 .archive-file-body.archive-cardstock::after { content: ""; position: absolute; inset: 9% 0 auto; height: 1px; background: linear-gradient(90deg, transparent, oklch(0 0 0 / 0.07) 12%, oklch(0 0 0 / 0.07) 88%, transparent); box-shadow: 0 1px 0 oklch(1 0 0 / 0.18); pointer-events: none; }
+
+/* About Me creative toolkit */
+.about-tool { --brand-canva-start: #00c4cc; --brand-canva-end: #7d2ae8; --brand-canva-ink: #ffffff; --brand-premiere-bg: #00005b; --brand-premiere-ink: #9999ff; --brand-photoshop-bg: #001e36; --brand-photoshop-ink: #31a8ff; --brand-ms-red: #f25022; --brand-ms-green: #7fba00; --brand-ms-blue: #00a4ef; --brand-ms-yellow: #ffb900; }
+.about-tool-icon { box-shadow: var(--shadow-small); transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.about-tool-icon svg { display: block; width: 100%; height: 100%; }
+.about-tool:hover .about-tool-icon { transform: translateY(-3px); box-shadow: 0 10px 18px -10px color-mix(in oklab, var(--foreground) 35%, transparent); }
+.about-skill { background: color-mix(in oklab, var(--paper) 70%, var(--color-sky) 34%); border-color: color-mix(in oklab, var(--color-sky) 80%, var(--border)); color: var(--foreground); box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) { .about-tool-icon { transition: none; } .about-tool:hover .about-tool-icon { transform: none; } }

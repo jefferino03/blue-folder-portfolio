@@ -10,9 +10,11 @@ import {
   Shirt,
 } from "lucide-react";
 import { ArchiveHeader } from "@/components/ArchiveHeader";
+import { ToolkitIcon } from "@/components/about/ToolkitIcon";
 import {
   aboutInterests,
   aboutProfile,
+  aboutToolkit,
   type AboutInterest,
   type AboutPhoto,
 } from "@/lib/about";
@@ -197,6 +199,53 @@ export function AboutArchive() {
                 <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
                   {aboutInterests.map((interest, index) => <InterestCard key={interest.id} interest={interest} index={index} />)}
                 </ul>
+              </section>
+            </Reveal>
+
+            <Reveal delay={0.34} reduce={reduce}>
+              <section className="border-t border-border py-12 sm:py-14" aria-labelledby="creative-toolkit">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">03 / My creative toolkit</p>
+                    <h2 id="creative-toolkit" className="mt-3 font-serif text-4xl sm:text-5xl">Tools of the trade.</h2>
+                  </div>
+                  <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">The tools I use, the skills I've developed, and the ways I communicate.</p>
+                </div>
+
+                <div className="mt-9">
+                  <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Software</h3>
+                  <ul className="mt-5 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-5" aria-label="Software">
+                    {aboutToolkit.software.map((tool) => (
+                      <li key={tool.id} className="about-tool flex min-w-0 flex-col items-center gap-3 text-center">
+                        <span className="about-tool-icon flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-background p-2.5 sm:h-[72px] sm:w-[72px]">
+                          <ToolkitIcon id={tool.id} />
+                        </span>
+                        <span className="text-[11px] font-semibold leading-snug">{tool.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-10 border-t border-dashed border-border pt-8">
+                  <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Creative &amp; professional skills</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Creative and professional skills">
+                    {aboutToolkit.skills.map((skill) => (
+                      <li key={skill} className="about-skill rounded-full border px-3.5 py-2 text-[11px] font-semibold">{skill}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-10 border-t border-dashed border-border pt-8">
+                  <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Languages</h3>
+                  <ul className="mt-4 grid max-w-md grid-cols-2 gap-3" aria-label="Languages">
+                    {aboutToolkit.languages.map((language) => (
+                      <li key={language.id} className="rounded-xl border border-border bg-experience-neutral px-4 py-3 shadow-small">
+                        <span className="font-serif text-xl">{language.name}</span>
+                        {language.native ? <span className="ml-2 inline-block whitespace-nowrap text-sm text-muted-foreground" lang="zh">{language.native}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </section>
             </Reveal>
 
