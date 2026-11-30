@@ -187,3 +187,7 @@
 - [x] Widen desktop/tablet project spines by 25% without changing covers, heights or phone proportions.
 - [x] Soften decorative-book saturation, shadows and typography; improve project spine readability.
 - [x] Verify centring, edge coverage, hover/open/close, phone controls and reduced motion.
+
+## Decorative-book visual hierarchy
+- [x] Keep filler saturation at 65%, soften only filler shadows, and slightly reduce filler spine-lettering contrast.
+- [x] Verify filler books remain opaque and visible while project styling, layout, interactions and viewers stay unchanged.
