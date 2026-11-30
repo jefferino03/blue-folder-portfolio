@@ -191,3 +191,7 @@
 ## Decorative-book visual hierarchy
 - [x] Keep filler saturation at 65%, soften only filler shadows, and slightly reduce filler spine-lettering contrast.
 - [x] Verify filler books remain opaque and visible while project styling, layout, interactions and viewers stay unchanged.
+
+## Decorative-book opacity
+- [x] Set every decorative front, back, spine and page face to 70% opacity without flattening the 3D books.
+- [x] Verify project faces remain fully opaque at rest, selection fading still works, and desktop/mobile layouts and viewers are unchanged.

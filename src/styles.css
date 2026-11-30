@@ -767,6 +767,13 @@
   );
   backface-visibility: hidden;
 }
+/* Fade every filler face equally; ancestor opacity would flatten the 3D books. */
+.publication-item.is-decorative .publication-front,
+.publication-item.is-decorative .publication-back,
+.publication-item.is-decorative .publication-spine,
+.publication-item.is-decorative .publication-pages {
+  opacity: 0.7;
+}
 .publication-cover-kicker {
   display: flex;
   justify-content: space-between;
