@@ -25,7 +25,7 @@ function frameClass(media: ProjectMediaItem, constrained: boolean) {
 function VideoPlaceholder({ media }: { media: ProjectMediaItem }) {
   return (
     <figure className="min-w-0">
-      <div className={`mx-auto w-full overflow-hidden rounded-lg border border-border bg-paper ${media.orientation === "portrait" ? "max-w-[330px] aspect-[9/16]" : "aspect-video"}`}>
+      <div className={`project-media-frame mx-auto w-full overflow-hidden border border-border bg-paper ${media.orientation === "portrait" ? "max-w-[330px] aspect-[9/16]" : "aspect-video"}`}>
         {media.src ? (
           <video src={media.src} poster={media.poster} controls playsInline preload="metadata" className="h-full w-full object-contain" aria-label={media.label} />
         ) : (
@@ -69,7 +69,7 @@ function ImageCard({ media, constrained, onOpen }: { media: ProjectMediaItem; co
         type="button"
         aria-label={`View larger: ${media.label}`}
         onClick={(event) => onOpen(event.currentTarget)}
-        className={`group relative block w-full overflow-hidden rounded-lg border border-border bg-paper text-left outline-none focus-visible:ring-4 focus-visible:ring-ring ${frameClass(media, constrained)}`}
+        className={`project-media-frame group relative block w-full overflow-hidden border border-border bg-paper text-left outline-none focus-visible:ring-4 focus-visible:ring-ring ${frameClass(media, constrained)}`}
       >
         <GalleryImage media={media} />
         <span className="absolute bottom-3 right-3 rounded-md bg-paper px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground opacity-0 shadow-small transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">View larger</span>
@@ -85,7 +85,7 @@ function PhotoPrint({ media, onOpen }: { media: ProjectMediaItem; onOpen: (eleme
       type="button"
       aria-label={`View larger: ${media.label}`}
       onClick={(event) => onOpen(event.currentTarget)}
-      className="photo-print group block w-full overflow-hidden bg-experience-neutral outline-none focus-visible:ring-4 focus-visible:ring-ring"
+      className="project-media-frame photo-print group block w-full overflow-hidden bg-experience-neutral outline-none focus-visible:ring-4 focus-visible:ring-ring"
     >
       {media.src
         ? <img src={media.src} alt={media.label} loading="lazy" className="block h-auto w-full" />
@@ -151,7 +151,7 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
                 <>
                   <DialogPrimitive.Title className="sr-only">{`${project.title} photograph ${(photoIndex ?? 0) + 1} of ${images.length}`}</DialogPrimitive.Title>
                   <DialogPrimitive.Description className="sr-only">Enlarged photograph. Use the left and right arrow keys to move between photographs, or press Escape to close.</DialogPrimitive.Description>
-                  <div className="relative min-h-0 flex-1 overflow-hidden">
+                  <div className="project-media-frame relative min-h-0 flex-1 overflow-hidden">
                     {current.src
                       ? <img src={current.src} alt={current.label} className="h-full w-full object-contain" />
                       : <div className="h-full w-full" aria-hidden="true" />}
@@ -171,7 +171,7 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
                     </div>
                     <DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close enlarged image" className="shrink-0 rounded-full"><X size={18} /></Button></DialogPrimitive.Close>
                   </div>
-                  <div className="min-h-0 flex-1 overflow-hidden bg-experience-neutral p-3 sm:p-6">
+                  <div className="project-media-frame min-h-0 flex-1 overflow-hidden bg-experience-neutral p-3 sm:p-6">
                     <GalleryImage media={current} large />
                   </div>
                   <div className="flex shrink-0 flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">

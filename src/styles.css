@@ -1065,6 +1065,13 @@
   box-shadow: var(--shadow-document);
 }
 
+/* Shared creative-media frames stay rectangular inside the rounded viewer interface. */
+.project-media-frame,
+.project-media-frame > img,
+.project-media-frame > video {
+  border-radius: 0;
+}
+
 /* Photography: image-only exhibition gallery with sharp prints and a charcoal viewer. */
 .photo-masonry {
   column-count: 1;

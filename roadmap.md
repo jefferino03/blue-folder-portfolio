@@ -195,3 +195,7 @@
 ## Decorative-book opacity
 - [x] Set every decorative front, back, spine and page face to 70% opacity without flattening the 3D books.
 - [x] Verify project faces remain fully opaque at rest, selection fading still works, and desktop/mobile layouts and viewers are unchanged.
+
+## Square-cornered project media
+- [x] Apply one shared zero-radius rule to every Projects media frame, image and video, including enlarged views.
+- [x] Preserve viewer, button and control radii, all media dimensions and layouts, and verify all six projects on desktop, tablet and mobile.
