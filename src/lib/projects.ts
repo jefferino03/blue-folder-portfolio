@@ -6,6 +6,12 @@ import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
 import zineMakingVideo from "@/assets/zine-making-video.mp4.asset.json";
+import zineFrontCover from "@/assets/zine-front-cover.jpg.asset.json";
+import zineBackCover from "@/assets/zine-back-cover.jpg.asset.json";
+import zineIntroduction from "@/assets/zine-introduction.jpg.asset.json";
+import zineMotorbikeSpread from "@/assets/zine-motorbike-spread.jpg.asset.json";
+import zineArchitectureSpread from "@/assets/zine-architecture-spread.jpg.asset.json";
+import zinePizzaSpread from "@/assets/zine-pizza-spread.jpg.asset.json";
 import photographyAirportGate from "@/assets/photography-airport-gate.jpg.asset.json";
 import photographyCafeCounter from "@/assets/photography-cafe-counter.jpg.asset.json";
 import photographyCafeCourtyard from "@/assets/photography-cafe-courtyard.jpg.asset.json";
@@ -118,10 +124,12 @@ export const projects: ProjectRecord[] = [
     temporary: true,
     media: [
       { id: "zine-making-video", kind: "video", label: "Zine announcement — holding a printed zine and showing the Paperbacks and Manuals app screens", orientation: "portrait", src: zineMakingVideo.url },
-      { id: "zine-cover", kind: "image", label: "Zine Cover — Photo Coming Soon", orientation: "portrait", caption: "Caption placeholder for the zine cover." },
-      { id: "zine-spread", kind: "image", label: "Zine Spread — Photo Coming Soon", orientation: "landscape" },
-      { id: "zine-details", kind: "image", label: "Zine Details — Photo Coming Soon", orientation: "square" },
-      { id: "zine-craft", kind: "image", label: "Zine Craft Process — Photo Coming Soon", orientation: "landscape" },
+      { id: "zine-front-cover", kind: "image", label: "Front cover of the Ho Chi Minh, Vietnam photography zine", orientation: "portrait", src: zineFrontCover.url },
+      { id: "zine-back-cover", kind: "image", label: "Back cover of the Ho Chi Minh, Vietnam photography zine", orientation: "portrait", src: zineBackCover.url },
+      { id: "zine-introduction", kind: "image", label: "Zine introduction describing Vietnam seen through the photographer's lens", orientation: "landscape", src: zineIntroduction.url },
+      { id: "zine-motorbike-spread", kind: "image", label: "Open zine spread with motion-blurred photographs of motorbikes in Vietnam", orientation: "landscape", src: zineMotorbikeSpread.url },
+      { id: "zine-architecture-spread", kind: "image", label: "Open zine spread featuring photographs of Ho Chi Minh City apartment buildings", orientation: "landscape", src: zineArchitectureSpread.url },
+      { id: "zine-pizza-spread", kind: "image", label: "Open zine spread showing pizza preparation and finished pizzas", orientation: "portrait", src: zinePizzaSpread.url },
     ],
   },
   {

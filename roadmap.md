@@ -199,3 +199,8 @@
 ## Square-cornered project media
 - [x] Apply one shared zero-radius rule to every Projects media frame, image and video, including enlarged views.
 - [x] Preserve viewer, button and control radii, all media dimensions and layouts, and verify all six projects on desktop, tablet and mobile.
+
+## Zines photographs
+- [x] Replace the four Zines photograph placeholders with the six supplied photographs.
+- [x] Sequence the front cover, back cover, introduction and inside spreads beneath the existing zine video.
+- [x] Verify the gallery, enlargement and responsive layouts.

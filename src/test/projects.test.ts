@@ -7,6 +7,12 @@ import uniqloStyling01 from "@/assets/uniqlo-styling-01.mp4.asset.json";
 import uniqloStyling02 from "@/assets/uniqlo-styling-02.mp4.asset.json";
 import uniqloStyling03 from "@/assets/uniqlo-styling-03.mp4.asset.json";
 import zineMakingVideo from "@/assets/zine-making-video.mp4.asset.json";
+import zineFrontCover from "@/assets/zine-front-cover.jpg.asset.json";
+import zineBackCover from "@/assets/zine-back-cover.jpg.asset.json";
+import zineIntroduction from "@/assets/zine-introduction.jpg.asset.json";
+import zineMotorbikeSpread from "@/assets/zine-motorbike-spread.jpg.asset.json";
+import zineArchitectureSpread from "@/assets/zine-architecture-spread.jpg.asset.json";
+import zinePizzaSpread from "@/assets/zine-pizza-spread.jpg.asset.json";
 import tiktokVideo01 from "@/assets/tiktok-video-01.mp4.asset.json";
 import tiktokVideo02 from "@/assets/tiktok-video-02.mp4.asset.json";
 import tiktokVideo03 from "@/assets/tiktok-video-03.mp4.asset.json";
@@ -41,7 +47,7 @@ describe("Project archive data", () => {
     ]);
     expect(project.media.every((item) => item.kind === "video" && item.orientation === "portrait" && item.poster?.startsWith("/__l5e/assets-v1/"))).toBe(true);
   });
-  it("stores the third project as Zines with the supplied vertical video above four photographs", () => {
+  it("stores the third project as Zines with the video above the cover and inside photographs", () => {
     const project = projects[2]!;
     expect(project).toMatchObject({
       id: "zines",
@@ -50,7 +56,7 @@ describe("Project archive data", () => {
       mediaType: "Vertical video",
     });
     expect(projects.some((item) => item.title === "Travel Zine" || item.id === "travel-zine")).toBe(false);
-    expect(project.media).toHaveLength(5);
+    expect(project.media).toHaveLength(7);
     expect(project.media[0]).toMatchObject({
       id: "zine-making-video",
       kind: "video",
@@ -59,8 +65,15 @@ describe("Project archive data", () => {
     });
     expect(project.media[0]?.src?.startsWith("/__l5e/assets-v1/")).toBe(true);
     const images = project.media.filter((item) => item.kind === "image");
-    expect(images).toHaveLength(4);
-    expect(images.every((item) => item.src === undefined)).toBe(true);
+    expect(images.map((item) => item.src)).toEqual([
+      zineFrontCover.url,
+      zineBackCover.url,
+      zineIntroduction.url,
+      zineMotorbikeSpread.url,
+      zineArchitectureSpread.url,
+      zinePizzaSpread.url,
+    ]);
+    expect(images.every((item) => item.src?.startsWith("/__l5e/assets-v1/") && !item.caption)).toBe(true);
   });
 
   it("stores Photography as the fifth image-gallery project", () => {
