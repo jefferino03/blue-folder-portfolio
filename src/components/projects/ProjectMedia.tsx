@@ -205,6 +205,38 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
     );
   }
 
+  if (project.collection) {
+    return (
+      <>
+        <div className="flex flex-col gap-12 py-2">
+          {project.collection.map((entry, index) => (
+            <article key={entry.id} className="border-t border-border pt-6 first:border-t-0 first:pt-0" aria-labelledby={`${entry.id}-title`}>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                {String(index + 1).padStart(2, "0")}{entry.course ? ` / ${entry.course}` : ""}{entry.year ? ` / ${entry.year}` : ""}
+              </p>
+              <h3 id={`${entry.id}-title`} className="mt-2 font-serif text-2xl leading-tight">{entry.title}</h3>
+              <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">{entry.description}</p>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-[1.7]" aria-label={`${entry.title} contributions`}>
+                {entry.contributions.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <div className="mt-5 grid items-start gap-5 sm:grid-cols-2" aria-label={`${entry.title} media`}>
+                {entry.media.map((item) => item.kind === "video"
+                  ? <div key={item.id} className={item.orientation === "landscape" ? "sm:col-span-2" : ""}><VideoPlaceholder media={item} /></div>
+                  : <ImageCard key={item.id} media={item} constrained onOpen={(element) => openPhoto(item, element)} />)}
+              </div>
+              {entry.links && entry.links.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-4 text-sm">
+                  {entry.links.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{link.label}</a></li>)}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+        {images.length > 0 && lightbox}
+      </>
+    );
+  }
+
   if (project.mediaType !== "Image gallery") {
     if (videos.length === 1 && images.length === 0) {
       return <div className="flex min-h-full items-center py-4">{videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}</div>;

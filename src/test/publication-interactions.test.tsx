@@ -64,11 +64,11 @@ describe("Projects direct bookshelf interaction", () => {
 
   it("reveals the directly focused book for keyboard use", () => {
     render(<BookshelfHarness />);
-    const design = screen.getByRole("button", { name: "Reveal Design Collection publication" });
+    const design = screen.getByRole("button", { name: "Reveal School Projects publication" });
 
     act(() => design.focus());
 
-    expect(screen.getByRole("button", { name: "Open Design Collection project" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Open School Projects project" })).toHaveFocus();
     expect(screen.getByRole("button", { name: "Reveal Zines publication" })).toBeInTheDocument();
   });
 });

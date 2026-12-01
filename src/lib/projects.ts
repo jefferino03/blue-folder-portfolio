@@ -63,7 +63,7 @@ export type ProjectRecord = {
   year?: string;
   coverImage?: string;
   coverTheme: ProjectCoverTheme;
-  mediaType: "Landscape video" | "Vertical video" | "Image gallery";
+  mediaType: "Landscape video" | "Vertical video" | "Image gallery" | "Mixed media collection";
   videoColumns?: 3;
   /** Show a lone vertical video as large as the media panel allows. */
   featuredVideo?: boolean;
@@ -77,7 +77,57 @@ export type ProjectRecord = {
   temporary: boolean;
   temporaryNote?: string;
   media: ProjectMedia[];
+  /** Separate entries shown one after another, each with its own text and media. */
+  collection?: ProjectCollectionEntry[];
 };
+
+export type ProjectLink = { label: string; href: string };
+
+export type ProjectCollectionEntry = {
+  id: string;
+  title: string;
+  course?: string;
+  year?: string;
+  description: string;
+  contributions: string[];
+  media: ProjectMedia[];
+  links?: ProjectLink[];
+};
+
+/** School Projects entries — add, remove or rename entries here. All are placeholders until real content arrives. */
+const schoolProjectEntries: ProjectCollectionEntry[] = [
+  {
+    id: "school-documentary",
+    title: "Documentary Project",
+    description: "Placeholder — add a short synopsis of the documentary and the context of the assignment.",
+    contributions: ["Placeholder — list your personal contributions here."],
+    media: [
+      { id: "school-documentary-video", kind: "video", label: "Documentary video — Coming Soon", orientation: "landscape" },
+      { id: "school-documentary-still-01", kind: "image", label: "Production photograph 01 — Coming Soon", orientation: "landscape" },
+      { id: "school-documentary-still-02", kind: "image", label: "Production photograph 02 — Coming Soon", orientation: "landscape" },
+    ],
+  },
+  {
+    id: "school-digital-storytelling",
+    title: "Digital Storytelling Project",
+    description: "Placeholder — add a description of the digital storytelling assignment.",
+    contributions: ["Placeholder — list your personal contributions here."],
+    media: [
+      { id: "school-storytelling-media-01", kind: "image", label: "Creative media 01 — Coming Soon", orientation: "portrait" },
+      { id: "school-storytelling-media-02", kind: "image", label: "Creative media 02 — Coming Soon", orientation: "portrait" },
+    ],
+  },
+  {
+    id: "school-research-communication",
+    title: "Research / Communication Project",
+    description: "Placeholder — add a summary of the research question or communication campaign.",
+    contributions: ["Placeholder — list your personal contributions here."],
+    media: [
+      { id: "school-research-slide-01", kind: "image", label: "Presentation slide — Coming Soon", orientation: "landscape" },
+      { id: "school-research-findings", kind: "image", label: "Research findings or campaign material — Coming Soon", orientation: "landscape" },
+    ],
+  },
+];
 
 export const projects: ProjectRecord[] = [
   {
@@ -136,21 +186,18 @@ export const projects: ProjectRecord[] = [
     ],
   },
   {
-    id: "design-collection",
-    title: "Design Collection",
-    category: "Graphic Design",
+    id: "school-projects",
+    title: "School Projects",
+    category: "Academic & Creative Work",
     coverTheme: "design",
-    mediaType: "Image gallery",
-    description: "Temporary project description — replace with an introduction to the design collection.",
-    creativeProcess: "Creative process placeholder — add notes about the brief, visual direction and iterations later.",
-    role: "Personal contribution placeholder — describe your role in the project here.",
+    mediaType: "Mixed media collection",
+    description: "Temporary collection introduction — replace with an overview of your university assignments and creative academic work.",
+    creativeProcess: "Creative process placeholder — add notes on how these projects were researched, planned and produced.",
+    role: "Personal contribution placeholder — each entry lists its own contributions.",
     temporary: true,
-    media: [
-      { id: "design-poster", kind: "image", label: "Design Artifact 01 — Image Coming Soon", orientation: "portrait" },
-      { id: "design-layout", kind: "image", label: "Design Artifact 02 — Image Coming Soon", orientation: "landscape" },
-      { id: "design-detail", kind: "image", label: "Design Artifact 03 — Image Coming Soon", orientation: "square" },
-      { id: "design-application", kind: "image", label: "Design Artifact 04 — Image Coming Soon", orientation: "landscape" },
-    ],
+    temporaryNote: "Temporary collection. The three entries, their media and written content are placeholders to be replaced later.",
+    collection: schoolProjectEntries,
+    media: schoolProjectEntries.flatMap((entry) => entry.media),
   },
   {
     id: "photography",

@@ -22,7 +22,7 @@ function fileNumber(id: string) {
 
 const film = project("short-film");
 const photography = project("photography");
-const design = project("design-collection");
+const design = project("school-projects");
 const photograph = photography.media.find(
   (item) => item.id === "photography-stairwell-light" && item.src,
 );

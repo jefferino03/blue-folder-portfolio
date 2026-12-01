@@ -51,3 +51,4 @@ use the editor.
 - Bookshelf perspective lives on each .publication-item, not the stage; a shared stage perspective skews wall-to-wall edge books into visible covers.
 - Derive wider desktop/tablet project spines in PublicationArchive before track layout, keeping cover and height dimensions and mobile spines unchanged; faces and stable hit targets then share the same geometry without changing selection logic.
 - Keep About Me toolkit content (software, skills, languages) in src/lib/about.ts; brand marks are drawn in ToolkitIcon so no icon dependency is needed.
+- School Projects entries live in a `collection` array in src/lib/projects.ts; the project's `media` is derived from them so the shared lightbox keeps working.

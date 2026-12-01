@@ -155,12 +155,12 @@ const publications: PublicationEntry[] = [
   {
     id: "project-design",
     type: "project",
-    projectId: "design-collection",
+    projectId: "school-projects",
     height: 364,
     spineWidth: 48,
     coverWidth: 232,
     lean: 0,
-    publicationType: "Graphic-design publication",
+    publicationType: "Mixed media collection",
     theme: "design",
   },
   {

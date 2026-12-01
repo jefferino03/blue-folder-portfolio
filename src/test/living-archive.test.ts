@@ -7,7 +7,7 @@ describe("Living homepage archive objects", () => {
     expect(livingArchiveEntries.map((entry) => entry.title)).toEqual([
       "Short Film",
       "Photography",
-      "Design Collection",
+      "School Projects",
       "About Me",
     ]);
     for (const entry of livingArchiveEntries) {
