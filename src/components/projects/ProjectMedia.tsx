@@ -22,10 +22,11 @@ function frameClass(media: ProjectMediaItem, constrained: boolean) {
   return orientationClass[media.orientation];
 }
 
-function VideoPlaceholder({ media }: { media: ProjectMediaItem }) {
+function VideoPlaceholder({ media, featured = false }: { media: ProjectMediaItem; featured?: boolean }) {
+  const width = featured ? "max-w-[min(100%,calc(70svh*9/16))]" : "max-w-[330px]";
   return (
     <figure className="min-w-0">
-      <div className={`project-media-frame mx-auto w-full overflow-hidden border border-border bg-paper ${media.orientation === "portrait" ? "max-w-[330px] aspect-[9/16]" : "aspect-video"}`}>
+      <div className={`project-media-frame mx-auto w-full overflow-hidden border border-border bg-paper ${media.orientation === "portrait" ? `${width} aspect-[9/16]` : "aspect-video"}`}>
         {media.src ? (
           <video src={media.src} poster={media.poster} controls playsInline preload="metadata" className="h-full w-full object-contain" aria-label={media.label} />
         ) : (
@@ -36,7 +37,7 @@ function VideoPlaceholder({ media }: { media: ProjectMediaItem }) {
           </div>
         )}
       </div>
-      {media.caption && <figcaption className="mx-auto mt-3 max-w-[330px] text-xs leading-relaxed text-muted-foreground">{media.caption}</figcaption>}
+      {media.caption && <figcaption className={`mx-auto mt-3 ${width} text-xs leading-relaxed text-muted-foreground`}>{media.caption}</figcaption>}
       {media.performanceMetrics && media.performanceMetrics.length > 0 && (
         <dl className="mx-auto mt-4 grid max-w-[330px] grid-cols-2 gap-2" aria-label={`${media.label} performance metrics`}>
           {media.performanceMetrics.map((metric) => (
@@ -212,8 +213,8 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
       return (
         <>
           <div className="flex min-h-full flex-col justify-center gap-9 py-4">
-            <div className={videos.length === 1 ? "mx-auto w-full max-w-[330px]" : "grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3"} aria-label={`${project.title} videos`}>
-              {videos.map((item) => <VideoPlaceholder key={item.id} media={item} />)}
+            <div className={videos.length === 1 ? (project.featuredVideo ? "mx-auto w-full" : "mx-auto w-full max-w-[330px]") : "grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3"} aria-label={`${project.title} videos`}>
+              {videos.map((item) => <VideoPlaceholder key={item.id} media={item} featured={project.featuredVideo === true && videos.length === 1} />)}
             </div>
             <div className="mx-auto grid w-full max-w-[560px] grid-cols-2 gap-5" aria-label={`${project.title} photograph grid`}>
               {images.map((item) => <ImageCard key={item.id} media={item} constrained={false} onOpen={(element) => openPhoto(item, element)} />)}

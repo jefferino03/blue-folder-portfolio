@@ -65,6 +65,8 @@ export type ProjectRecord = {
   coverTheme: ProjectCoverTheme;
   mediaType: "Landscape video" | "Vertical video" | "Image gallery";
   videoColumns?: 3;
+  /** Show a lone vertical video as large as the media panel allows. */
+  featuredVideo?: boolean;
   immersiveGallery?: boolean;
   subtitle?: string;
   description: string;
@@ -117,6 +119,7 @@ export const projects: ProjectRecord[] = [
     title: "Zines",
     category: "Arts & Crafts",
     coverTheme: "zine",
+    featuredVideo: true,
     mediaType: "Vertical video",
     description: "Temporary project description — replace with an introduction to the zines and their making.",
     creativeProcess: "Creative process placeholder — add notes about the format, materials, layout and assembly later.",

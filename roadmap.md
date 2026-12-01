@@ -204,3 +204,4 @@
 - [x] Replace the four Zines photograph placeholders with the six supplied photographs.
 - [x] Sequence the front cover, back cover, introduction and inside spreads beneath the existing zine video.
 - [x] Verify the gallery, enlargement and responsive layouts.
+- Zines featured video: lone vertical video sized by viewport height via project featuredVideo flag (done)
