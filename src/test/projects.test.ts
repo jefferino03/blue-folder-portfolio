@@ -67,6 +67,14 @@ describe("Project archive data", () => {
     });
     expect(school?.media.find((media) => media.id === "school-storytelling-video")?.poster).toBe(schoolDareToDreamCover.url);
   });
+  it("keeps only the Dare to Dream video in Digital Storytelling and drops the Research / Communication entry", () => {
+    const school = projects.find((project) => project.id === "school-projects");
+    const storytelling = school?.collection?.find((entry) => entry.id === "school-digital-storytelling");
+    expect(storytelling?.media.map((media) => media.id)).toEqual(["school-storytelling-video"]);
+    expect(school?.media.some((media) => media.label.includes("Creative media"))).toBe(false);
+    expect(school?.collection?.map((entry) => entry.id)).toEqual(["school-documentary", "school-digital-storytelling"]);
+    expect(school?.media.some((media) => media.id.startsWith("school-research"))).toBe(false);
+  });
   it("stores the six supplied TikTok videos in upload order with a three-column layout", () => {
     const project = projects.find((item) => item.id === "tiktok-video");
     expect(project).toBeDefined();

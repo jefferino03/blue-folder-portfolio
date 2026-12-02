@@ -116,18 +116,6 @@ const schoolProjectEntries: ProjectCollectionEntry[] = [
     contributions: ["Placeholder — list your personal contributions here."],
     media: [
       { id: "school-storytelling-video", kind: "video", label: "Dare to Dream — WHYLUCAS on chasing music beyond Singapore", orientation: "landscape", src: schoolDareToDream.url, poster: schoolDareToDreamCover.url },
-      { id: "school-storytelling-media-01", kind: "image", label: "Creative media 01 — Coming Soon", orientation: "portrait" },
-      { id: "school-storytelling-media-02", kind: "image", label: "Creative media 02 — Coming Soon", orientation: "portrait" },
-    ],
-  },
-  {
-    id: "school-research-communication",
-    title: "Research / Communication Project",
-    description: "Placeholder — add a summary of the research question or communication campaign.",
-    contributions: ["Placeholder — list your personal contributions here."],
-    media: [
-      { id: "school-research-slide-01", kind: "image", label: "Presentation slide — Coming Soon", orientation: "landscape" },
-      { id: "school-research-findings", kind: "image", label: "Research findings or campaign material — Coming Soon", orientation: "landscape" },
     ],
   },
 ];
@@ -198,7 +186,7 @@ export const projects: ProjectRecord[] = [
     creativeProcess: "Creative process placeholder — add notes on how these projects were researched, planned and produced.",
     role: "Personal contribution placeholder — each entry lists its own contributions.",
     temporary: true,
-    temporaryNote: "Temporary collection. The three entries, their media and written content are placeholders to be replaced later.",
+    temporaryNote: "Temporary collection. The two entries, their media and written content are placeholders to be replaced later.",
     collection: schoolProjectEntries,
     media: schoolProjectEntries.flatMap((entry) => entry.media),
   },

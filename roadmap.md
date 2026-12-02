@@ -210,3 +210,8 @@
 - [x] Remove the two production photograph placeholders from the Documentary Project entry.
 - [x] Embed the supplied Dare to Dream video with its attached cover as the thumbnail in the Digital Storytelling entry.
 - [x] Verify both entries, playback, remaining placeholders and the open window on desktop.
+
+## School Projects entries trimmed
+- [x] Remove the two "Creative media — Coming Soon" placeholders from the Digital Storytelling entry.
+- [x] Remove the Research / Communication Project entry from the collection.
+- [x] Verify the open window shows only the two remaining entries with no placeholder text.
