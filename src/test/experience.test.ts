@@ -48,6 +48,20 @@ describe("Motul Asia Pacific record", () => {
   });
 });
 
+describe("Motul Regional Employer Branding section", () => {
+  const regional = motul.sections.find((section) => section.title === "Regional Employer Branding")!;
+
+  it("shows the supplied LinkedIn post screenshot linked to the company page", () => {
+    const item = regional.media![0]!;
+    expect(item.kind).toBe("image");
+    expect(item.src).toBe("/__l5e/assets-v1/7debb518-59c9-44e3-a5ed-481f97839326/motul-aima-linkedin-post.png");
+    expect(item.href).toBe("https://www.linkedin.com/company/motul-aima/posts/");
+    expect(item.hrefLabel).toBe("View the original post on LinkedIn");
+    expect(Boolean(item.caption)).toBe(true);
+    expect(regional.media!.some((media) => media.label.includes("Coming Soon"))).toBe(false);
+  });
+});
+
 const hogarth = experiences.find((record) => record.id === "hogarth")!;
 const hogarthWork = hogarth.sections.find((section) => section.title === "Selected Work")!;
 

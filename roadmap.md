@@ -220,3 +220,8 @@
 - [x] Remove Life@Motul and Employee Onboarding from the Regional Employer Branding folder.
 - [x] Keep the remaining five Motul sections, colours, animations and navigation unchanged.
 - [x] Verify the open Motul folder in the preview and run the Experience tests.
+
+## Motul Regional Employer Branding post
+- [x] Add the supplied LinkedIn post screenshot and company-page link to the Regional Employer Branding section.
+- [x] Open the post in a new tab with the existing Experience media styling and square corners.
+- [x] Verify desktop and phone rendering, hover lift, keyboard focus and the Experience tests.
