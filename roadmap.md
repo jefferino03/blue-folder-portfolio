@@ -215,3 +215,8 @@
 - [x] Remove the two "Creative media — Coming Soon" placeholders from the Digital Storytelling entry.
 - [x] Remove the Research / Communication Project entry from the collection.
 - [x] Verify the open window shows only the two remaining entries with no placeholder text.
+
+## Motul sections trimmed
+- [x] Remove Life@Motul and Employee Onboarding from the Regional Employer Branding folder.
+- [x] Keep the remaining five Motul sections, colours, animations and navigation unchanged.
+- [x] Verify the open Motul folder in the preview and run the Experience tests.

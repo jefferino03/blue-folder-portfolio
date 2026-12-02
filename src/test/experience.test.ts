@@ -29,6 +29,25 @@ describe("Artdecor Design Studio record", () => {
   });
 });
 
+const motul = experiences.find((record) => record.id === "motul")!;
+
+describe("Motul Asia Pacific record", () => {
+  it("keeps the two requested sections out of the Regional Employer Branding folder", () => {
+    expect(motul.sections.map((section) => section.title)).not.toContain("Life@Motul");
+    expect(motul.sections.map((section) => section.title)).not.toContain("Employee Onboarding");
+  });
+
+  it("keeps the remaining Motul sections in order", () => {
+    expect(motul.sections.map((section) => section.title)).toEqual([
+      "Motul Most Promising Programme 2026",
+      "MMP Case Challenge — Winning Team",
+      "Behind the Wheel",
+      "Motul Values",
+      "Regional Employer Branding",
+    ]);
+  });
+});
+
 const hogarth = experiences.find((record) => record.id === "hogarth")!;
 const hogarthWork = hogarth.sections.find((section) => section.title === "Selected Work")!;
 

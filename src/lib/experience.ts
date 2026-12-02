@@ -63,9 +63,7 @@ export const experiences: ExperienceRecord[] = [
       },
       { title: "Behind the Wheel", paragraphs: ["End-to-end video production, from concept development and filming to post-production."], media: [{ kind: "video", label: "Behind the Wheel — Video Coming Soon" }] },
       { title: "Motul Values", paragraphs: ["Employee storytelling and internal communications."], media: [{ kind: "video", label: "Motul Values — Video Coming Soon" }] },
-      { title: "Life@Motul", paragraphs: ["Employee stories and workplace culture."], media: [{ kind: "image", label: "Life@Motul — Article Coming Soon" }] },
       { title: "Regional Employer Branding", paragraphs: ["Regional communications and collaboration with HR teams."], media: [{ kind: "image", label: "Regional Employer Branding — Campaign Image Coming Soon" }] },
-      { title: "Employee Onboarding", paragraphs: ["Development of onboarding communications materials."], media: [{ kind: "document", label: "Employee Onboarding — Document Coming Soon" }] },
     ],
   },
   {
