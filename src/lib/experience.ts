@@ -7,6 +7,7 @@ import hogarthMaybellineVideo from "@/assets/hogarth-maybelline-campaign-video.m
 import hogarthGarnierVideo from "@/assets/hogarth-garnier-campaign-video.mp4.asset.json";
 import hogarthSingtelVideo from "@/assets/hogarth-singtel-campaign-video.mp4.asset.json";
 import motulLinkedinPost from "@/assets/motul-aima-linkedin-post.png.asset.json";
+import motulCoachingPost from "@/assets/motul-aima-coaching-mentoring-linkedin-post.png.asset.json";
 
 export type ArchiveMedia = {
   label: string;
@@ -18,6 +19,7 @@ export type ArchiveMedia = {
   href?: string;
   hrefLabel?: string;
   featured?: boolean;
+  aspect?: string;
 };
 export type ExperienceSection = {
   title: string;
@@ -67,7 +69,10 @@ export const experiences: ExperienceRecord[] = [
       },
       { title: "Behind the Wheel", paragraphs: ["End-to-end video production, from concept development and filming to post-production."], media: [{ kind: "video", label: "Behind the Wheel — Video Coming Soon" }] },
       { title: "Motul Values", paragraphs: ["Employee storytelling and internal communications."], media: [{ kind: "video", label: "Motul Values — Video Coming Soon" }] },
-      { title: "Regional Employer Branding", paragraphs: ["Regional communications and collaboration with HR teams."], media: [{ kind: "image", orientation: "portrait", featured: true, label: "Motul AIMA LinkedIn post on the TalentTrust NextGen Leadership Programme", src: motulLinkedinPost.url, href: "https://www.linkedin.com/company/motul-aima/posts/", hrefLabel: "View the original post on LinkedIn", caption: "Motul AIMA's LinkedIn post on supporting the TalentTrust NextGen Leadership Programme, a six-month structured initiative for first-time managers in the social sector." }] },
+      { title: "Regional Employer Branding", paragraphs: ["Regional communications and collaboration with HR teams."], media: [
+        { kind: "image", orientation: "portrait", featured: true, aspect: "aspect-[493/629]", label: "Motul AIMA LinkedIn post on the TalentTrust NextGen Leadership Programme", src: motulLinkedinPost.url, href: "https://www.linkedin.com/company/motul-aima/posts/", hrefLabel: "View the original post on LinkedIn", caption: "Motul AIMA's LinkedIn post on supporting the TalentTrust NextGen Leadership Programme, a six-month structured initiative for first-time managers in the social sector." },
+        { kind: "image", orientation: "portrait", featured: true, aspect: "aspect-[495/683]", label: "Motul AIMA LinkedIn post on the Coaching and Mentoring programme", src: motulCoachingPost.url, href: "https://www.linkedin.com/company/motul-aima/posts/", hrefLabel: "View the original post on LinkedIn", caption: "Motul AIMA's LinkedIn post on the Coaching and Mentoring programme, a two-day initiative equipping managers with practical skills for active listening and meaningful conversations." },
+      ] },
     ],
   },
   {

@@ -225,3 +225,8 @@
 - [x] Add the supplied LinkedIn post screenshot and company-page link to the Regional Employer Branding section.
 - [x] Open the post in a new tab with the existing Experience media styling and square corners.
 - [x] Verify desktop and phone rendering, hover lift, keyboard focus and the Experience tests.
+
+## Motul Regional Employer Branding second post
+- [x] Add the supplied Coaching and Mentoring LinkedIn screenshot beside the first one, both linked to the company page.
+- [x] Keep each screenshot's own shape so no text is cropped.
+- [x] Verify the two sit side by side on desktop, stack on phone, and run the Experience tests.

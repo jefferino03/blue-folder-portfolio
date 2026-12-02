@@ -60,6 +60,22 @@ describe("Motul Regional Employer Branding section", () => {
     expect(Boolean(item.caption)).toBe(true);
     expect(regional.media!.some((media) => media.label.includes("Coming Soon"))).toBe(false);
   });
+
+  it("shows both LinkedIn post screenshots side by side, each linked to the company page", () => {
+    const [first, second] = regional.media!;
+
+    expect(regional.media).toHaveLength(2);
+    expect(second!.kind).toBe("image");
+    expect(second!.src).toBe("/__l5e/assets-v1/1a41d639-1058-419e-9190-1f42dcf551b0/motul-aima-coaching-mentoring-linkedin-post.png");
+    expect(second!.href).toBe("https://www.linkedin.com/company/motul-aima/posts/");
+    expect(second!.hrefLabel).toBe("View the original post on LinkedIn");
+    expect(Boolean(second!.caption)).toBe(true);
+
+    expect(first!.href).toBe(second!.href);
+    expect(new Set(regional.media!.map((item) => item.src)).size).toBe(2);
+    expect(new Set(regional.media!.map((item) => item.label)).size).toBe(2);
+    expect(regional.media!.every((item) => item.orientation === "portrait" && Boolean(item.aspect))).toBe(true);
+  });
 });
 
 const hogarth = experiences.find((record) => record.id === "hogarth")!;

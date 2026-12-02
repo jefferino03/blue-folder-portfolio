@@ -3,9 +3,9 @@ import type { ArchiveMedia } from "@/lib/experience";
 
 const widthClass = (media: ArchiveMedia) => media.orientation === "portrait" ? (media.featured ? "mx-auto w-full max-w-[460px]" : "mx-auto w-full max-w-[330px]") : "w-full";
 
-const aspectClass = (media: ArchiveMedia) => media.orientation === "portrait"
+const aspectClass = (media: ArchiveMedia) => media.aspect ?? (media.orientation === "portrait"
   ? media.kind === "video" ? "aspect-[9/16]" : media.featured ? "aspect-[4/5]" : "aspect-[3/4]"
-  : media.kind === "video" ? "aspect-video" : "aspect-[4/3]";
+  : media.kind === "video" ? "aspect-video" : "aspect-[4/3]");
 
 const frameClass = (media: ArchiveMedia) => `${widthClass(media)} ${aspectClass(media)}`;
 
