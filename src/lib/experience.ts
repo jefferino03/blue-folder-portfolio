@@ -1,4 +1,5 @@
 import mmp2026Video from "@/assets/mmp-2026-final-video.mp4.asset.json";
+import mmp2026Thumbnail from "@/assets/mmp-2026-video-thumbnail.png.asset.json";
 import mmpPresentationPhoto from "@/assets/mmp-case-challenge-presentation.jpeg.asset.json";
 import mmpWinningTeamPhoto from "@/assets/mmp-winning-team.jpeg.asset.json";
 import artdecorCampaignVideo from "@/assets/artdecor-tiktok-campaign-video.mp4.asset.json";
@@ -14,6 +15,7 @@ export type ArchiveMedia = {
   kind: "image" | "video" | "document";
   caption?: string;
   src?: string;
+  poster?: string;
   embedUrl?: string;
   orientation?: "landscape" | "portrait";
   href?: string;
@@ -55,7 +57,7 @@ export const experiences: ExperienceRecord[] = [
     sections: [
       {
         title: "Motul Most Promising Programme 2026", category: "Event Recap & Video Production",
-        media: [{ kind: "video", label: "MMP 2026 Final Video", src: mmp2026Video.url, caption: "Motul Most Promising Programme 2026 recap." }],
+        media: [{ kind: "video", label: "MMP 2026 Final Video", src: mmp2026Video.url, poster: mmp2026Thumbnail.url, caption: "Motul Most Promising Programme 2026 recap." }],
         paragraphs: ["The Motul Most Promising Programme (MMP) 2026 brought participants together for a case challenge focused on developing innovative ideas and fostering collaboration.", "I was responsible for producing and filming a recap video documenting the programme, capturing key moments throughout the challenge and highlighting the experiences and insights gained by its participants.", "The video aimed to bring the programme's journey to life through visual storytelling, showcasing the activities, personal growth, and learning experiences of the contestants."],
         bullets: ["Video production", "Filming", "Event storytelling"],
       },

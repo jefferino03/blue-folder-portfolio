@@ -48,6 +48,18 @@ describe("Motul Asia Pacific record", () => {
   });
 });
 
+describe("Motul Most Promising Programme 2026 section", () => {
+  const mmp = motul.sections.find((section) => section.title === "Motul Most Promising Programme 2026")!;
+
+  it("shows the supplied title card as the recap video thumbnail", () => {
+    const video = mmp.media!.find((item) => item.kind === "video")!;
+
+    expect(video.poster).toBe("/__l5e/assets-v1/2a824306-ad14-49a8-9c48-fef2030d0b6b/mmp-2026-video-thumbnail.png");
+    expect(video.src).toBe("/__l5e/assets-v1/5a34a2ed-f675-4586-a207-1c0a6224b85c/mmp-2026-final-video.mp4");
+    expect(video.kind).toBe("video");
+  });
+});
+
 describe("Motul Regional Employer Branding section", () => {
   const regional = motul.sections.find((section) => section.title === "Regional Employer Branding")!;
 
