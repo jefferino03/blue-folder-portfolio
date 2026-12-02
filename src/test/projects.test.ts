@@ -33,8 +33,21 @@ import photographyElevatedTrain from "@/assets/photography-elevated-train.jpg.as
 import photographyGraduationTriptych from "@/assets/photography-graduation-triptych.jpg.asset.json";
 import photographyStationRoofTruss from "@/assets/photography-station-roof-truss.jpg.asset.json";
 import { projects } from "@/lib/projects";
+import schoolFscDocumentary from "@/assets/school-fsc-documentary-web.mp4.asset.json";
+import schoolFscDocumentaryCover from "@/assets/school-fsc-documentary-cover.jpg.asset.json";
 
 describe("Project archive data", () => {
+  it("uses the supplied FSC documentary and its attached cover in School Projects", () => {
+    const school = projects.find((project) => project.id === "school-projects");
+    const documentary = school?.collection?.find((entry) => entry.id === "school-documentary");
+    expect(documentary?.media.find((media) => media.id === "school-documentary-video")).toMatchObject({
+      kind: "video",
+      orientation: "landscape",
+      src: schoolFscDocumentary.url,
+      poster: schoolFscDocumentaryCover.url,
+    });
+    expect(school?.media.find((media) => media.id === "school-documentary-video")?.src).toBe(schoolFscDocumentary.url);
+  });
   it("stores the six supplied TikTok videos in upload order with a three-column layout", () => {
     const project = projects.find((item) => item.id === "tiktok-video");
     expect(project).toBeDefined();

@@ -37,6 +37,8 @@ import tiktokPoster03 from "@/assets/tiktok-video-03.jpg.asset.json";
 import tiktokPoster04 from "@/assets/tiktok-video-04.jpg.asset.json";
 import tiktokPoster05 from "@/assets/tiktok-video-05.jpg.asset.json";
 import tiktokPoster06 from "@/assets/tiktok-video-06.jpg.asset.json";
+import schoolFscDocumentary from "@/assets/school-fsc-documentary-web.mp4.asset.json";
+import schoolFscDocumentaryCover from "@/assets/school-fsc-documentary-cover.jpg.asset.json";
 
 export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography" | "fashion";
 
@@ -102,7 +104,7 @@ const schoolProjectEntries: ProjectCollectionEntry[] = [
     description: "Placeholder — add a short synopsis of the documentary and the context of the assignment.",
     contributions: ["Placeholder — list your personal contributions here."],
     media: [
-      { id: "school-documentary-video", kind: "video", label: "Documentary video — Coming Soon", orientation: "landscape" },
+      { id: "school-documentary-video", kind: "video", label: "FSC Documentary", orientation: "landscape", src: schoolFscDocumentary.url, poster: schoolFscDocumentaryCover.url },
       { id: "school-documentary-still-01", kind: "image", label: "Production photograph 01 — Coming Soon", orientation: "landscape" },
       { id: "school-documentary-still-02", kind: "image", label: "Production photograph 02 — Coming Soon", orientation: "landscape" },
     ],
