@@ -230,3 +230,6 @@
 - [x] Add the supplied Coaching and Mentoring LinkedIn screenshot beside the first one, both linked to the company page.
 - [x] Keep each screenshot's own shape so no text is cropped.
 - [x] Verify the two sit side by side on desktop, stack on phone, and run the Experience tests.
+
+## Motul MMP video thumbnail
+- [x] Use the supplied title card as the thumbnail for the Most Promising Programme 2026 recap video
