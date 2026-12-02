@@ -205,3 +205,8 @@
 - [x] Sequence the front cover, back cover, introduction and inside spreads beneath the existing zine video.
 - [x] Verify the gallery, enlargement and responsive layouts.
 - Zines featured video: lone vertical video sized by viewport height via project featuredVideo flag (done)
+
+## School Projects media update
+- [x] Remove the two production photograph placeholders from the Documentary Project entry.
+- [x] Embed the supplied Dare to Dream video with its attached cover as the thumbnail in the Digital Storytelling entry.
+- [x] Verify both entries, playback, remaining placeholders and the open window on desktop.

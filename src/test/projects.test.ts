@@ -35,6 +35,8 @@ import photographyStationRoofTruss from "@/assets/photography-station-roof-truss
 import { projects } from "@/lib/projects";
 import schoolFscDocumentary from "@/assets/school-fsc-documentary-web.mp4.asset.json";
 import schoolFscDocumentaryCover from "@/assets/school-fsc-documentary-cover.jpg.asset.json";
+import schoolDareToDream from "@/assets/school-dare-to-dream-web.mp4.asset.json";
+import schoolDareToDreamCover from "@/assets/school-dare-to-dream-cover.jpg.asset.json";
 
 describe("Project archive data", () => {
   it("uses the supplied FSC documentary and its attached cover in School Projects", () => {
@@ -47,6 +49,23 @@ describe("Project archive data", () => {
       poster: schoolFscDocumentaryCover.url,
     });
     expect(school?.media.find((media) => media.id === "school-documentary-video")?.src).toBe(schoolFscDocumentary.url);
+  });
+  it("keeps only the documentary video in the Documentary Project entry", () => {
+    const school = projects.find((project) => project.id === "school-projects");
+    const documentary = school?.collection?.find((entry) => entry.id === "school-documentary");
+    expect(documentary?.media.map((media) => media.id)).toEqual(["school-documentary-video"]);
+    expect(school?.media.some((media) => media.label.includes("Production photograph"))).toBe(false);
+  });
+  it("plays the supplied Dare to Dream video with its attached cover in the Digital Storytelling entry", () => {
+    const school = projects.find((project) => project.id === "school-projects");
+    const storytelling = school?.collection?.find((entry) => entry.id === "school-digital-storytelling");
+    expect(storytelling?.media.find((media) => media.id === "school-storytelling-video")).toMatchObject({
+      kind: "video",
+      orientation: "landscape",
+      src: schoolDareToDream.url,
+      poster: schoolDareToDreamCover.url,
+    });
+    expect(school?.media.find((media) => media.id === "school-storytelling-video")?.poster).toBe(schoolDareToDreamCover.url);
   });
   it("stores the six supplied TikTok videos in upload order with a three-column layout", () => {
     const project = projects.find((item) => item.id === "tiktok-video");

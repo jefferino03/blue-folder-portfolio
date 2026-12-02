@@ -39,6 +39,8 @@ import tiktokPoster05 from "@/assets/tiktok-video-05.jpg.asset.json";
 import tiktokPoster06 from "@/assets/tiktok-video-06.jpg.asset.json";
 import schoolFscDocumentary from "@/assets/school-fsc-documentary-web.mp4.asset.json";
 import schoolFscDocumentaryCover from "@/assets/school-fsc-documentary-cover.jpg.asset.json";
+import schoolDareToDream from "@/assets/school-dare-to-dream-web.mp4.asset.json";
+import schoolDareToDreamCover from "@/assets/school-dare-to-dream-cover.jpg.asset.json";
 
 export type ProjectCoverTheme = "film" | "shortform" | "zine" | "design" | "photography" | "fashion";
 
@@ -105,8 +107,6 @@ const schoolProjectEntries: ProjectCollectionEntry[] = [
     contributions: ["Placeholder — list your personal contributions here."],
     media: [
       { id: "school-documentary-video", kind: "video", label: "FSC Documentary", orientation: "landscape", src: schoolFscDocumentary.url, poster: schoolFscDocumentaryCover.url },
-      { id: "school-documentary-still-01", kind: "image", label: "Production photograph 01 — Coming Soon", orientation: "landscape" },
-      { id: "school-documentary-still-02", kind: "image", label: "Production photograph 02 — Coming Soon", orientation: "landscape" },
     ],
   },
   {
@@ -115,6 +115,7 @@ const schoolProjectEntries: ProjectCollectionEntry[] = [
     description: "Placeholder — add a description of the digital storytelling assignment.",
     contributions: ["Placeholder — list your personal contributions here."],
     media: [
+      { id: "school-storytelling-video", kind: "video", label: "Dare to Dream — WHYLUCAS on chasing music beyond Singapore", orientation: "landscape", src: schoolDareToDream.url, poster: schoolDareToDreamCover.url },
       { id: "school-storytelling-media-01", kind: "image", label: "Creative media 01 — Coming Soon", orientation: "portrait" },
       { id: "school-storytelling-media-02", kind: "image", label: "Creative media 02 — Coming Soon", orientation: "portrait" },
     ],
