@@ -35,6 +35,7 @@ describe("Motul Asia Pacific record", () => {
   it("keeps the two requested sections out of the Regional Employer Branding folder", () => {
     expect(motul.sections.map((section) => section.title)).not.toContain("Life@Motul");
     expect(motul.sections.map((section) => section.title)).not.toContain("Employee Onboarding");
+    expect(motul.sections.map((section) => section.title)).not.toContain("Motul Values");
   });
 
   it("keeps the remaining Motul sections in order", () => {
@@ -42,7 +43,6 @@ describe("Motul Asia Pacific record", () => {
       "Motul Most Promising Programme 2026",
       "MMP Case Challenge — Winning Team",
       "Behind the Wheel",
-      "Motul Values",
       "Regional Employer Branding",
     ]);
   });

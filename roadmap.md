@@ -233,3 +233,7 @@
 
 ## Motul MMP video thumbnail
 - [x] Use the supplied title card as the thumbnail for the Most Promising Programme 2026 recap video
+
+## Motul Values removal
+- [x] Remove the Motul Values section from the Motul record, keeping the other four sections in order.
+- [x] Verify the open Motul document in the preview and the Experience tests.
