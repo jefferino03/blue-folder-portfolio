@@ -12,6 +12,7 @@ import {
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { ToolkitIcon } from "@/components/about/ToolkitIcon";
 import {
+  aboutDeskObjects,
   aboutInterests,
   aboutProfile,
   aboutToolkit,
@@ -125,6 +126,17 @@ export function AboutArchive() {
             <div className="about-desk-film"><span /><span /><span /></div>
             <div className="about-desk-ruler" />
             <div className="about-desk-tape" />
+          </div>
+          <div className="about-desk-photographs" aria-hidden="true">
+            {aboutDeskObjects.map((object) => (
+              <img
+                key={object.id}
+                className={`about-desk-photo about-desk-photo--${object.id}`}
+                src={object.src}
+                alt=""
+                draggable={false}
+              />
+            ))}
           </div>
           <article className="about-dossier paper-texture relative rounded-[28px] border border-border bg-paper px-6 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-14" aria-label="Jeff's personal dossier">
             <Paperclip className="about-paperclip text-muted-foreground" size={48} strokeWidth={1.25} aria-hidden="true" />

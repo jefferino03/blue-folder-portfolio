@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aboutInterests, aboutProfile } from "@/lib/about";
+import { aboutDeskObjects, aboutInterests, aboutProfile } from "@/lib/about";
 
 describe("About Me interests", () => {
   it("adds Fashion & Styling as the fifth interest without replacing the existing four", () => {
@@ -21,6 +21,14 @@ describe("About Me interests", () => {
       "/__l5e/assets-v1/f43d633e-8bb8-41e9-b0e2-f34ac49a7945/about-profile-photo.jpg",
     );
     expect(aboutProfile.profilePhoto.alt).toContain("Jeff");
+  });
+});
+
+describe("About Me desk photographs", () => {
+  it("uses transparent cutouts of the two supplied objects", () => {
+    expect(aboutDeskObjects.map((object) => object.id)).toEqual(["crumpled-paper", "earphones"]);
+    expect(aboutDeskObjects[0]?.src).toBe("/__l5e/assets-v1/cf8fff79-2b37-44ed-b8c6-b821c4258d2f/about-crumpled-paper.png");
+    expect(aboutDeskObjects[1]?.src).toBe("/__l5e/assets-v1/643cc0cc-939f-456b-b876-2cbd3e56fde5/about-earphones.png");
   });
 });
 

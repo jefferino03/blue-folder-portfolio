@@ -1,4 +1,19 @@
 import aboutProfilePhoto from "@/assets/about-profile-photo.jpg.asset.json";
+import aboutEarphones from "@/assets/about-earphones.png.asset.json";
+import aboutCrumpledPaper from "@/assets/about-crumpled-paper.png.asset.json";
+
+export const aboutDeskObjects = [
+  {
+    id: "crumpled-paper",
+    label: "Crumpled paper photograph",
+    src: aboutCrumpledPaper.url,
+  },
+  {
+    id: "earphones",
+    label: "Wired earphones photograph",
+    src: aboutEarphones.url,
+  },
+] as const;
 
 export type AboutPhoto = {
   id: string;

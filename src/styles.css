@@ -1225,6 +1225,8 @@
   --desk-tape: oklch(0.83 0.055 85 / 0.86);
   --desk-ruler: oklch(0.84 0.035 90 / 0.87);
   --desk-metal: oklch(0.61 0.008 95);
+  --desk-object-shadow: oklch(0.16 0.02 155 / 0.24);
+  --desk-object-contact: oklch(0.14 0.018 155 / 0.3);
   --shadow-desk-folder: 0 2px 2px var(--desk-shade), 0 8px 14px var(--desk-shade), 0 28px 52px -14px var(--desk-shade);
   --shadow-desk-paper: 0 1px 0 var(--desk-edge), 0 3px 0 var(--desk-paper), 0 4px 0 var(--desk-edge), 0 6px 9px var(--desk-shade), 0 18px 34px -8px var(--desk-shade);
   --shadow-desk-object: 0 1px 2px var(--desk-shade), 0 6px 9px var(--desk-shade);
@@ -1366,6 +1368,36 @@
   clip-path: polygon(2% 0, 98% 2%, 100% 16%, 98% 30%, 100% 50%, 98% 70%, 100% 90%, 98% 100%, 0 98%, 2% 75%, 0 50%, 2% 25%);
   transform: rotate(34deg);
 }
+.about-desk-photographs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.about-desk-photo {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter:
+    drop-shadow(2px 3px 1px var(--desk-object-contact))
+    drop-shadow(5px 9px 7px var(--desk-object-shadow));
+}
+.about-desk-photo--crumpled-paper {
+  top: 310px;
+  left: -58px;
+  width: 112px;
+  transform: rotate(-9deg);
+  filter:
+    drop-shadow(2px 4px 2px var(--desk-object-contact))
+    drop-shadow(6px 10px 8px var(--desk-object-shadow));
+}
+.about-desk-photo--earphones {
+  right: -70px;
+  bottom: 110px;
+  width: 145px;
+  transform: rotate(11deg);
+}
 .about-paperclip {
   position: absolute;
   z-index: 10;
@@ -1400,6 +1432,8 @@
 
 @media (max-width: 1199px) {
   .about-desk-film, .about-desk-ruler { display: none; }
+  .about-desk-photo--crumpled-paper { top: 240px; left: -34px; width: 86px; }
+  .about-desk-photo--earphones { right: -36px; bottom: 100px; width: 112px; }
   .about-kraft-folder { inset-inline: -16px; transform: rotate(-0.5deg); }
 }
 @media (max-width: 639px) {
@@ -1408,7 +1442,7 @@
   .about-dossier-wrap { margin-top: 54px; }
   .about-kraft-folder { inset: -12px -6px -14px; transform: rotate(-0.15deg); }
   .about-kraft-tab { width: 126px; height: 24px; top: -22px; }
-  .about-desk-objects { display: none; }
+  .about-desk-objects, .about-desk-photographs { display: none; }
   .about-dossier { border-radius: 16px; }
   .about-paperclip { top: -12px; right: 8%; }
 }
