@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import uniqloLogo from "@/assets/uniqlo-logo.png.asset.json";
 import uniqloOutfit01 from "@/assets/uniqlo-outfit-01.jpg.asset.json";
 import uniqloOutfit02 from "@/assets/uniqlo-outfit-02.jpg.asset.json";
 import uniqloOutfit03 from "@/assets/uniqlo-outfit-03.jpg.asset.json";
@@ -39,6 +40,10 @@ import schoolDareToDream from "@/assets/school-dare-to-dream-web.mp4.asset.json"
 import schoolDareToDreamCover from "@/assets/school-dare-to-dream-cover.jpg.asset.json";
 
 describe("Project archive data", () => {
+  it("uses the supplied UNIQLO logo as the UNIQLO Style Creator book cover mark", () => {
+    const uniqlo = projects.find((project) => project.id === "uniqlo-style-creator");
+    expect(uniqlo?.coverLogo).toBe(uniqloLogo.url);
+  });
   it("uses the supplied FSC documentary and its attached cover in School Projects", () => {
     const school = projects.find((project) => project.id === "school-projects");
     const documentary = school?.collection?.find((entry) => entry.id === "school-documentary");

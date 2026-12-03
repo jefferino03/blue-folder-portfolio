@@ -2,6 +2,7 @@ import { act, createEvent, fireEvent, render, screen } from "@testing-library/re
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { PublicationArchive } from "@/components/projects/PublicationArchive";
+import uniqloLogo from "@/assets/uniqlo-logo.png.asset.json";
 import { projects, type ProjectRecord } from "@/lib/projects";
 
 function BookshelfHarness() {
@@ -70,5 +71,16 @@ describe("Projects direct bookshelf interaction", () => {
 
     expect(screen.getByRole("button", { name: "Open School Projects project" })).toHaveFocus();
     expect(screen.getByRole("button", { name: "Reveal Zines publication" })).toBeInTheDocument();
+  });
+
+  it("shows the supplied UNIQLO logo on the UNIQLO cover and drawn marks elsewhere", () => {
+    const { container } = render(<BookshelfHarness />);
+    const logo = container.querySelector(
+      '[data-publication-id="project-uniqlo"] img.publication-cover-logo',
+    );
+    expect(logo?.getAttribute("src")).toBe(uniqloLogo.url);
+    expect(
+      container.querySelectorAll('[data-publication-id="project-photography"] img.publication-cover-logo'),
+    ).toHaveLength(0);
   });
 });

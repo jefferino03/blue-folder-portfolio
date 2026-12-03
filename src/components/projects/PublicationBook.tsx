@@ -64,7 +64,13 @@ export function PublicationBook({
         <span className="publication-cover-kicker">
           JEFF.ARCHIVE <span>{number}</span>
         </span>
-        <span className="publication-cover-art" />
+        <span
+          className={`publication-cover-art${project?.coverLogo ? " publication-cover-art--logo" : ""}`}
+        >
+          {project?.coverLogo ? (
+            <img className="publication-cover-logo" src={project.coverLogo} alt="" />
+          ) : null}
+        </span>
         <span className="publication-cover-title">{title}</span>
         <span className="publication-cover-category">{category}</span>
       </span>

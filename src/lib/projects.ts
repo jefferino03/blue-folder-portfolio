@@ -1,3 +1,4 @@
+import uniqloLogo from "@/assets/uniqlo-logo.png.asset.json";
 import uniqloOutfit01 from "@/assets/uniqlo-outfit-01.jpg.asset.json";
 import uniqloOutfit02 from "@/assets/uniqlo-outfit-02.jpg.asset.json";
 import uniqloOutfit03 from "@/assets/uniqlo-outfit-03.jpg.asset.json";
@@ -66,6 +67,8 @@ export type ProjectRecord = {
   category: string;
   year?: string;
   coverImage?: string;
+  /** Brand mark shown in place of the drawn cover mark. */
+  coverLogo?: string;
   coverTheme: ProjectCoverTheme;
   mediaType: "Landscape video" | "Vertical video" | "Image gallery" | "Mixed media collection";
   videoColumns?: 3;
@@ -222,6 +225,7 @@ export const projects: ProjectRecord[] = [
     title: "UNIQLO Style Creator",
     category: "Fashion & Content Creation",
     coverTheme: "fashion",
+    coverLogo: uniqloLogo.url,
     mediaType: "Vertical video",
     subtitle: "Fashion · Styling · Short-form Content",
     description: "As someone with a strong interest in fashion and personal styling, being a UNIQLO Style Creator gave me the opportunity to combine my love for fashion with content creation.\n\nThrough short-form videos, I explored different outfit combinations and styling ideas, using visual storytelling to showcase how everyday clothing can be styled in different ways.",

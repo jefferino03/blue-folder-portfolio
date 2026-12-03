@@ -965,6 +965,25 @@
   letter-spacing: -0.04em;
   text-transform: uppercase;
 }
+/* A supplied brand mark replaces the drawn cover mark. */
+.publication-cover-art.publication-cover-art--logo {
+  width: 46%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  opacity: 1;
+  overflow: hidden;
+}
+.publication-cover-art.publication-cover-art--logo::before,
+.publication-cover-art.publication-cover-art--logo::after {
+  display: none;
+}
+.publication-cover-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .publication-item.is-selected .publication-front {
   box-shadow: var(--shadow-publication-selected);
 }
