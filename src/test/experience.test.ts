@@ -104,4 +104,14 @@ describe("Hogarth / L'Oréal record", () => {
     expect(new Set(hogarthWork.media!.map((item) => item.src)).size).toBe(3);
     expect(hogarthWork.media!.every((item) => Boolean(item.caption))).toBe(true);
   });
+
+  it("shows the supplied group photograph between the introduction and Selected Contributions", () => {
+    const photo = hogarth.introMedia![0]!;
+
+    expect(hogarth.introMedia).toHaveLength(1);
+    expect(photo.kind).toBe("image");
+    expect(photo.src).toBe("/__l5e/assets-v1/c66ea5cd-6ad4-42a7-b5ff-433e2847366f/hogarth-group-photograph.jpg");
+    expect(photo.aspect).toBe("aspect-[1565/1043]");
+    expect(hogarth.sections[0]!.title).toBe("Selected Contributions");
+  });
 });

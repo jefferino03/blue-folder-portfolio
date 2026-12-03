@@ -237,3 +237,7 @@
 ## Motul Values removal
 - [x] Remove the Motul Values section from the Motul record, keeping the other four sections in order.
 - [x] Verify the open Motul document in the preview and the Experience tests.
+
+## Hogarth group photograph
+- [x] Add the supplied group photograph between the introduction and Selected Contributions in the Hogarth / L'Oréal record.
+- [x] Verify its place and shape in the open document and the Experience tests.

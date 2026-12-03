@@ -64,6 +64,7 @@ function ExperienceDocument({ record }: { record: ExperienceRecord }) {
       {record.upcoming && <span className="mt-7 inline-block rounded-md border border-border bg-experience-neutral px-3 py-1.5 text-xs font-semibold">Coming Soon</span>}
       <p className="mt-8 max-w-3xl text-base leading-[1.85] sm:text-lg">{record.overview}</p>
       {record.achievements && <section className="mt-12 border-y border-border py-9" aria-label="Key Achievements"><h2 className="mb-7 text-xs uppercase tracking-[0.15em] text-muted-foreground">Key Achievements</h2><div className="grid gap-9 sm:grid-cols-2">{record.achievements.map((achievement) => <AchievementStatistic key={achievement.value} {...achievement} />)}</div></section>}
+      {record.introMedia && <div className="mt-10"><MediaGallery media={record.introMedia} /></div>}
       {record.sections.map((section) => (
         <section key={section.title} className="mt-12 border-t border-border pt-10">
           {section.category && <p className="mb-3 text-xs uppercase tracking-[0.12em] text-muted-foreground">{section.category}</p>}

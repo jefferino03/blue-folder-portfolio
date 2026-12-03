@@ -7,6 +7,7 @@ import artdecorInteriorPhoto from "@/assets/artdecor-interior-design-photograph.
 import hogarthMaybellineVideo from "@/assets/hogarth-maybelline-campaign-video.mp4.asset.json";
 import hogarthGarnierVideo from "@/assets/hogarth-garnier-campaign-video.mp4.asset.json";
 import hogarthSingtelVideo from "@/assets/hogarth-singtel-campaign-video.mp4.asset.json";
+import hogarthGroupPhoto from "@/assets/hogarth-group-photograph.jpg.asset.json";
 import motulLinkedinPost from "@/assets/motul-aima-linkedin-post.png.asset.json";
 import motulCoachingPost from "@/assets/motul-aima-coaching-mentoring-linkedin-post.png.asset.json";
 
@@ -38,6 +39,7 @@ export type ExperienceRecord = {
   period: string;
   color: string;
   overview: string;
+  introMedia?: ArchiveMedia[];
   upcoming?: boolean;
   sections: ExperienceSection[];
   achievements?: { value: number; suffix: string; label: string; months: number }[];
@@ -80,6 +82,7 @@ export const experiences: ExperienceRecord[] = [
     id: "hogarth", company: "Hogarth / L'Oréal", tab: "Hogarth / L'Oréal", role: "Content Creator / Producer",
     period: "May–August 2025", color: "bg-experience-rose",
     overview: "During my time with Hogarth and L'Oréal's LeStudio, I worked on digital-first content production, contributing to creative projects from conceptualisation and storyboarding through filming, editing, and final delivery.",
+    introMedia: [{ kind: "image", label: "Hogarth / L'Oréal group photograph", src: hogarthGroupPhoto.url, aspect: "aspect-[1565/1043]" }],
     sections: [
       { title: "Selected Contributions", bullets: ["Produced visual content for social media and campaign use.", "Worked with brands including L'Oréal Paris, Maybelline, Garnier, and 3CE.", "Supported creative workflows through ideation, storyboarding, filming, and post-production.", "Applied AI tools to support selected creative production processes."] },
       { title: "Selected Work", media: [
