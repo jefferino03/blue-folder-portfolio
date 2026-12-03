@@ -26,6 +26,7 @@ import photographyClerestoryWindows from "@/assets/photography-clerestory-window
 import photographyElevatedTrain from "@/assets/photography-elevated-train.jpg.asset.json";
 import photographyGraduationTriptych from "@/assets/photography-graduation-triptych.jpg.asset.json";
 import photographyStationRoofTruss from "@/assets/photography-station-roof-truss.jpg.asset.json";
+import tiktokLogo from "@/assets/tiktok-logo.png.asset.json";
 import tiktokVideo01 from "@/assets/tiktok-video-01.mp4.asset.json";
 import tiktokVideo02 from "@/assets/tiktok-video-02.mp4.asset.json";
 import tiktokVideo03 from "@/assets/tiktok-video-03.mp4.asset.json";
@@ -140,9 +141,10 @@ export const projects: ProjectRecord[] = [
   },
   {
     id: "tiktok-video",
-    title: "TikTok Video",
+    title: "TikTok",
     category: "Short-form Video",
     coverTheme: "shortform",
+    coverLogo: tiktokLogo.url,
     mediaType: "Vertical video",
     videoColumns: 3,
     description: "Temporary project description — replace with the idea and intended audience for this vertical video.",

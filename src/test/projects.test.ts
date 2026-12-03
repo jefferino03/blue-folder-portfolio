@@ -14,6 +14,7 @@ import zineIntroduction from "@/assets/zine-introduction.jpg.asset.json";
 import zineMotorbikeSpread from "@/assets/zine-motorbike-spread.jpg.asset.json";
 import zineArchitectureSpread from "@/assets/zine-architecture-spread.jpg.asset.json";
 import zinePizzaSpread from "@/assets/zine-pizza-spread.jpg.asset.json";
+import tiktokLogo from "@/assets/tiktok-logo.png.asset.json";
 import tiktokVideo01 from "@/assets/tiktok-video-01.mp4.asset.json";
 import tiktokVideo02 from "@/assets/tiktok-video-02.mp4.asset.json";
 import tiktokVideo03 from "@/assets/tiktok-video-03.mp4.asset.json";
@@ -43,6 +44,11 @@ describe("Project archive data", () => {
   it("uses the supplied UNIQLO logo as the UNIQLO Style Creator book cover mark", () => {
     const uniqlo = projects.find((project) => project.id === "uniqlo-style-creator");
     expect(uniqlo?.coverLogo).toBe(uniqloLogo.url);
+  });
+  it("titles the short-form project TikTok and shows the supplied TikTok logo on its cover", () => {
+    const project = projects.find((item) => item.id === "tiktok-video");
+    expect(project?.title).toBe("TikTok");
+    expect(project?.coverLogo).toBe(tiktokLogo.url);
   });
   it("uses the supplied FSC documentary and its attached cover in School Projects", () => {
     const school = projects.find((project) => project.id === "school-projects");

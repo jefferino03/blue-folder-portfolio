@@ -241,3 +241,7 @@
 ## Hogarth group photograph
 - [x] Add the supplied group photograph between the introduction and Selected Contributions in the Hogarth / L'Oréal record.
 - [x] Verify its place and shape in the open document and the Experience tests.
+
+## TikTok book title and cover mark
+- [x] Rename the short-form project from "TikTok Video" to "TikTok" and show the supplied TikTok logo on its book cover.
+- [x] Verify the spine, cover and caption in the preview and the Projects tests.
