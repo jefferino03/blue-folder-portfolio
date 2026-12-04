@@ -29,17 +29,16 @@ describe("Artdecor Design Studio record", () => {
   });
 });
 
-describe("Artdecor Design Studio introduction photograph", () => {
-  const introMedia = artdecor.introMedia!;
-
-  it("shows the supplied team photograph with the empty wall cropped off the top", () => {
-    expect(introMedia).toHaveLength(1);
-    const photo = introMedia[0]!;
+describe("Artdecor Design Studio uniform photograph", () => {
+  it("shows the supplied team photograph below the selected work with the wall cropped off the top", () => {
+    const photo = selectedWork.media!.at(-1)!;
 
     expect(photo.kind).toBe("image");
     expect(photo.src).toBe("/__l5e/assets-v1/18828164-42bc-42ea-bc48-b3048e415887/artdecor-team-photograph.jpg");
     expect(photo.aspect).toBe("aspect-[600/245]");
+    expect(photo.fullWidth).toBe(true);
     expect(Boolean(photo.caption)).toBe(true);
+    expect(artdecor.introMedia).toBeUndefined();
   });
 });
 

@@ -19,7 +19,7 @@ export function MediaPlaceholder({ media }: { media: ArchiveMedia }) {
     </div>
   );
   return (
-    <figure className="min-w-0">
+    <figure className={`min-w-0 ${media.fullWidth ? "sm:col-span-2" : ""}`}>
       {media.href
         ? <a href={media.href} target="_blank" rel="noopener noreferrer" className="experience-media-link group block min-w-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2">
             {frame}

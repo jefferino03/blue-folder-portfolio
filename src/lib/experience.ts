@@ -24,6 +24,7 @@ export type ArchiveMedia = {
   hrefLabel?: string;
   featured?: boolean;
   aspect?: string;
+  fullWidth?: boolean;
 };
 export type ExperienceSection = {
   title: string;
@@ -97,7 +98,6 @@ export const experiences: ExperienceRecord[] = [
     id: "artdecor", company: "Artdecor Design Studio", tab: "Artdecor", role: "Marketing Executive",
     period: "October 2023–March 2024", color: "bg-experience-kraft",
     overview: "At Artdecor Design Studio, I worked on social media marketing, content creation, and campaign execution, helping strengthen the company's digital presence across platforms including TikTok, Instagram, and Facebook.",
-    introMedia: [{ kind: "image", label: "Artdecor Design Studio team photograph", src: artdecorTeamPhoto.url, aspect: "aspect-[600/245]", caption: "The Artdecor Design Studio team." }],
     achievements: [
       { value: 400, suffix: "+", label: "TikTok followers gained within three months.", months: 3 },
       { value: 100, suffix: "+", label: "Leads generated through social media campaigns within two months.", months: 2 },
@@ -109,6 +109,7 @@ export const experiences: ExperienceRecord[] = [
         { kind: "image", orientation: "portrait", label: "Interior design campaign photograph", src: artdecorInteriorPhoto.url, caption: "Completed living-room project photographed for the studio's interior design campaign." },
         { kind: "image", label: "Content Performance Screenshots — Coming Soon" },
         { kind: "image", label: "Merchandise Design — Coming Soon" },
+        { kind: "image", label: "Artdecor team photograph in the uniform I designed", src: artdecorTeamPhoto.url, aspect: "aspect-[600/245]", fullWidth: true, caption: "The company uniform I designed during my time at the studio." },
       ] },
     ],
   },
