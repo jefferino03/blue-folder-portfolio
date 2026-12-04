@@ -287,8 +287,10 @@
 }
 @media (min-width: 1024px) {
   .portfolio-heading { font-size: 200px; }
-  .archive-stage { margin-top: clamp(32px, calc(100svh - 836px), 128px); }
-  .archive-composition { max-width: clamp(480px, calc(100svh - 300px), 560px); --archive-spread: 1; }
+  /* Keep fixed headroom above the folder: the open files and floating objects rise above the
+     stage, so short laptop viewports shrink the folder instead of pulling it into the intro. */
+  .archive-stage { margin-top: clamp(108px, calc(100svh - 836px), 128px); }
+  .archive-composition { max-width: clamp(440px, calc(100svh - 340px), 560px); --archive-spread: 1; }
 }
 @media (max-width: 359px) { .portfolio-heading { font-size: 76px; } .archive-file-label { font-size: 11px; } .archive-composition { width: calc(100% - 40px); --archive-spread: 0.75; } }
 @media (prefers-reduced-motion: reduce) {
