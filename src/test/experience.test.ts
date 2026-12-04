@@ -29,6 +29,20 @@ describe("Artdecor Design Studio record", () => {
   });
 });
 
+describe("Artdecor Design Studio introduction photograph", () => {
+  const introMedia = artdecor.introMedia!;
+
+  it("shows the supplied team photograph with the empty wall cropped off the top", () => {
+    expect(introMedia).toHaveLength(1);
+    const photo = introMedia[0]!;
+
+    expect(photo.kind).toBe("image");
+    expect(photo.src).toBe("/__l5e/assets-v1/18828164-42bc-42ea-bc48-b3048e415887/artdecor-team-photograph.jpg");
+    expect(photo.aspect).toBe("aspect-[600/245]");
+    expect(Boolean(photo.caption)).toBe(true);
+  });
+});
+
 const motul = experiences.find((record) => record.id === "motul")!;
 
 describe("Motul Asia Pacific record", () => {

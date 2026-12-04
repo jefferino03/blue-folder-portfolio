@@ -10,6 +10,7 @@ import hogarthSingtelVideo from "@/assets/hogarth-singtel-campaign-video.mp4.ass
 import hogarthGroupPhoto from "@/assets/hogarth-group-photograph.jpg.asset.json";
 import motulLinkedinPost from "@/assets/motul-aima-linkedin-post.png.asset.json";
 import motulCoachingPost from "@/assets/motul-aima-coaching-mentoring-linkedin-post.png.asset.json";
+import artdecorTeamPhoto from "@/assets/artdecor-team-photograph.jpg.asset.json";
 
 export type ArchiveMedia = {
   label: string;
@@ -96,6 +97,7 @@ export const experiences: ExperienceRecord[] = [
     id: "artdecor", company: "Artdecor Design Studio", tab: "Artdecor", role: "Marketing Executive",
     period: "October 2023–March 2024", color: "bg-experience-kraft",
     overview: "At Artdecor Design Studio, I worked on social media marketing, content creation, and campaign execution, helping strengthen the company's digital presence across platforms including TikTok, Instagram, and Facebook.",
+    introMedia: [{ kind: "image", label: "Artdecor Design Studio team photograph", src: artdecorTeamPhoto.url, aspect: "aspect-[600/245]", caption: "The Artdecor Design Studio team." }],
     achievements: [
       { value: 400, suffix: "+", label: "TikTok followers gained within three months.", months: 3 },
       { value: 100, suffix: "+", label: "Leads generated through social media campaigns within two months.", months: 2 },
