@@ -245,3 +245,8 @@
 ## TikTok book title and cover mark
 - [x] Rename the short-form project from "TikTok Video" to "TikTok" and show the supplied TikTok logo on its book cover.
 - [x] Verify the spine, cover and caption in the preview and the Projects tests.
+
+## Curated six-book Projects collection
+- [x] Remove decorative fillers and bottom project information, keeping only the six project books.
+- [x] Refine scale, physical realism, instructions and responsive arrangement without changing project content or viewers.
+- [x] Verify direct hover, focus, touch, opening/closing and desktop/tablet/mobile layouts.

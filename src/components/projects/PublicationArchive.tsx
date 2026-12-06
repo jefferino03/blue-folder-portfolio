@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import type { ProjectRecord } from "@/lib/projects";
-import { buildShelf, publicationArchive } from "@/lib/publications";
+import { publicationArchive } from "@/lib/publications";
 import { PublicationBook } from "./PublicationBook";
 
 type PublicationArchiveProps = {
@@ -27,6 +25,7 @@ export function PublicationArchive({
 }: PublicationArchiveProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [viewportWidth, setViewportWidth] = useState(0);
+  const [viewportHeight, setViewportHeight] = useState(0);
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
@@ -34,6 +33,7 @@ export function PublicationArchive({
     if (!stage) return;
     const measure = () => {
       setViewportWidth(stage.clientWidth);
+      setViewportHeight(window.innerHeight);
       setCompact(window.matchMedia("(max-width: 767px)").matches);
     };
     measure();
@@ -46,64 +46,38 @@ export function PublicationArchive({
     };
   }, []);
 
-  const gap = compact ? 10 : 12;
-  const preferredScale = compact ? 0.78 : viewportWidth >= 1600 ? 1.08 : 1;
-  // Widen only resting project spines; covers, heights and phone proportions stay unchanged.
-  const projectEntries = useMemo(
-    () => publicationArchive
-      .filter((entry) => entry.type === "project")
-      .map((entry) => ({ ...entry, spineWidth: entry.spineWidth * (compact ? 1 : 1.25) })),
-    [compact],
+  const gap = compact ? 6 : 12;
+  const activeProject = projects[active];
+  const widestCollection = useMemo(
+    () => Math.max(...projects.map((project) => publicationArchive.reduce(
+      (sum, entry) => sum + (entry.projectId === project.id ? entry.coverWidth : entry.spineWidth),
+      0,
+    ))) + gap * (publicationArchive.length - 1),
+    [gap, projects],
   );
-  const projectsResting = projectEntries.reduce((sum, e) => sum + e.spineWidth, 0);
-  const projectsFitScale =
-    viewportWidth > 0
-      ? (viewportWidth - (compact ? 24 : 48) - gap * (projectEntries.length - 1)) / projectsResting
-      : 1;
-  const scale = Math.min(preferredScale, projectsFitScale);
-  const visibleItems = useMemo(() => {
-    if (compact) return projectEntries;
-    // Add fillers until each side reaches past the viewport edge (outermost books may clip).
-    const projectsWidth = projectsResting * scale + gap * (projectEntries.length - 1);
-    const sideNeeded = Math.max(0, (viewportWidth - projectsWidth) / 2) + 60;
-    const averageFiller = 40 * scale + gap;
-    const perSide = Math.max(5, Math.min(60, Math.ceil(sideNeeded / averageFiller)));
-    return buildShelf(perSide).map((entry) =>
-      entry.type === "project" ? { ...entry, spineWidth: entry.spineWidth * 1.25 } : entry,
-    );
-  }, [compact, gap, projectEntries, projectsResting, scale, viewportWidth]);
+  const tallestBook = Math.max(...publicationArchive.map((entry) => entry.height));
+  const preferredScale = compact ? 0.9 : viewportWidth >= 1600 ? 1.08 : 1;
+  const widthFitScale = viewportWidth > 0 ? (viewportWidth - (compact ? 8 : 32)) / widestCollection : 1;
+  const targetHeight = compact ? 390 : Math.min(500, viewportHeight * 0.52 || 500);
+  const heightFitScale = viewportHeight > 0 ? targetHeight / tallestBook : 1;
+  const scale = Math.max(0.35, Math.min(preferredScale, widthFitScale, heightFitScale));
 
   const layout = useMemo(() => {
     let cursor = 0;
-    const entries: LayoutEntry[] = visibleItems.map((entry) => {
-      const width = Math.max(18, Math.round(entry.spineWidth * scale));
+    const entries: LayoutEntry[] = publicationArchive.map((entry) => {
+      const restingWidth = entry.projectId === activeProject?.id ? entry.coverWidth : entry.spineWidth;
+      const width = Math.max(compact ? 24 : 18, Math.round(restingWidth * scale));
       const item = { entry, left: cursor, width };
       cursor += width + gap;
       return item;
     });
     return { entries, totalWidth: Math.max(0, cursor - gap) };
-  }, [gap, scale, visibleItems]);
+  }, [activeProject?.id, compact, gap, scale]);
 
-  const activeProject = projects[active];
-  const activeLayout = layout.entries.find(
-    (item) => item.entry.type === "project" && item.entry.projectId === activeProject?.id,
-  );
-  const projectLayouts = layout.entries.filter((item) => item.entry.type === "project");
-  const groupStart = projectLayouts[0]?.left ?? 0;
-  const lastProject = projectLayouts[projectLayouts.length - 1];
-  const groupEnd = lastProject ? lastProject.left + lastProject.width : layout.totalWidth;
-  let trackOffset = viewportWidth > 0 ? viewportWidth / 2 - (groupStart + groupEnd) / 2 : 0;
-  if (compact && viewportWidth > 0 && activeLayout) {
-    trackOffset = viewportWidth / 2 - (activeLayout.left + activeLayout.width / 2);
-  }
+  const trackOffset = viewportWidth > 0 ? (viewportWidth - layout.totalWidth) / 2 : 0;
   const trackStyle: TrackStyle = {
     width: layout.totalWidth,
     transform: `translate3d(${trackOffset}px, 0, 0)`,
-  };
-
-  const navigate = (direction: -1 | 1) => {
-    if (busy) return;
-    onActiveChange(Math.max(0, Math.min(projects.length - 1, active + direction)));
   };
 
   const reveal = (index: number) => {
@@ -136,10 +110,7 @@ export function PublicationArchive({
       >
         <div className="publication-track" style={trackStyle}>
           {layout.entries.map(({ entry, left, width }) => {
-            const projectIndex =
-              entry.type === "project"
-                ? projects.findIndex((project) => project.id === entry.projectId)
-                : -1;
+            const projectIndex = projects.findIndex((project) => project.id === entry.projectId);
             const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
             const selected = projectIndex === active;
             return (
@@ -154,7 +125,6 @@ export function PublicationArchive({
                 left={left}
                 width={width}
                 scale={scale}
-                centerCover={compact}
                 onReveal={reveal}
                 onActivate={activate}
               />
@@ -162,42 +132,6 @@ export function PublicationArchive({
           })}
         </div>
       </div>
-
-      <div className="publication-navigation">
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          aria-label="Previous publication"
-          disabled={busy || active === 0}
-          onClick={() => navigate(-1)}
-          className="publication-control-button"
-        >
-          <ArrowLeft size={18} />
-        </Button>
-        <div className="publication-status" aria-live="polite">
-          <span className="publication-status-index">
-            {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-          </span>
-          <span className="publication-status-title">{activeProject?.title}</span>
-          <span className="publication-status-category">{activeProject?.category}</span>
-        </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          aria-label="Next publication"
-          disabled={busy || active === projects.length - 1}
-          onClick={() => navigate(1)}
-          className="publication-control-button"
-        >
-          <ArrowRight size={18} />
-        </Button>
-      </div>
-      <p className="publication-hint">
-        <span className="publication-hint-desktop">Hover or focus a spine to reveal · Click to open</span>
-        <span className="publication-hint-touch">Tap a spine to reveal · Tap again to open</span>
-      </p>
     </section>
   );
 }

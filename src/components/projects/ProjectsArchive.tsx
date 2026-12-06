@@ -34,6 +34,7 @@ export function ProjectsArchive() {
         <div className="projects-intro text-center">
           <h1 className="projects-heading font-serif">Projects</h1>
           <p className="mt-3 text-base text-muted-foreground">A collection of things I've made.</p>
+          <p className="projects-instruction">Hover over a book to explore. Click to open.</p>
         </div>
         <PublicationArchive projects={projects} active={active} selectedId={selected?.id} busy={selected !== null} onActiveChange={setActive} onOpen={selectProject} />
       </motion.div>

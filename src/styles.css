@@ -587,18 +587,36 @@
 .projects-intro {
   margin-top: clamp(12px, 2.5svh, 28px);
 }
+.projects-instruction {
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
 .publication-collection {
-  margin-top: clamp(12px, 2svh, 24px);
+  margin-top: clamp(20px, 3.5svh, 40px);
 }
 .publication-stage {
   position: relative;
-  left: 50%;
-  width: 100vw;
-  height: clamp(490px, 57svh, 590px);
-  margin-left: -50vw;
+  width: 100%;
+  height: clamp(420px, 55svh, 570px);
+  margin: 0 auto;
   touch-action: pan-y;
   outline: none;
   -webkit-tap-highlight-color: transparent;
+}
+.publication-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 25px;
+  width: min(88%, 820px);
+  height: 30px;
+  background: radial-gradient(ellipse, var(--publication-cover-shade), transparent 68%);
+  filter: blur(9px);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .publication-stage:focus-visible {
   outline: none;
@@ -613,16 +631,16 @@
 }
 .publication-item {
   position: absolute;
-  bottom: 48px;
-  /* Per-book perspective: every book is viewed head-on, so wall-to-wall edge books stay upright spines. */
-  perspective: 1700px;
+  bottom: 44px;
+  /* Per-book perspective keeps each physical volume upright and naturally lit. */
+  perspective: 1600px;
   perspective-origin: 50% 42%;
   height: var(--book-height);
   transform-style: preserve-3d;
   pointer-events: none;
   transition:
-    left 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    left 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .publication-item::after {
   content: "";
@@ -652,7 +670,7 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  transform: rotateZ(var(--book-lean)) translateX(var(--book-shift)) translateY(var(--book-lift)) rotateY(var(--book-turn)) translateZ(var(--book-pull)) scale(var(--book-scale));
+  transform: rotateZ(var(--book-lean)) translateY(var(--book-lift)) rotateY(var(--book-turn)) translateZ(var(--book-pull)) scale(var(--book-scale));
   transform-origin: left bottom;
   transform-style: preserve-3d;
   pointer-events: none;
@@ -679,7 +697,7 @@
 }
 .publication-cover-target {
   z-index: 20;
-  left: var(--book-shift);
+  left: 0;
   width: var(--book-cover-width);
   height: var(--book-height);
   transform: translateY(var(--book-lift));
@@ -710,13 +728,19 @@
   overflow: hidden;
   border: 1px solid var(--publication-cover-edge);
   background-color: var(--pub-bg);
-  background-image: linear-gradient(
-    105deg,
-    var(--publication-cover-light),
-    transparent 24%,
-    transparent 76%,
-    var(--publication-cover-shade)
-  );
+  background-image:
+    linear-gradient(
+      105deg,
+      var(--publication-cover-light),
+      transparent 24%,
+      transparent 76%,
+      var(--publication-cover-shade)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 3px,
+      oklch(0.3 0.02 60 / 0.025) 3px 4px
+    );
   color: var(--pub-ink);
   backface-visibility: hidden;
 }
@@ -746,9 +770,13 @@
   justify-content: space-between;
   gap: 8px;
   padding: 12px 4px;
+  border-radius: 2px 0 0 2px;
   transform: rotateY(-90deg);
   transform-origin: left center;
-  box-shadow: var(--shadow-publication);
+  box-shadow:
+    inset 1px 0 var(--publication-cover-light),
+    inset -2px 0 var(--publication-cover-shade),
+    var(--shadow-publication);
   transition: opacity 180ms ease 160ms;
 }
 .publication-item.is-selected .publication-spine {
@@ -1015,64 +1043,6 @@
   outline: 2px solid var(--ring);
   outline-offset: 5px;
 }
-.publication-navigation {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  margin-top: -14px;
-}
-.publication-control-button {
-  display: none;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border-radius: 50%;
-  background: var(--paper);
-}
-.publication-status {
-  display: grid;
-  min-width: 180px;
-  justify-items: center;
-  gap: 2px;
-  text-align: center;
-}
-.publication-status-index {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--muted-foreground);
-}
-.publication-status-title {
-  max-width: min(72vw, 360px);
-  overflow: hidden;
-  font-family: var(--font-serif);
-  font-size: 22px;
-  line-height: 1.15;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.publication-status-category {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--muted-foreground);
-  text-transform: uppercase;
-}
-.publication-hint {
-  margin-top: 12px;
-  color: var(--muted-foreground);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-align: center;
-  text-transform: uppercase;
-}
-.publication-hint-touch {
-  display: none;
-}
 .project-window {
   max-width: 1120px;
 }
@@ -1142,61 +1112,39 @@
 
 @media (max-width: 1023px) {
   .publication-stage {
-    height: clamp(480px, 54svh, 570px);
+    height: clamp(410px, 53svh, 540px);
   }
 }
 @media (max-width: 767px) {
+  .projects-instruction {
+    max-width: 280px;
+    margin-inline: auto;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .publication-collection {
+    margin-top: 18px;
+  }
   .publication-stage {
-    height: 432px;
+    height: 390px;
+  }
+  .publication-stage::before {
+    bottom: 20px;
+    width: 96%;
   }
   .publication-item {
-    bottom: 42px;
-  }
-  .publication-item.is-decorative {
-    display: none;
+    bottom: 36px;
   }
   .publication-item.is-project .publication-spine-title {
-    font-size: 10px;
+    font-size: 9px;
   }
   .publication-item.is-project .publication-spine-number {
     font-size: 7px;
-  }
-  .publication-navigation {
-    gap: 14px;
-    margin-top: -4px;
-  }
-  .publication-control-button {
-    display: inline-flex;
-  }
-  .publication-status {
-    min-width: 0;
-    flex: 1;
-  }
-  .publication-status-title {
-    max-width: min(54vw, 230px);
-    font-size: 20px;
-  }
-  .publication-hint-desktop {
-    display: none;
-  }
-  .publication-hint-touch {
-    display: inline;
   }
 }
 @media (max-width: 639px) {
   .project-lightbox {
     inset: 2svh 2vw;
-  }
-}
-@media (hover: none) {
-  .publication-control-button {
-    display: inline-flex;
-  }
-  .publication-hint-desktop {
-    display: none;
-  }
-  .publication-hint-touch {
-    display: inline;
   }
 }
 @media (prefers-reduced-motion: reduce) {
