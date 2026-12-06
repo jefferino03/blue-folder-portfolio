@@ -13,6 +13,7 @@ type PublicationBookProps = {
   width: number;
   scale: number;
   onReveal: (index: number) => void;
+  onHoverReveal: (index: number) => void;
   onActivate: (project: ProjectRecord, index: number, element: HTMLButtonElement) => void;
 };
 
@@ -29,6 +30,7 @@ export function PublicationBook({
   width,
   scale,
   onReveal,
+  onHoverReveal,
   onActivate,
 }: PublicationBookProps) {
   const pointerSelection = useRef<{ pointerType: string; wasSelected: boolean } | null>(null);
@@ -75,6 +77,7 @@ export function PublicationBook({
         <span className="publication-spine-mark">JA</span>
       </span>
       <span className="publication-pages" aria-hidden="true" />
+      <span className="publication-fore-edge" aria-hidden="true" />
     </>
   );
 
@@ -116,7 +119,10 @@ export function PublicationBook({
         aria-current={selected ? "true" : undefined}
         disabled={busy}
         onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") onReveal(projectIndex);
+          if (event.pointerType === "mouse") onHoverReveal(projectIndex);
+        }}
+        onPointerMove={(event) => {
+          if (event.pointerType === "mouse" && !selected) onHoverReveal(projectIndex);
         }}
         onFocus={() => onReveal(projectIndex)}
         onPointerDown={(event) => recordPointer(event.pointerType)}

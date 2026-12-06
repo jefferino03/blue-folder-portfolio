@@ -8,6 +8,8 @@ type PublicationArchiveProps = {
   active: number;
   selectedId: string | undefined;
   busy: boolean;
+  /** While true (entrance sequence) hover, focus and taps cannot change the featured book. */
+  locked?: boolean;
   onActiveChange: (index: number) => void;
   onOpen: (project: ProjectRecord, index: number, element: HTMLButtonElement) => void;
 };
@@ -20,9 +22,25 @@ export function PublicationArchive({
   active,
   selectedId,
   busy,
+  locked = false,
   onActiveChange,
   onOpen,
 }: PublicationArchiveProps) {
+  const hoverArmed = useRef(!locked);
+
+  // After the entrance, a stationary cursor must move before hover can pick a book.
+  useEffect(() => {
+    if (locked) {
+      hoverArmed.current = false;
+      return;
+    }
+    if (hoverArmed.current) return;
+    const arm = () => {
+      hoverArmed.current = true;
+    };
+    window.addEventListener("pointermove", arm, { once: true });
+    return () => window.removeEventListener("pointermove", arm);
+  }, [locked]);
   const stageRef = useRef<HTMLDivElement>(null);
   const [viewportWidth, setViewportWidth] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -81,11 +99,15 @@ export function PublicationArchive({
   };
 
   const reveal = (index: number) => {
-    if (!busy && index !== active) onActiveChange(index);
+    if (!busy && !locked && index !== active) onActiveChange(index);
+  };
+
+  const hoverReveal = (index: number) => {
+    if (hoverArmed.current) reveal(index);
   };
 
   const activate = (project: ProjectRecord, index: number, element: HTMLButtonElement) => {
-    if (busy) return;
+    if (busy || locked) return;
     if (index !== active) {
       onActiveChange(index);
       return;
@@ -101,7 +123,7 @@ export function PublicationArchive({
       </p>
       <div
         ref={stageRef}
-        className={`publication-stage ${busy ? "is-busy" : ""}`}
+        className={`publication-stage ${busy ? "is-busy" : ""} ${locked ? "is-entering" : ""}`}
         role="region"
         aria-roledescription="bookshelf"
         aria-label={`Project publications. Revealed: ${activeProject?.title ?? "None"}.`}
@@ -126,6 +148,7 @@ export function PublicationArchive({
                 width={width}
                 scale={scale}
                 onReveal={reveal}
+                onHoverReveal={hoverReveal}
                 onActivate={activate}
               />
             );
