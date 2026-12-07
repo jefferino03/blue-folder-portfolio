@@ -12,6 +12,7 @@ type PublicationBookProps = {
   left: number;
   width: number;
   scale: number;
+  compact: boolean;
   onReveal: (index: number) => void;
   onHoverReveal: (index: number) => void;
   onActivate: (project: ProjectRecord, index: number, element: HTMLButtonElement) => void;
@@ -29,6 +30,7 @@ export function PublicationBook({
   left,
   width,
   scale,
+  compact,
   onReveal,
   onHoverReveal,
   onActivate,
@@ -40,13 +42,15 @@ export function PublicationBook({
   const title = project?.title ?? "Project";
   const category = project?.category ?? "Creative project";
   const number = String(projectIndex + 1).padStart(2, "0");
+  // Phones retain a quieter version of each angle so the visible cover slivers stay readable.
+  const restingTurn = compact ? 90 + (entry.restingTurn - 90) / 4 : entry.restingTurn;
   const style: PublicationStyle = {
     left,
     width,
     "--book-height": `${height}px`,
     "--book-cover-width": `${coverWidth}px`,
     "--book-spine-width": `${spineWidth}px`,
-    "--book-turn": selected ? "0deg" : "90deg",
+    "--book-turn": selected ? "0deg" : `${restingTurn}deg`,
     "--book-lean": `${selected ? 0 : entry.lean}deg`,
     "--book-lift": selected ? "-4px" : "0px",
     "--book-pull": selected ? "18px" : "0px",

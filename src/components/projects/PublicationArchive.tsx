@@ -147,6 +147,7 @@ export function PublicationArchive({
                 left={left}
                 width={width}
                 scale={scale}
+                compact={compact}
                 onReveal={reveal}
                 onHoverReveal={hoverReveal}
                 onActivate={activate}

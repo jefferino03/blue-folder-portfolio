@@ -83,4 +83,22 @@ describe("Projects direct bookshelf interaction", () => {
       container.querySelectorAll('[data-publication-id="project-photography"] img.publication-cover-logo'),
     ).toHaveLength(0);
   });
+
+  it("turns the selected cover forward and returns the previous book to its own resting angle", () => {
+    const { container } = render(<BookshelfHarness />);
+    const turn = (id: string) => {
+      const book = container.querySelector(`[data-publication-id="${id}"]`);
+      expect(book).not.toBeNull();
+      return (book as HTMLElement).style.getPropertyValue("--book-turn");
+    };
+    expect(turn("project-short-film")).toBe("0deg");
+    expect(turn("project-tiktok")).toBe("85deg");
+
+    const tiktok = screen.getByRole("button", { name: "Reveal TikTok publication" });
+    const hover = createEvent.pointerOver(tiktok);
+    Object.defineProperty(hover, "pointerType", { value: "mouse" });
+    fireEvent(tiktok, hover);
+    expect(turn("project-short-film")).toBe("82deg");
+    expect(turn("project-tiktok")).toBe("0deg");
+  });
 });

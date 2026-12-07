@@ -23,4 +23,15 @@ describe("Projects publication archive", () => {
     }
     expect(new Set(publicationArchive.map((entry) => entry.height)).size).toBe(6);
   });
+
+  it("gives every closed book a distinct subtle three-quarter resting angle", () => {
+    const offsets = publicationArchive.map((entry) => entry.restingTurn - 90);
+    expect(new Set(offsets).size).toBe(6);
+    for (const offset of offsets) {
+      expect(Math.abs(offset)).toBeGreaterThanOrEqual(5);
+      expect(Math.abs(offset)).toBeLessThanOrEqual(12);
+    }
+    expect(offsets.some((offset) => offset < 0)).toBe(true);
+    expect(offsets.some((offset) => offset > 0)).toBe(true);
+  });
 });

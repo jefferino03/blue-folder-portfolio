@@ -250,3 +250,8 @@
 - [x] Remove decorative fillers and bottom project information, keeping only the six project books.
 - [x] Refine scale, physical realism, instructions and responsive arrangement without changing project content or viewers.
 - [x] Verify direct hover, focus, touch, opening/closing and desktop/tablet/mobile layouts.
+
+## Projects three-quarter book perspective
+- [x] Give each closed book a subtle, distinct resting angle while preserving its dimensions and position.
+- [x] Keep the cover, spine and page block connected through the existing entrance and hover transitions.
+- [x] Verify desktop, tablet, mobile, keyboard, touch, reduced motion and unchanged project viewers.

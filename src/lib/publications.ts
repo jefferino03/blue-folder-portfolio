@@ -6,6 +6,8 @@ type PublicationDimensions = {
   spineWidth: number;
   coverWidth: number;
   lean: number;
+  /** Closed resting rotation: 90° is spine-on, with a subtle cover sliver either side. */
+  restingTurn: number;
   publicationType: string;
 };
 
@@ -27,6 +29,7 @@ export const publicationArchive: PublicationEntry[] = [
     spineWidth: 52,
     coverWidth: 250,
     lean: -1,
+    restingTurn: 82,
     publicationType: "Cinematic hardcover",
     theme: "film",
   },
@@ -38,6 +41,7 @@ export const publicationArchive: PublicationEntry[] = [
     spineWidth: 48,
     coverWidth: 225,
     lean: 1,
+    restingTurn: 85,
     publicationType: "Contemporary magazine",
     theme: "shortform",
   },
@@ -49,6 +53,7 @@ export const publicationArchive: PublicationEntry[] = [
     spineWidth: 42,
     coverWidth: 205,
     lean: -1,
+    restingTurn: 79,
     publicationType: "Handmade booklet",
     theme: "zine",
   },
@@ -60,6 +65,7 @@ export const publicationArchive: PublicationEntry[] = [
     spineWidth: 56,
     coverWidth: 250,
     lean: 0,
+    restingTurn: 96,
     publicationType: "Mixed media collection",
     theme: "design",
   },
@@ -71,6 +77,7 @@ export const publicationArchive: PublicationEntry[] = [
     spineWidth: 62,
     coverWidth: 275,
     lean: 0,
+    restingTurn: 83,
     publicationType: "Photography book",
     theme: "photography",
   },
@@ -82,6 +89,7 @@ export const publicationArchive: PublicationEntry[] = [
     spineWidth: 54,
     coverWidth: 250,
     lean: 1,
+    restingTurn: 95,
     publicationType: "Fashion lookbook",
     theme: "fashion",
   },
