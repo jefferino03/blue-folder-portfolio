@@ -1320,13 +1320,13 @@
 }
 .about-desk-film {
   position: absolute;
-  top: 100px;
-  right: -67px;
+  top: 96px;
+  right: clamp(-104px, -6vw, -72px);
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  width: 57px;
-  padding: 14px 10px;
+  gap: 13px;
+  width: clamp(70px, 5.8vw, 83px);
+  padding: 20px 14px;
   background: var(--desk-film);
   box-shadow: var(--shadow-desk-object);
   transform: rotate(9deg);
@@ -1342,16 +1342,16 @@
 .about-desk-film::before { left: 3px; }
 .about-desk-film::after { right: 3px; }
 .about-desk-film span {
-  height: 46px;
+  height: 66px;
   border: 1px solid var(--desk-ink);
   background: linear-gradient(130deg, var(--desk-negative), var(--desk-film));
 }
 .about-desk-ruler {
   position: absolute;
   top: 740px;
-  left: -70px;
-  width: 32px;
-  height: 280px;
+  left: clamp(-92px, -5.6vw, -74px);
+  width: 43px;
+  height: 376px;
   border: 1px solid var(--card-crease);
   border-radius: 2px;
   background:
@@ -1387,18 +1387,18 @@
     drop-shadow(5px 9px 7px var(--desk-object-shadow));
 }
 .about-desk-photo--crumpled-paper {
-  top: 310px;
-  left: -58px;
-  width: 112px;
+  top: 300px;
+  left: clamp(-126px, -8vw, -88px);
+  width: clamp(140px, 11vw, 158px);
   transform: rotate(-9deg);
   filter:
     drop-shadow(2px 4px 2px var(--desk-object-contact))
     drop-shadow(6px 10px 8px var(--desk-object-shadow));
 }
 .about-desk-photo--earphones {
-  right: -70px;
-  bottom: 110px;
-  width: 145px;
+  right: clamp(-128px, -8vw, -92px);
+  bottom: 100px;
+  width: clamp(180px, 14.5vw, 206px);
   transform: rotate(11deg);
 }
 .about-paperclip {
@@ -1435,8 +1435,8 @@
 
 @media (max-width: 1199px) {
   .about-desk-film, .about-desk-ruler { display: none; }
-  .about-desk-photo--crumpled-paper { top: 240px; left: -34px; width: 86px; }
-  .about-desk-photo--earphones { right: -36px; bottom: 100px; width: 112px; }
+  .about-desk-photo--crumpled-paper { top: 230px; left: -46px; width: 116px; }
+  .about-desk-photo--earphones { right: -52px; bottom: 96px; width: 152px; }
   .about-kraft-folder { inset-inline: -16px; transform: rotate(-0.5deg); }
 }
 @media (max-width: 639px) {
