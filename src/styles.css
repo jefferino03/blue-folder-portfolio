@@ -1403,14 +1403,14 @@
   transform: rotate(11deg);
 }
 .about-desk-photo--keyboard {
-  bottom: -200px;
-  left: clamp(-170px, -11vw, -120px);
-  width: clamp(330px, 31vw, 430px);
+  bottom: -310px;
+  left: clamp(-340px, -22vw, -240px);
+  width: clamp(561px, 52.7vw, 731px);
   transform: rotate(10deg);
   transform-origin: center;
   filter:
-    drop-shadow(2px 4px 2px var(--desk-object-contact))
-    drop-shadow(9px 14px 12px var(--desk-object-shadow));
+    drop-shadow(3px 6px 3px var(--desk-object-contact))
+    drop-shadow(15px 24px 20px var(--desk-object-shadow));
 }
 .about-paperclip {
   position: absolute;
@@ -1449,7 +1449,14 @@
   .about-desk-film, .about-desk-ruler { display: none; }
   .about-desk-photo--crumpled-paper { top: 230px; left: -46px; width: 116px; }
   .about-desk-photo--earphones { right: -52px; bottom: 96px; width: 152px; }
-  .about-desk-photo--keyboard { bottom: -165px; left: -78px; width: 300px; }
+  .about-desk-photo--keyboard {
+    bottom: -205px;
+    left: -130px;
+    width: clamp(340px, 40vw, 470px);
+    filter:
+      drop-shadow(2px 4px 2px var(--desk-object-contact))
+      drop-shadow(10px 16px 14px var(--desk-object-shadow));
+  }
   .about-kraft-folder { inset-inline: -16px; transform: rotate(-0.5deg); }
 }
 @media (max-width: 639px) {
