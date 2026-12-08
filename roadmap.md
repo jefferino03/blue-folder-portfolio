@@ -255,3 +255,8 @@
 - [x] Give each closed book a subtle, distinct resting angle while preserving its dimensions and position.
 - [x] Keep the cover, spine and page block connected through the existing entrance and hover transitions.
 - [x] Verify desktop, tablet, mobile, keyboard, touch, reduced motion and unchanged project viewers.
+
+## About Me personal keyboard and ruler layering
+- [x] Add the supplied keyboard as a clean transparent cutout with realistic contact shadows at the lower-left desk edge.
+- [x] Tuck the ruler behind the kraft folder without changing its appearance or the existing desk objects.
+- [x] Verify desktop, tablet and phone layouts, decorative accessibility and no content overlap.

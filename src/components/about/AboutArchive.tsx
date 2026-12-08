@@ -118,13 +118,13 @@ export function AboutArchive() {
           transition={{ duration: reduce ? 0 : 0.48, delay: reduce ? 0 : 0.06 }}
           className="about-dossier-wrap"
         >
+          <div className="about-desk-ruler" aria-hidden="true" />
           <div className="about-kraft-folder paper-texture" aria-hidden="true">
             <div className="about-kraft-tab paper-texture" />
             <div className="about-kraft-fold" />
           </div>
           <div className="about-desk-objects" aria-hidden="true">
             <div className="about-desk-film"><span /><span /><span /></div>
-            <div className="about-desk-ruler" />
             <div className="about-desk-tape" />
           </div>
           <div className="about-desk-photographs" aria-hidden="true">

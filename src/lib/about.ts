@@ -1,6 +1,7 @@
 import aboutProfilePhoto from "@/assets/about-profile-photo.jpg.asset.json";
 import aboutEarphones from "@/assets/about-earphones.png.asset.json";
 import aboutCrumpledPaper from "@/assets/about-crumpled-paper.png.asset.json";
+import aboutMechanicalKeyboard from "@/assets/about-mechanical-keyboard.png.asset.json";
 
 export const aboutDeskObjects = [
   {
@@ -12,6 +13,11 @@ export const aboutDeskObjects = [
     id: "earphones",
     label: "Wired earphones photograph",
     src: aboutEarphones.url,
+  },
+  {
+    id: "keyboard",
+    label: "White and grey mechanical keyboard with yellow spacebar photograph",
+    src: aboutMechanicalKeyboard.url,
   },
 ] as const;
 

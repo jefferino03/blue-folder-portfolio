@@ -25,10 +25,11 @@ describe("About Me interests", () => {
 });
 
 describe("About Me desk photographs", () => {
-  it("uses transparent cutouts of the two supplied objects", () => {
-    expect(aboutDeskObjects.map((object) => object.id)).toEqual(["crumpled-paper", "earphones"]);
+  it("uses transparent cutouts of the supplied objects, including the mechanical keyboard", () => {
+    expect(aboutDeskObjects.map((object) => object.id)).toEqual(["crumpled-paper", "earphones", "keyboard"]);
     expect(aboutDeskObjects[0]?.src).toBe("/__l5e/assets-v1/cf8fff79-2b37-44ed-b8c6-b821c4258d2f/about-crumpled-paper.png");
     expect(aboutDeskObjects[1]?.src).toBe("/__l5e/assets-v1/643cc0cc-939f-456b-b876-2cbd3e56fde5/about-earphones.png");
+    expect(aboutDeskObjects[2]?.src).toBe("/__l5e/assets-v1/0a547cc7-7a67-46aa-934e-120bb187241d/about-mechanical-keyboard.png");
   });
 });
 
