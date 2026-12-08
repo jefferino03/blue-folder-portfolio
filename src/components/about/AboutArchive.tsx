@@ -13,6 +13,7 @@ import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { ToolkitIcon } from "@/components/about/ToolkitIcon";
 import {
   aboutDeskObjects,
+  aboutDeskMacbook,
   aboutInterests,
   aboutProfile,
   aboutToolkit,
@@ -119,6 +120,13 @@ export function AboutArchive() {
           className="about-dossier-wrap"
         >
           <div className="about-desk-ruler" aria-hidden="true" />
+          <img
+            className="about-desk-photo about-desk-photo--macbook"
+            src={aboutDeskMacbook.src}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
           <div className="about-kraft-folder paper-texture" aria-hidden="true">
             <div className="about-kraft-tab paper-texture" />
             <div className="about-kraft-fold" />

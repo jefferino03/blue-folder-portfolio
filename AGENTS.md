@@ -55,3 +55,4 @@ use the editor.
 - Homepage archive stage keeps a fixed minimum headroom on desktop and shrinks the folder by viewport height instead; open files and floating objects rise above the stage and otherwise hit the intro on short laptop screens.
 - Projects entrance lives in ProjectsArchive (closed spines, then School Projects turns forward); PublicationArchive's `locked` prop blocks selection meanwhile and hover re-arms only after a fresh pointermove, so a resting cursor never hijacks the intro.
 - Book cover, spine, top page block and fore-edge stay always rendered as one preserve-3d volume (no opacity swaps), so rotation reveals thickness without gaps.
+- Render the About Me laptop cutout as a separate decorative sibling beneath the kraft folder, not inside the foreground photograph layer; this keeps the folder overlap natural without changing other desk objects.

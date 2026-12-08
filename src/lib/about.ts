@@ -2,6 +2,13 @@ import aboutProfilePhoto from "@/assets/about-profile-photo.jpg.asset.json";
 import aboutEarphones from "@/assets/about-earphones.png.asset.json";
 import aboutCrumpledPaper from "@/assets/about-crumpled-paper.png.asset.json";
 import aboutMechanicalKeyboard from "@/assets/about-mechanical-keyboard.png.asset.json";
+import aboutClosedMacbook from "@/assets/about-closed-macbook.png.asset.json";
+
+export const aboutDeskMacbook = {
+  id: "macbook",
+  label: "Original closed silver MacBook cutout",
+  src: aboutClosedMacbook.url,
+} as const;
 
 export const aboutDeskObjects = [
   {

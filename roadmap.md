@@ -260,3 +260,8 @@
 - [x] Add the supplied keyboard as a clean transparent cutout with realistic contact shadows at the lower-left desk edge.
 - [x] Tuck the ruler behind the kraft folder without changing its appearance or the existing desk objects.
 - [x] Verify desktop, tablet and phone layouts, decorative accessibility and no content overlap.
+
+## About Me closed MacBook
+- [x] Create an original transparent silver laptop asset, without using the watermarked reference.
+- [x] Place it beside the toolkit, beneath the kraft folder, preserving all existing objects and content.
+- [x] Verify desktop/tablet placement, mobile hiding, and the About Me tests.
