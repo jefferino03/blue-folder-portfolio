@@ -265,3 +265,8 @@
 - [x] Create an original transparent silver laptop asset, without using the watermarked reference.
 - [x] Place it beside the toolkit, beneath the kraft folder, preserving all existing objects and content.
 - [x] Verify desktop/tablet placement, mobile hiding, and the About Me tests.
+
+## Oversized toolkit MacBook
+- [x] Enlarge the existing silver MacBook and crop 55–65% beyond the right viewport edge on large desktops, with tighter laptop/tablet cropping to keep content clear.
+- [x] Anchor it beside the Creative Toolkit with minimal dossier overlap and preserve all other desk objects.
+- [x] Verify 1920×1080, 1440×900 and 1366×768 at 100% zoom, plus tablet/mobile and no horizontal scrolling.

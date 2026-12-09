@@ -1412,15 +1412,18 @@
     drop-shadow(3px 6px 3px var(--desk-object-contact))
     drop-shadow(15px 24px 20px var(--desk-object-shadow));
 }
+.about-toolkit { position: relative; }
 .about-desk-photo--macbook {
-  z-index: -2;
-  bottom: -145px;
-  right: -70px;
-  width: clamp(300px, 27vw, 380px);
-  transform: rotate(12deg);
+  z-index: 2;
+  top: 56px;
+  left: calc(50vw + 504px);
+  width: clamp(720px, 60vw, 950px);
+  max-width: none;
+  transform: translateX(-40%) rotate(10deg);
+  transform-origin: center;
   filter:
-    drop-shadow(2px 3px 2px var(--desk-object-contact))
-    drop-shadow(6px 10px 9px var(--desk-object-shadow));
+    drop-shadow(5px 8px 4px var(--desk-object-contact))
+    drop-shadow(16px 24px 20px var(--desk-object-shadow));
 }
 .about-paperclip {
   position: absolute;
@@ -1454,9 +1457,17 @@
   transform: translateY(-4px) rotate(-0.5deg);
 }
 
+@media (min-width: 1200px) and (max-width: 1799px) {
+  .about-desk-photo--macbook { transform: translateX(-22%) rotate(10deg); }
+}
 @media (max-width: 1199px) {
   .about-dossier-wrap { margin-bottom: 220px; }
-  .about-desk-photo--macbook { width: 260px; right: -24px; bottom: -140px; }
+  .about-desk-photo--macbook {
+    top: 88px;
+    left: calc(100vw - 88px);
+    width: clamp(420px, 55vw, 520px);
+    transform: translateX(-20%) rotate(10deg);
+  }
   .about-desk-film, .about-desk-ruler { display: none; }
   .about-desk-photo--crumpled-paper { top: 230px; left: -46px; width: 116px; }
   .about-desk-photo--earphones { right: -52px; bottom: 96px; width: 152px; }
@@ -1469,6 +1480,9 @@
       drop-shadow(10px 16px 14px var(--desk-object-shadow));
   }
   .about-kraft-folder { inset-inline: -16px; transform: rotate(-0.5deg); }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .about-desk-photo--macbook { left: calc(96vw - 88px); }
 }
 @media (max-width: 639px) {
   .about-page { padding-inline: 16px; }

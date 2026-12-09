@@ -120,13 +120,6 @@ export function AboutArchive() {
           className="about-dossier-wrap"
         >
           <div className="about-desk-ruler" aria-hidden="true" />
-          <img
-            className="about-desk-photo about-desk-photo--macbook"
-            src={aboutDeskMacbook.src}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-          />
           <div className="about-kraft-folder paper-texture" aria-hidden="true">
             <div className="about-kraft-tab paper-texture" />
             <div className="about-kraft-fold" />
@@ -223,7 +216,14 @@ export function AboutArchive() {
             </Reveal>
 
             <Reveal delay={0.34} reduce={reduce}>
-              <section className="border-t border-border py-12 sm:py-14" aria-labelledby="creative-toolkit">
+              <section className="about-toolkit border-t border-border py-12 sm:py-14" aria-labelledby="creative-toolkit">
+                <img
+                  className="about-desk-photo about-desk-photo--macbook"
+                  src={aboutDeskMacbook.src}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                />
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">03 / My creative toolkit</p>
