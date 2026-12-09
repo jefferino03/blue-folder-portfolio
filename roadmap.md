@@ -270,3 +270,8 @@
 - [x] Enlarge the existing silver MacBook and crop 55–65% beyond the right viewport edge on large desktops, with tighter laptop/tablet cropping to keep content clear.
 - [x] Anchor it beside the Creative Toolkit with minimal dossier overlap and preserve all other desk objects.
 - [x] Verify 1920×1080, 1440×900 and 1366×768 at 100% zoom, plus tablet/mobile and no horizontal scrolling.
+
+## Fujifilm camera
+- [x] Isolate the supplied silver-and-black camera, remove the white background and Red Dot artwork, and preserve its details and strap openings.
+- [x] Anchor the decorative camera to the interests section, angled counterclockwise beneath the kraft folder with contact and lens shadows.
+- [x] Verify full-screen desktop sizes, tablet scaling, phone hiding and the absence of horizontal scrolling.

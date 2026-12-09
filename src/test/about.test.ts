@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aboutDeskObjects, aboutInterests, aboutProfile } from "@/lib/about";
+import { aboutDeskCamera, aboutDeskObjects, aboutInterests, aboutProfile } from "@/lib/about";
 
 describe("About Me interests", () => {
   it("adds Fashion & Styling as the fifth interest without replacing the existing four", () => {
@@ -25,6 +25,14 @@ describe("About Me interests", () => {
 });
 
 describe("About Me desk photographs", () => {
+  it("adds the supplied Fujifilm camera without replacing the existing desk objects", () => {
+    expect(aboutDeskCamera).toEqual({
+      id: "fujifilm-camera",
+      label: "Original silver and black Fujifilm camera cutout",
+      src: "/__l5e/assets-v1/08ccb35c-82b9-4ffc-83ff-a26fc6e4f96f/about-fujifilm-camera-clean.png",
+    });
+  });
+
   it("uses transparent cutouts of the supplied objects, including the mechanical keyboard", () => {
     expect(aboutDeskObjects.map((object) => object.id)).toEqual(["crumpled-paper", "earphones", "keyboard"]);
     expect(aboutDeskObjects[0]?.src).toBe("/__l5e/assets-v1/cf8fff79-2b37-44ed-b8c6-b821c4258d2f/about-crumpled-paper.png");

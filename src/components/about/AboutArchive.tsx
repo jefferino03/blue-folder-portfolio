@@ -12,6 +12,7 @@ import {
 import { ArchiveHeader } from "@/components/ArchiveHeader";
 import { ToolkitIcon } from "@/components/about/ToolkitIcon";
 import {
+  aboutDeskCamera,
   aboutDeskObjects,
   aboutDeskMacbook,
   aboutInterests,
@@ -201,7 +202,10 @@ export function AboutArchive() {
             </Reveal>
 
             <Reveal delay={0.3} reduce={reduce}>
-              <section className="border-t border-border py-12 sm:py-14" aria-labelledby="beyond-resume">
+              <section className="about-interests border-t border-border py-12 sm:py-14" aria-labelledby="beyond-resume">
+                <div className="about-desk-camera" aria-hidden="true">
+                  <img src={aboutDeskCamera.src} alt="" draggable={false} />
+                </div>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">02 / Beyond the résumé</p>

@@ -3,6 +3,13 @@ import aboutEarphones from "@/assets/about-earphones.png.asset.json";
 import aboutCrumpledPaper from "@/assets/about-crumpled-paper.png.asset.json";
 import aboutMechanicalKeyboard from "@/assets/about-mechanical-keyboard.png.asset.json";
 import aboutClosedMacbook from "@/assets/about-closed-macbook.png.asset.json";
+import aboutFujifilmCamera from "@/assets/about-fujifilm-camera-clean.png.asset.json";
+
+export const aboutDeskCamera = {
+  id: "fujifilm-camera",
+  label: "Original silver and black Fujifilm camera cutout",
+  src: aboutFujifilmCamera.url,
+} as const;
 
 export const aboutDeskMacbook = {
   id: "macbook",
