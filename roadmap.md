@@ -275,3 +275,7 @@
 - [x] Isolate the supplied silver-and-black camera, remove the white background and Red Dot artwork, and preserve its details and strap openings.
 - [x] Anchor the decorative camera to the interests section, angled counterclockwise beneath the kraft folder with contact and lens shadows.
 - [x] Verify full-screen desktop sizes, tablet scaling, phone hiding and the absence of horizontal scrolling.
+
+## Camera size and placement refinement
+- [x] Increase desktop camera size by 22.5%, move it right and place it above the kraft folder but beneath the dossier.
+- [x] Verify camera visibility and unobstructed content at the four requested desktop sizes, tablet and phone.

@@ -1415,10 +1415,10 @@
 .about-interests { position: relative; }
 .about-desk-camera {
   position: absolute;
-  z-index: -2;
+  z-index: -1;
   top: 50%;
-  right: calc(100% + 46px);
-  width: clamp(280px, 23vw, 350px);
+  left: calc(50% - 50vw - 55px);
+  width: clamp(343px, 28.175vw, 428.75px);
   transform: translateY(-50%) rotate(-13deg);
   transform-origin: center;
   pointer-events: none;
@@ -1434,19 +1434,16 @@
   height: 44%;
   border-radius: 50%;
   background: radial-gradient(ellipse, var(--desk-object-contact), transparent 72%);
-  filter: blur(8px);
-  transform: translate(5px, 8px);
+  filter: blur(10px);
+  transform: translate(6px, 10px);
 }
 .about-desk-camera img {
   display: block;
   width: 100%;
   height: auto;
   filter:
-    drop-shadow(2px 4px 1px var(--desk-object-contact))
-    drop-shadow(6px 11px 8px var(--desk-object-shadow));
-}
-@media (min-width: 1600px) {
-  .about-desk-camera { right: calc(100% + 180px); }
+    drop-shadow(2.5px 5px 1.25px var(--desk-object-contact))
+    drop-shadow(7.5px 13.5px 10px var(--desk-object-shadow));
 }
 .about-toolkit { position: relative; }
 .about-desk-photo--macbook {
@@ -1508,7 +1505,7 @@
   .about-desk-photo--crumpled-paper { top: 230px; left: -46px; width: 116px; }
   .about-desk-photo--earphones { right: -52px; bottom: 96px; width: 152px; }
   .about-desk-camera {
-    right: calc(100% + 30px);
+    left: calc(50% - 50vw - 24px);
     width: clamp(220px, 26vw, 280px);
   }
   .about-desk-photo--keyboard {
