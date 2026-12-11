@@ -279,3 +279,7 @@
 ## Camera size and placement refinement
 - [x] Increase desktop camera size by 22.5%, move it right and place it above the kraft folder but beneath the dossier.
 - [x] Verify camera visibility and unobstructed content at the four requested desktop sizes, tablet and phone.
+
+## School Projects write-ups
+- [x] Replace the FSC documentary placeholder with its real title, single-paragraph synopsis and no contributions list.
+- [x] Replace the Digital Storytelling placeholder with "Dare to Dream — Short Documentary" and its two-paragraph synopsis.
