@@ -86,6 +86,17 @@ describe("Project archive data", () => {
     expect(school?.collection?.map((entry) => entry.id)).toEqual(["school-documentary", "school-digital-storytelling"]);
     expect(school?.media.some((media) => media.id.startsWith("school-research"))).toBe(false);
   });
+  it("shows the supplied title and two-paragraph synopsis for the Dare to Dream documentary", () => {
+    const storytelling = projects
+      .find((project) => project.id === "school-projects")
+      ?.collection?.find((entry) => entry.id === "school-digital-storytelling");
+    expect(storytelling?.title).toBe("Dare to Dream — Short Documentary");
+    expect(storytelling?.description.split("\n\n")).toEqual([
+      "As part of a Digital Storytelling module at the National University of Singapore, my team and I produced a short documentary featuring Lucas Wang (WHYLUCAS), a Singaporean singer-songwriter who took a leave of absence from university to pursue his passion for music and participate in CHUANG Asia 2.",
+      "Through this documentary, we explored his journey, the challenges he faced, and his determination to pursue his dreams.",
+    ]);
+    expect(storytelling?.contributions).toEqual([]);
+  });
   it("stores the six supplied TikTok videos in upload order with a three-column layout", () => {
     const project = projects.find((item) => item.id === "tiktok-video");
     expect(project).toBeDefined();

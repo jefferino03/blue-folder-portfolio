@@ -115,9 +115,9 @@ const schoolProjectEntries: ProjectCollectionEntry[] = [
   },
   {
     id: "school-digital-storytelling",
-    title: "Digital Storytelling Project",
-    description: "Placeholder — add a description of the digital storytelling assignment.",
-    contributions: ["Placeholder — list your personal contributions here."],
+    title: "Dare to Dream — Short Documentary",
+    description: "As part of a Digital Storytelling module at the National University of Singapore, my team and I produced a short documentary featuring Lucas Wang (WHYLUCAS), a Singaporean singer-songwriter who took a leave of absence from university to pursue his passion for music and participate in CHUANG Asia 2.\n\nThrough this documentary, we explored his journey, the challenges he faced, and his determination to pursue his dreams.",
+    contributions: [],
     media: [
       { id: "school-storytelling-video", kind: "video", label: "Dare to Dream — WHYLUCAS on chasing music beyond Singapore", orientation: "landscape", src: schoolDareToDream.url, poster: schoolDareToDreamCover.url },
     ],
