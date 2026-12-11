@@ -215,7 +215,7 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
                 {String(index + 1).padStart(2, "0")}{entry.course ? ` / ${entry.course}` : ""}{entry.year ? ` / ${entry.year}` : ""}
               </p>
               <h3 id={`${entry.id}-title`} className="mt-2 font-serif text-2xl leading-tight">{entry.title}</h3>
-              <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">{entry.description}</p>
+              <p className="mt-3 whitespace-pre-line text-sm leading-[1.8] text-muted-foreground">{entry.description}</p>
               <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-[1.7]" aria-label={`${entry.title} contributions`}>
                 {entry.contributions.map((item) => <li key={item}>{item}</li>)}
               </ul>
