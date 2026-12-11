@@ -63,6 +63,20 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
                     <ProjectMedia project={project} />
                   </section>
                 </>
+              ) : project.collection ? (
+                <section className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-paper px-5 py-8 sm:px-10 sm:py-12" aria-label={`${project.title} collection`}>
+                  <div className="mx-auto w-full max-w-[860px]">
+                    <header className="pb-10 sm:pb-12">
+                      <DialogPrimitive.Title className="font-serif text-5xl leading-[1.05] sm:text-6xl">{project.title}</DialogPrimitive.Title>
+                      {project.collectionIntroduction && (
+                        <DialogPrimitive.Description className="mt-4 max-w-2xl text-base leading-[1.8] text-muted-foreground">
+                          {project.collectionIntroduction}
+                        </DialogPrimitive.Description>
+                      )}
+                    </header>
+                    <ProjectMedia project={project} />
+                  </div>
+                </section>
               ) : (
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain @min-[720px]:grid @min-[720px]:grid-cols-[3fr_2fr] @min-[720px]:overflow-hidden">
                   <section className="bg-experience-neutral p-5 sm:p-8 @min-[720px]:min-h-0 @min-[720px]:overflow-y-auto" aria-label={`${project.title} media`}>

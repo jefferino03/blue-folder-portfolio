@@ -86,6 +86,17 @@ describe("Project archive data", () => {
     expect(school?.collection?.map((entry) => entry.id)).toEqual(["school-documentary", "school-digital-storytelling"]);
     expect(school?.media.some((media) => media.id.startsWith("school-research"))).toBe(false);
   });
+  it("uses the supplied School Projects collection subtitle", () => {
+    const school = projects.find((project) => project.id === "school-projects");
+    expect(school?.collectionIntroduction).toBe("A collection of stories told through research, film, and creative exploration.");
+  });
+  it("adds only the supplied contribution label to the FSC documentary", () => {
+    const school = projects.find((project) => project.id === "school-projects");
+    const documentary = school?.collection?.find((entry) => entry.id === "school-documentary");
+    expect(documentary?.contributions).toEqual(["Creative Direction", "Storyboarding", "Research", "Video Editing"]);
+    const storytelling = school?.collection?.find((entry) => entry.id === "school-digital-storytelling");
+    expect(storytelling?.contributions).toEqual([]);
+  });
   it("shows the supplied title and two-paragraph synopsis for the Dare to Dream documentary", () => {
     const storytelling = projects
       .find((project) => project.id === "school-projects")

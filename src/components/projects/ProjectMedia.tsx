@@ -208,18 +208,20 @@ export function ProjectMedia({ project }: { project: ProjectRecord }) {
   if (project.collection) {
     return (
       <>
-        <div className="flex flex-col gap-12 py-2">
+        <div className="flex flex-col">
           {project.collection.map((entry, index) => (
-            <article key={entry.id} className="border-t border-border pt-6 first:border-t-0 first:pt-0" aria-labelledby={`${entry.id}-title`}>
+            <article key={entry.id} className="mt-12 border-t border-border pt-10 first:mt-0 first:border-t-0 first:pt-0" aria-labelledby={`${entry.id}-title`}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}{entry.course ? ` / ${entry.course}` : ""}{entry.year ? ` / ${entry.year}` : ""}
               </p>
-              <h3 id={`${entry.id}-title`} className="mt-2 font-serif text-2xl leading-tight">{entry.title}</h3>
-              <p className="mt-3 whitespace-pre-line text-sm leading-[1.8] text-muted-foreground">{entry.description}</p>
-              {entry.contributions.length > 0 && <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-[1.7]" aria-label={`${entry.title} contributions`}>
-                {entry.contributions.map((item) => <li key={item}>{item}</li>)}
-              </ul>}
-              <div className="mt-5 grid items-start gap-5 sm:grid-cols-2" aria-label={`${entry.title} media`}>
+              <h3 id={`${entry.id}-title`} className="mt-3 font-serif text-3xl leading-[1.15] sm:text-4xl">{entry.title}</h3>
+              <p className="mt-5 whitespace-pre-line text-base leading-[1.85] text-muted-foreground">{entry.description}</p>
+              {entry.contributions.length > 0 && (
+                <p className="mt-5 text-xs font-semibold leading-relaxed tracking-[0.04em] text-muted-foreground" aria-label={`${entry.title} contributions`}>
+                  {entry.contributions.join(" · ")}
+                </p>
+              )}
+              <div className="mt-7 grid items-start gap-6 sm:grid-cols-2" aria-label={`${entry.title} media`}>
                 {entry.media.map((item) => item.kind === "video"
                   ? <div key={item.id} className={item.orientation === "landscape" ? "sm:col-span-2" : ""}><VideoPlaceholder media={item} /></div>
                   : <ImageCard key={item.id} media={item} constrained onOpen={(element) => openPhoto(item, element)} />)}

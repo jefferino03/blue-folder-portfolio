@@ -283,3 +283,8 @@
 ## School Projects write-ups
 - [x] Replace the FSC documentary placeholder with its real title, single-paragraph synopsis and no contributions list.
 - [x] Replace the Digital Storytelling placeholder with "Dare to Dream — Short Documentary" and its two-paragraph synopsis.
+
+## School Projects editorial viewer
+- [x] Replace only the School Projects split view with a centred single-column collection and remove its generic sidebar.
+- [x] Add the supplied collection subtitle and FSC contribution label, leaving Dare to Dream without a contribution label.
+- [x] Verify both documentary videos, desktop/tablet/phone layouts and the unchanged standard project viewer.

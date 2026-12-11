@@ -108,7 +108,7 @@ const schoolProjectEntries: ProjectCollectionEntry[] = [
     id: "school-documentary",
     title: "FSC Certification — Educational Documentary",
     description: "As part of a Malay Studies module at the National University of Singapore, I had the opportunity to produce a five-minute educational documentary exploring the purpose and limitations of Forest Stewardship Council (FSC) certification.",
-    contributions: [],
+    contributions: ["Creative Direction", "Storyboarding", "Research", "Video Editing"],
     media: [
       { id: "school-documentary-video", kind: "video", label: "FSC Documentary", orientation: "landscape", src: schoolFscDocumentary.url, poster: schoolFscDocumentaryCover.url },
     ],
@@ -188,6 +188,7 @@ export const projects: ProjectRecord[] = [
     coverTheme: "design",
     mediaType: "Mixed media collection",
     description: "Temporary collection introduction — replace with an overview of your university assignments and creative academic work.",
+    collectionIntroduction: "A collection of stories told through research, film, and creative exploration.",
     creativeProcess: "Creative process placeholder — add notes on how these projects were researched, planned and produced.",
     role: "Personal contribution placeholder — each entry lists its own contributions.",
     temporary: true,
