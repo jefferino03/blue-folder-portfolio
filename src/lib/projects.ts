@@ -107,8 +107,8 @@ const schoolProjectEntries: ProjectCollectionEntry[] = [
   {
     id: "school-documentary",
     title: "FSC Certification — Educational Documentary",
-    description: "As part of a Malay Studies module at the National University of Singapore, I had the opportunity to produce a five-minute educational documentary exploring the purpose and limitations of Forest Stewardship Council (FSC) certification.\n\nThe documentary aimed to help viewers better understand the role of FSC certification in promoting responsible forestry practices, while also examining its limitations.\n\nI was responsible for the documentary's creative direction, storyboarding, research, and video editing, contributing to both its narrative development and final production.\n\nThe documentary was well received and achieved the highest ranking in the class.",
-    contributions: ["Placeholder — list your personal contributions here."],
+    description: "As part of a Malay Studies module at the National University of Singapore, I had the opportunity to produce a five-minute educational documentary exploring the purpose and limitations of Forest Stewardship Council (FSC) certification.",
+    contributions: [],
     media: [
       { id: "school-documentary-video", kind: "video", label: "FSC Documentary", orientation: "landscape", src: schoolFscDocumentary.url, poster: schoolFscDocumentaryCover.url },
     ],
