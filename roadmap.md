@@ -293,3 +293,8 @@
 - [x] Replace the TikTok placeholders with the supplied introduction, creative process and five creative-skill labels.
 - [x] Add the 2.7K+ follower and 280K+ like statistics without changing the six-video gallery or other project viewers.
 - [x] Verify desktop and phone layouts, side-by-side statistics, overflow, console errors and the Projects tests.
+
+## TikTok profile handle
+- [x] Show @jefferin0 beneath the TikTok heading as a subtle clickable handle with an external-link icon.
+- [x] Link it to https://www.tiktok.com/@jefferin0 in a new tab with noopener noreferrer security attributes.
+- [x] Verify heading → handle → introduction → At a Glance → Creative Process → Creative Skills order on desktop and phone.

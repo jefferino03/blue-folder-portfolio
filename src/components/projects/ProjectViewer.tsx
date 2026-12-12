@@ -1,6 +1,6 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Minus, Square, X } from "lucide-react";
+import { ExternalLink, Minus, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ProjectRecord } from "@/lib/projects";
 import { ProjectMedia } from "./ProjectMedia";
@@ -88,6 +88,17 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
                   <aside className="border-t border-border p-6 sm:p-9 @min-[720px]:min-h-0 @min-[720px]:overflow-y-auto @min-[720px]:border-l @min-[720px]:border-t-0">
                     <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{project.category}{project.year ? ` / ${project.year}` : ""}</p>
                     <DialogPrimitive.Title className="mt-4 font-serif text-4xl leading-[1.05] sm:text-5xl">{project.title}</DialogPrimitive.Title>
+                    {project.profile && (
+                      <a
+                        href={project.profile.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors duration-200 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+                      >
+                        {project.profile.handle}
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
+                    )}
                     {project.subtitle && <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{project.subtitle}</p>}
                     <DialogPrimitive.Description className="mt-6 whitespace-pre-line text-base leading-[1.8] text-muted-foreground">{project.description}</DialogPrimitive.Description>
                     {project.statistics && project.statistics.length > 0 && (

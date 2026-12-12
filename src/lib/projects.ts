@@ -77,6 +77,8 @@ export type ProjectRecord = {
   featuredVideo?: boolean;
   immersiveGallery?: boolean;
   subtitle?: string;
+  /** Clickable social handle shown beneath the project title. */
+  profile?: { handle: string; href: string };
   description: string;
   creativeProcess: string;
   role: string;
@@ -149,6 +151,7 @@ export const projects: ProjectRecord[] = [
     coverLogo: tiktokLogo.url,
     mediaType: "Vertical video",
     videoColumns: 3,
+    profile: { handle: "@jefferin0", href: "https://www.tiktok.com/@jefferin0" },
     description: "In my free time, I enjoy creating short-form videos for TikTok and Instagram Reels, capturing interesting moments, experiences, and everyday discoveries through my own creative lens.\n\nBeyond being an outlet for creativity, these videos allow me to experiment with visual storytelling, filming, and editing, while serving as a digital diary of memories I can look back on in the future.\n\nTo date, my TikTok account has grown to over 2,700 followers and accumulated more than 280,000 likes.",
     creativeProcess: "From conceptualising ideas and planning shots to filming and editing, I enjoy being involved in every stage of the creative process, experimenting with different styles and storytelling techniques to bring my ideas to life.",
     role: "Content Creator",

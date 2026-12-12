@@ -140,6 +140,11 @@ describe("Project archive data", () => {
     ]);
     expect(project?.contributions).toBeUndefined();
   });
+  it("links the TikTok profile handle to the supplied TikTok profile", () => {
+    const project = projects.find((item) => item.id === "tiktok-video");
+    expect(project?.profile).toEqual({ handle: "@jefferin0", href: "https://www.tiktok.com/@jefferin0" });
+    expect(projects.filter((item) => item.profile).map((item) => item.id)).toEqual(["tiktok-video"]);
+  });
   it("stores the six supplied TikTok videos in upload order with a three-column layout", () => {
     const project = projects.find((item) => item.id === "tiktok-video");
     expect(project).toBeDefined();
