@@ -107,8 +107,6 @@ export const experiences: ExperienceRecord[] = [
       { title: "Selected Work", media: [
         { kind: "video", orientation: "portrait", label: "TikTok campaign video", src: artdecorCampaignVideo.url, caption: "Short-form campaign content produced for Artdecor's social channels." },
         { kind: "image", orientation: "portrait", label: "Interior design campaign photograph", src: artdecorInteriorPhoto.url, caption: "Completed living-room project photographed for the studio's interior design campaign." },
-        { kind: "image", label: "Content Performance Screenshots — Coming Soon" },
-        { kind: "image", label: "Merchandise Design — Coming Soon" },
         { kind: "image", label: "Artdecor team photograph in the uniform I designed", src: artdecorTeamPhoto.url, aspect: "aspect-[600/245]", fullWidth: true, caption: "The company uniform I designed during my time at the studio." },
       ] },
     ],

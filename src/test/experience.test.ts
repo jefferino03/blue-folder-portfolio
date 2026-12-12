@@ -20,12 +20,13 @@ describe("Artdecor Design Studio record", () => {
     expect([video.caption, photo.caption].every(Boolean)).toBe(true);
   });
 
-  it("keeps the two unpublished items as labelled placeholders", () => {
-    const placeholders = selectedWork.media!.filter((item) => !item.src);
-    expect(placeholders.map((item) => item.label)).toEqual([
-      "Content Performance Screenshots — Coming Soon",
-      "Merchandise Design — Coming Soon",
+  it("shows only supplied media, with no coming-soon placeholders left", () => {
+    expect(selectedWork.media!.map((item) => item.label)).toEqual([
+      "TikTok campaign video",
+      "Interior design campaign photograph",
+      "Artdecor team photograph in the uniform I designed",
     ]);
+    expect(selectedWork.media!.every((item) => Boolean(item.src))).toBe(true);
   });
 });
 
