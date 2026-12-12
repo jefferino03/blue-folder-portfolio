@@ -288,3 +288,8 @@
 - [x] Replace only the School Projects split view with a centred single-column collection and remove its generic sidebar.
 - [x] Add the supplied collection subtitle and FSC contribution label, leaving Dare to Dream without a contribution label.
 - [x] Verify both documentary videos, desktop/tablet/phone layouts and the unchanged standard project viewer.
+
+## TikTok personal showcase
+- [x] Replace the TikTok placeholders with the supplied introduction, creative process and five creative-skill labels.
+- [x] Add the 2.7K+ follower and 280K+ like statistics without changing the six-video gallery or other project viewers.
+- [x] Verify desktop and phone layouts, side-by-side statistics, overflow, console errors and the Projects tests.

@@ -108,6 +108,38 @@ describe("Project archive data", () => {
     ]);
     expect(storytelling?.contributions).toEqual([]);
   });
+  it("uses the supplied three-paragraph TikTok introduction without temporary notices", () => {
+    const project = projects.find((item) => item.id === "tiktok-video");
+    expect(project?.description.split("\n\n")).toEqual([
+      "In my free time, I enjoy creating short-form videos for TikTok and Instagram Reels, capturing interesting moments, experiences, and everyday discoveries through my own creative lens.",
+      "Beyond being an outlet for creativity, these videos allow me to experiment with visual storytelling, filming, and editing, while serving as a digital diary of memories I can look back on in the future.",
+      "To date, my TikTok account has grown to over 2,700 followers and accumulated more than 280,000 likes.",
+    ]);
+    expect(project?.temporary).toBe(false);
+    expect(project?.temporaryNote).toBeUndefined();
+  });
+  it("stores the two supplied TikTok achievements as editorial statistics", () => {
+    const project = projects.find((item) => item.id === "tiktok-video");
+    expect(project?.statistics).toEqual([
+      { value: "2.7K+", label: "TikTok Followers" },
+      { value: "280K+", label: "Total TikTok Likes" },
+    ]);
+  });
+  it("uses the supplied TikTok creative process", () => {
+    const project = projects.find((item) => item.id === "tiktok-video");
+    expect(project?.creativeProcess).toBe("From conceptualising ideas and planning shots to filming and editing, I enjoy being involved in every stage of the creative process, experimenting with different styles and storytelling techniques to bring my ideas to life.");
+  });
+  it("replaces the TikTok contribution placeholder with the five supplied creative skills", () => {
+    const project = projects.find((item) => item.id === "tiktok-video");
+    expect(project?.skills).toEqual([
+      "Videography",
+      "Video Editing",
+      "Visual Storytelling",
+      "Content Ideation",
+      "Short-form Content Creation",
+    ]);
+    expect(project?.contributions).toBeUndefined();
+  });
   it("stores the six supplied TikTok videos in upload order with a three-column layout", () => {
     const project = projects.find((item) => item.id === "tiktok-video");
     expect(project).toBeDefined();

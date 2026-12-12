@@ -90,13 +90,30 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
                     <DialogPrimitive.Title className="mt-4 font-serif text-4xl leading-[1.05] sm:text-5xl">{project.title}</DialogPrimitive.Title>
                     {project.subtitle && <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{project.subtitle}</p>}
                     <DialogPrimitive.Description className="mt-6 whitespace-pre-line text-base leading-[1.8] text-muted-foreground">{project.description}</DialogPrimitive.Description>
+                    {project.statistics && project.statistics.length > 0 && (
+                      <section className="mt-9 border-y border-border py-7" aria-labelledby={`${project.id}-statistics-title`}>
+                        <h2 id={`${project.id}-statistics-title`} className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">At a glance</h2>
+                        <dl className="mt-5 grid grid-cols-2">
+                          {project.statistics.map((statistic, index) => (
+                            <div key={statistic.label} className={`flex flex-col ${index > 0 ? "border-l border-border pl-5 sm:pl-7" : "pr-5 sm:pr-7"}`}>
+                              <dt className="order-2 mt-3 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">{statistic.label}</dt>
+                              <dd className="order-1 font-serif text-4xl leading-none sm:text-5xl">{statistic.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </section>
+                    )}
                     <section className="mt-9 border-t border-border pt-7">
                       <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Creative process</h2>
                       <p className="mt-3 text-sm leading-[1.8]">{project.creativeProcess}</p>
                     </section>
                     <section className="mt-8 border-t border-border pt-7">
-                      <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{project.contributions ? "My contributions" : "Personal contributions"}</h2>
-                      {project.contributions ? (
+                      <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{project.skills ? "Creative skills" : project.contributions ? "My contributions" : "Personal contributions"}</h2>
+                      {project.skills ? (
+                        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Creative skills">
+                          {project.skills.map((skill) => <li key={skill} className="rounded-full border border-border bg-experience-neutral px-3 py-1.5 text-xs leading-relaxed">{skill}</li>)}
+                        </ul>
+                      ) : project.contributions ? (
                         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-[1.8]">
                           {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                         </ul>

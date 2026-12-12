@@ -81,6 +81,8 @@ export type ProjectRecord = {
   creativeProcess: string;
   role: string;
   contributions?: string[];
+  skills?: string[];
+  statistics?: ProjectPerformanceMetric[];
   collectionIntroduction?: string;
   temporary: boolean;
   temporaryNote?: string;
@@ -147,10 +149,21 @@ export const projects: ProjectRecord[] = [
     coverLogo: tiktokLogo.url,
     mediaType: "Vertical video",
     videoColumns: 3,
-    description: "Temporary project description — replace with the idea and intended audience for this vertical video.",
-    creativeProcess: "Creative process placeholder — add details about the concept, filming and short-form edit later.",
-    role: "Personal contribution placeholder — describe your role in the project here.",
-    temporary: true,
+    description: "In my free time, I enjoy creating short-form videos for TikTok and Instagram Reels, capturing interesting moments, experiences, and everyday discoveries through my own creative lens.\n\nBeyond being an outlet for creativity, these videos allow me to experiment with visual storytelling, filming, and editing, while serving as a digital diary of memories I can look back on in the future.\n\nTo date, my TikTok account has grown to over 2,700 followers and accumulated more than 280,000 likes.",
+    creativeProcess: "From conceptualising ideas and planning shots to filming and editing, I enjoy being involved in every stage of the creative process, experimenting with different styles and storytelling techniques to bring my ideas to life.",
+    role: "Content Creator",
+    skills: [
+      "Videography",
+      "Video Editing",
+      "Visual Storytelling",
+      "Content Ideation",
+      "Short-form Content Creation",
+    ],
+    statistics: [
+      { value: "2.7K+", label: "TikTok Followers" },
+      { value: "280K+", label: "Total TikTok Likes" },
+    ],
+    temporary: false,
     media: [
       { id: "tiktok-video-01", kind: "video", label: "TikTok Video 01", orientation: "portrait", src: tiktokVideo01.url, poster: tiktokPoster01.url },
       { id: "tiktok-video-02", kind: "video", label: "TikTok Video 02", orientation: "portrait", src: tiktokVideo02.url, poster: tiktokPoster02.url },
