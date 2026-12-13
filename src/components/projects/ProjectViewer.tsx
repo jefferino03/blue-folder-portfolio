@@ -56,7 +56,15 @@ export function ProjectViewer({ project, open, onOpenChange, onExited, returnFoc
                 )}
               </div>
 
-              {immersive ? (
+              {project.comingSoon ? (
+                <>
+                  <DialogPrimitive.Title className="sr-only">{project.title}</DialogPrimitive.Title>
+                  <DialogPrimitive.Description className="sr-only">This project is coming soon.</DialogPrimitive.Description>
+                  <section className="flex min-h-0 flex-1 items-center justify-center bg-paper px-6 py-16" aria-label={`${project.title} coming soon`}>
+                    <p className="font-serif text-5xl leading-none sm:text-6xl">Coming Soon.</p>
+                  </section>
+                </>
+              ) : immersive ? (
                 <>
                   <DialogPrimitive.Description className="sr-only">Photograph gallery. Select a photograph to enlarge it.</DialogPrimitive.Description>
                   <section className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-paper px-4 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-10" aria-label={`${project.title} photographs`}>

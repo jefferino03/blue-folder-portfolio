@@ -76,6 +76,8 @@ export type ProjectRecord = {
   /** Show a lone vertical video as large as the media panel allows. */
   featuredVideo?: boolean;
   immersiveGallery?: boolean;
+  /** Show only a centred "Coming Soon." message in the viewer. */
+  comingSoon?: boolean;
   subtitle?: string;
   /** Clickable social handle shown beneath the project title. */
   profile?: { handle: string; href: string };
@@ -135,6 +137,7 @@ export const projects: ProjectRecord[] = [
     category: "Filmmaking",
     coverTheme: "film",
     mediaType: "Landscape video",
+    comingSoon: true,
     description: "Temporary project description — replace with a short synopsis and the context behind the film.",
     creativeProcess: "Creative process placeholder — add notes about the concept, storyboard, production and edit later.",
     role: "Personal contribution placeholder — describe your role in the project here.",
