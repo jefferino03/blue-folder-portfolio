@@ -1445,6 +1445,26 @@
     drop-shadow(2.5px 5px 1.25px var(--desk-object-contact))
     drop-shadow(7.5px 13.5px 10px var(--desk-object-shadow));
 }
+.about-desk-paper-clips {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(100% + 4px);
+  width: min(clamp(160px, 12vw, 200px), calc(50vw - 50% - 8px));
+  transform: translateY(-50%) rotate(8deg);
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+}
+.about-desk-paper-clips img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter:
+    drop-shadow(1px 2px 1px var(--desk-object-contact))
+    drop-shadow(3px 5px 4px var(--desk-object-shadow));
+}
 .about-toolkit { position: relative; }
 .about-desk-photo--macbook {
   z-index: 2;
@@ -1508,6 +1528,10 @@
     left: calc(50% - 50vw - 24px);
     width: clamp(220px, 26vw, 280px);
   }
+  .about-desk-paper-clips {
+    width: min(132px, calc(50vw - 50% - 8px));
+    transform: translateY(-50%) rotate(6deg);
+  }
   .about-desk-photo--keyboard {
     bottom: -205px;
     left: -130px;
@@ -1528,7 +1552,7 @@
   .about-kraft-folder { inset: -12px -6px -14px; transform: rotate(-0.15deg); }
   .about-kraft-tab { width: 126px; height: 24px; top: -22px; }
   .about-desk-objects, .about-desk-photographs { display: none; }
-  .about-desk-camera, .about-desk-photo--macbook { display: none; }
+  .about-desk-camera, .about-desk-photo--macbook, .about-desk-paper-clips { display: none; }
   .about-dossier { border-radius: 16px; }
   .about-paperclip { top: -12px; right: 8%; }
 }

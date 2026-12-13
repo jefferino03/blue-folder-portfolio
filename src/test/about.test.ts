@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aboutDeskCamera, aboutDeskObjects, aboutInterests, aboutProfile } from "@/lib/about";
+import { aboutDeskCamera, aboutDeskObjects, aboutDeskPaperClips, aboutInterests, aboutProfile } from "@/lib/about";
 
 describe("About Me interests", () => {
   it("adds Fashion & Styling as the fifth interest without replacing the existing four", () => {
@@ -25,6 +25,15 @@ describe("About Me interests", () => {
 });
 
 describe("About Me desk photographs", () => {
+  it("adds twelve colourful transparent paper clips without replacing the existing desk objects", () => {
+    expect(aboutDeskPaperClips).toEqual({
+      id: "colourful-paper-clips",
+      label: "Twelve colourful metallic paper clips with a transparent background",
+      src: "/__l5e/assets-v1/ced27abd-6823-4c90-ad8a-e7fe69571494/about-paper-clips.png",
+    });
+    expect(aboutDeskObjects).toHaveLength(3);
+  });
+
   it("adds the supplied Fujifilm camera without replacing the existing desk objects", () => {
     expect(aboutDeskCamera).toEqual({
       id: "fujifilm-camera",

@@ -4,6 +4,13 @@ import aboutCrumpledPaper from "@/assets/about-crumpled-paper.png.asset.json";
 import aboutMechanicalKeyboard from "@/assets/about-mechanical-keyboard.png.asset.json";
 import aboutClosedMacbook from "@/assets/about-closed-macbook.png.asset.json";
 import aboutFujifilmCamera from "@/assets/about-fujifilm-camera-clean.png.asset.json";
+import aboutPaperClips from "@/assets/about-paper-clips.png.asset.json";
+
+export const aboutDeskPaperClips = {
+  id: "colourful-paper-clips",
+  label: "Twelve colourful metallic paper clips with a transparent background",
+  src: aboutPaperClips.url,
+} as const;
 
 export const aboutDeskCamera = {
   id: "fujifilm-camera",

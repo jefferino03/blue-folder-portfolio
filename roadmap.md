@@ -303,3 +303,8 @@
 - [x] Replace the Short Film popup's placeholder content with a single centred "Coming Soon." in the large serif.
 - [x] Keep the popup's animations, top bar and the other five project viewers unchanged.
 - [x] Verify centring, serif type, cream/charcoal colours, Escape closing and the site tests.
+
+## About Me colourful paper clips
+- [x] Generate twelve realistic colourful metal paper clips as a genuinely transparent asset with soft contact shadows.
+- [x] Place the compact cluster opposite the camera beside the interests, preserving every existing desk object and all written content.
+- [x] Verify wide desktop, laptop, tablet and phone layouts, decorative accessibility, overflow and the complete site tests.
