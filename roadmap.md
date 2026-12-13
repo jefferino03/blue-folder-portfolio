@@ -298,3 +298,8 @@
 - [x] Show @jefferin0 beneath the TikTok heading as a subtle clickable handle with an external-link icon.
 - [x] Link it to https://www.tiktok.com/@jefferin0 in a new tab with noopener noreferrer security attributes.
 - [x] Verify heading → handle → introduction → At a Glance → Creative Process → Creative Skills order on desktop and phone.
+
+## Short Film coming soon popup
+- [x] Replace the Short Film popup's placeholder content with a single centred "Coming Soon." in the large serif.
+- [x] Keep the popup's animations, top bar and the other five project viewers unchanged.
+- [x] Verify centring, serif type, cream/charcoal colours, Escape closing and the site tests.
