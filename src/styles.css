@@ -1467,7 +1467,7 @@
 }
 .about-desk-pen-holder {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   top: calc(50% + clamp(100px, 7vw, 132px));
   left: calc(100% + 64px);
   width: min(clamp(220px, 15.5vw, 250px), calc(50vw - 50% - 78px));
