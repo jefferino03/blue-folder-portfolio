@@ -5,11 +5,18 @@ import aboutMechanicalKeyboard from "@/assets/about-mechanical-keyboard.png.asse
 import aboutClosedMacbook from "@/assets/about-closed-macbook.png.asset.json";
 import aboutFujifilmCamera from "@/assets/about-fujifilm-camera-clean.png.asset.json";
 import aboutPaperClips from "@/assets/about-paper-clips.png.asset.json";
+import aboutPenHolder from "@/assets/about-pen-holder.png.asset.json";
 
 export const aboutDeskPaperClips = {
   id: "colourful-paper-clips",
   label: "Twelve colourful metallic paper clips with a transparent background",
   src: aboutPaperClips.url,
+} as const;
+
+export const aboutDeskPenHolder = {
+  id: "colourful-pen-holder",
+  label: "Circular charcoal mesh holder filled with colourful pens and markers",
+  src: aboutPenHolder.url,
 } as const;
 
 export const aboutDeskCamera = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aboutDeskCamera, aboutDeskObjects, aboutDeskPaperClips, aboutInterests, aboutProfile } from "@/lib/about";
+import { aboutDeskCamera, aboutDeskObjects, aboutDeskPaperClips, aboutDeskPenHolder, aboutInterests, aboutProfile } from "@/lib/about";
 
 describe("About Me interests", () => {
   it("adds Fashion & Styling as the fifth interest without replacing the existing four", () => {
@@ -31,6 +31,16 @@ describe("About Me desk photographs", () => {
       label: "Twelve colourful metallic paper clips with a transparent background",
       src: "/__l5e/assets-v1/ced27abd-6823-4c90-ad8a-e7fe69571494/about-paper-clips.png",
     });
+    expect(aboutDeskObjects).toHaveLength(3);
+  });
+
+  it("adds the transparent colourful pen holder without replacing the paper clips or other desk objects", () => {
+    expect(aboutDeskPenHolder).toEqual({
+      id: "colourful-pen-holder",
+      label: "Circular charcoal mesh holder filled with colourful pens and markers",
+      src: "/__l5e/assets-v1/9c10a575-8315-4ea7-979b-d062620bfa64/about-pen-holder.png",
+    });
+    expect(aboutDeskPaperClips.id).toBe("colourful-paper-clips");
     expect(aboutDeskObjects).toHaveLength(3);
   });
 

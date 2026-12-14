@@ -16,6 +16,7 @@ import {
   aboutDeskObjects,
   aboutDeskMacbook,
   aboutDeskPaperClips,
+  aboutDeskPenHolder,
   aboutInterests,
   aboutProfile,
   aboutToolkit,
@@ -209,6 +210,9 @@ export function AboutArchive() {
                 </div>
                 <div className="about-desk-paper-clips" aria-hidden="true">
                   <img src={aboutDeskPaperClips.src} alt="" draggable={false} />
+                </div>
+                <div className="about-desk-pen-holder" aria-hidden="true">
+                  <img src={aboutDeskPenHolder.src} alt="" draggable={false} />
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div>

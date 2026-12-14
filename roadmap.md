@@ -308,3 +308,8 @@
 - [x] Generate twelve realistic colourful metal paper clips as a genuinely transparent asset with soft contact shadows.
 - [x] Place the compact cluster opposite the camera beside the interests, preserving every existing desk object and all written content.
 - [x] Verify wide desktop, laptop, tablet and phone layouts, decorative accessibility, overflow and the complete site tests.
+
+## About Me colourful pen holder
+- [x] Create an original realistic circular mesh holder with colourful pens and a genuinely transparent background.
+- [x] Arrange it below the paper clips with subtle rotation and circular contact shadows, preserving every existing desk object and all content.
+- [x] Verify 1920×1080, 1440×900, 1366×768 and 1280×800, plus tablet/phone behaviour, decorative accessibility and no horizontal scrolling.

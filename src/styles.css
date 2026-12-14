@@ -1465,6 +1465,39 @@
     drop-shadow(1px 2px 1px var(--desk-object-contact))
     drop-shadow(3px 5px 4px var(--desk-object-shadow));
 }
+.about-desk-pen-holder {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + clamp(100px, 7vw, 132px));
+  left: calc(100% + 64px);
+  width: min(clamp(220px, 15.5vw, 250px), calc(50vw - 50% - 78px));
+  transform: rotate(3deg);
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+}
+.about-desk-pen-holder::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 12%;
+  bottom: 1%;
+  left: 16%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--desk-object-contact), transparent 72%);
+  filter: blur(8px);
+  transform: translate(4px, 5px);
+}
+.about-desk-pen-holder img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter:
+    drop-shadow(1px 3px 1px var(--desk-object-contact))
+    drop-shadow(4px 7px 6px var(--desk-object-shadow));
+}
 .about-toolkit { position: relative; }
 .about-desk-photo--macbook {
   z-index: 2;
@@ -1510,6 +1543,13 @@
   transform: translateY(-4px) rotate(-0.5deg);
 }
 
+@media (min-width: 1600px) {
+  .about-desk-pen-holder {
+    top: calc(50% + 110px);
+    left: calc(100% + 205px);
+    width: 220px;
+  }
+}
 @media (min-width: 1200px) and (max-width: 1799px) {
   .about-desk-photo--macbook { transform: translateX(-22%) rotate(10deg); }
 }
@@ -1532,6 +1572,12 @@
     width: min(132px, calc(50vw - 50% - 8px));
     transform: translateY(-50%) rotate(6deg);
   }
+  .about-desk-pen-holder {
+    top: calc(50% + 82px);
+    left: calc(100% + 48px);
+    width: min(140px, calc(50vw - 50% - 60px));
+    transform: rotate(2deg);
+  }
   .about-desk-photo--keyboard {
     bottom: -205px;
     left: -130px;
@@ -1552,7 +1598,7 @@
   .about-kraft-folder { inset: -12px -6px -14px; transform: rotate(-0.15deg); }
   .about-kraft-tab { width: 126px; height: 24px; top: -22px; }
   .about-desk-objects, .about-desk-photographs { display: none; }
-  .about-desk-camera, .about-desk-photo--macbook, .about-desk-paper-clips { display: none; }
+  .about-desk-camera, .about-desk-photo--macbook, .about-desk-paper-clips, .about-desk-pen-holder { display: none; }
   .about-dossier { border-radius: 16px; }
   .about-paperclip { top: -12px; right: 8%; }
 }
