@@ -313,3 +313,7 @@
 - [x] Create an original realistic circular mesh holder with colourful pens and a genuinely transparent background.
 - [x] Arrange it below the paper clips with subtle rotation and circular contact shadows, preserving every existing desk object and all content.
 - [x] Verify 1920×1080, 1440×900, 1366×768 and 1280×800, plus tablet/phone behaviour, decorative accessibility and no horizontal scrolling.
+
+## About Me pen-holder clearance
+- [x] Move only the pen holder fully onto the green mat, below the clips and clear of the MacBook, kraft folder and dossier.
+- [x] Verify visible-object clearance at wide-screen sizes and preserve every other desk object and page section.

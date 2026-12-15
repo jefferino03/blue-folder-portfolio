@@ -1470,7 +1470,7 @@
   z-index: 3;
   top: calc(50% + clamp(100px, 7vw, 132px));
   left: calc(100% + 64px);
-  width: min(clamp(220px, 15.5vw, 250px), calc(50vw - 50% - 78px));
+  width: min(clamp(220px, 15.5vw, 250px), calc(50vw - 50% - 78px), 140px);
   transform: rotate(3deg);
   transform-origin: center;
   pointer-events: none;
@@ -1545,9 +1545,9 @@
 
 @media (min-width: 1600px) {
   .about-desk-pen-holder {
-    top: calc(50% + 110px);
-    left: calc(100% + 205px);
-    width: 220px;
+    top: calc(50% + 105px);
+    left: calc(100% + 90px);
+    width: 140px;
   }
 }
 @media (min-width: 1200px) and (max-width: 1799px) {
