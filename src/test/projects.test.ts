@@ -186,6 +186,20 @@ describe("Project archive data", () => {
     expect(images.every((item) => item.src?.startsWith("/__l5e/assets-v1/") && !item.caption)).toBe(true);
   });
 
+  it("uses the supplied Zines writing, a Looking Ahead closing and no temporary notice", () => {
+    const project = projects.find((item) => item.id === "zines");
+    expect(project?.description).toBe(
+      "Beyond digital photographs and videos, I've always wanted a more tangible way to preserve memories from my travels. And what better way to do that than through a physical zine?\n\nThere's something special about flipping through the pages of a book, feeling the texture of the paper, and revisiting moments captured along the way. It's an experience that a photograph on a screen simply can't replicate.",
+    );
+    expect(project?.creativeProcess).toBe(
+      "Bringing the zine to life was no easy feat. From carefully curating photographs and experimenting with page layouts and cover designs, to comparing paper materials and sourcing a manufacturer, every stage involved plenty of trial and error.\n\nBut seeing the final product come together made the entire process worthwhile.",
+    );
+    expect(project?.closingHeading).toBe("Looking ahead");
+    expect(project?.role).toBe("Here's to more travels, more memories, and hopefully many more zines to come!");
+    expect(project?.temporary).toBe(false);
+    expect(project?.temporaryNote).toBeUndefined();
+  });
+
   it("stores Photography as the fifth image-gallery project", () => {
     expect(projects).toHaveLength(6);
     expect(projects[4]).toMatchObject({

@@ -90,6 +90,8 @@ export type ProjectRecord = {
   collectionIntroduction?: string;
   temporary: boolean;
   temporaryNote?: string;
+  /** Replaces the default heading above the closing `role` paragraph. */
+  closingHeading?: string;
   media: ProjectMedia[];
   /** Separate entries shown one after another, each with its own text and media. */
   collection?: ProjectCollectionEntry[];
@@ -186,10 +188,11 @@ export const projects: ProjectRecord[] = [
     coverTheme: "zine",
     featuredVideo: true,
     mediaType: "Vertical video",
-    description: "Temporary project description — replace with an introduction to the zines and their making.",
-    creativeProcess: "Creative process placeholder — add notes about the format, materials, layout and assembly later.",
-    role: "Personal contribution placeholder — describe your role in the project here.",
-    temporary: true,
+    description: "Beyond digital photographs and videos, I've always wanted a more tangible way to preserve memories from my travels. And what better way to do that than through a physical zine?\n\nThere's something special about flipping through the pages of a book, feeling the texture of the paper, and revisiting moments captured along the way. It's an experience that a photograph on a screen simply can't replicate.",
+    creativeProcess: "Bringing the zine to life was no easy feat. From carefully curating photographs and experimenting with page layouts and cover designs, to comparing paper materials and sourcing a manufacturer, every stage involved plenty of trial and error.\n\nBut seeing the final product come together made the entire process worthwhile.",
+    role: "Here's to more travels, more memories, and hopefully many more zines to come!",
+    closingHeading: "Looking ahead",
+    temporary: false,
     media: [
       { id: "zine-making-video", kind: "video", label: "Zine announcement — holding a printed zine and showing the Paperbacks and Manuals app screens", orientation: "portrait", src: zineMakingVideo.url },
       { id: "zine-front-cover", kind: "image", label: "Front cover of the Ho Chi Minh, Vietnam photography zine", orientation: "portrait", src: zineFrontCover.url },

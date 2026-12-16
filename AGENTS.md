@@ -57,3 +57,4 @@ use the editor.
 - Book cover, spine, top page block and fore-edge stay always rendered as one preserve-3d volume (no opacity swaps), so rotation reveals thickness without gaps.
 - Render the About Me laptop cutout as a separate decorative sibling beneath the kraft folder, not inside the foreground photograph layer; this keeps the folder overlap natural without changing other desk objects.
 - Anchor the decorative camera to the interests section and use a negative stacking level above the kraft folder but behind the dossier; this permits folder overlap without obscuring written content.
+- Rename a project panel's closing section through the optional `closingHeading` field in project data; the shared viewer stays data-driven and other projects keep their default headings.
